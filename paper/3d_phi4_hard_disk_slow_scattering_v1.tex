@@ -1,0 +1,1215 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,bm,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=2em
+\raggedbottom
+\hypersetup{
+  pdftitle={Slow Particles Scatter Like Hard Disks in the Mean at Every Positive Coupling in Symmetric Above-Critical 3D phi^4 Theory},
+  pdfauthor={Dave Goel}
+}
+
+\setlist[enumerate,1]{label=(\roman*)}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+
+\expandafter\gdef\csname r@sec:intro\endcsname{{I.1}{}{}{}{}}
+\expandafter\gdef\csname r@thm:main\endcsname{{I.1.1}{}{}{}{}}
+\expandafter\gdef\csname r@thm:main11\endcsname{{I.1.2}{}{}{}{}}
+\expandafter\gdef\csname r@intro11:rare\endcsname{{I.1.1}{}{}{}{}}
+\expandafter\gdef\csname r@intro11:two\endcsname{{I.1.2}{}{}{}{}}
+\expandafter\gdef\csname r@intro11:S\endcsname{{I.1.3}{}{}{}{}}
+\expandafter\gdef\csname r@sec:lattice3\endcsname{{I.2}{}{}{}{}}
+\expandafter\gdef\csname r@frame3:setting\endcsname{{I.2.1}{}{}{}{}}
+\expandafter\gdef\csname r@frame3:S\endcsname{{I.2.1}{}{}{}{}}
+\expandafter\gdef\csname r@frame3:pw\endcsname{{I.2.1}{}{}{}{}}
+\expandafter\gdef\csname r@frame3:moments\endcsname{{I.2.2}{}{}{}{}}
+\expandafter\gdef\csname r@frame3:cluster\endcsname{{I.2.3}{}{}{}{}}
+\expandafter\gdef\csname r@frame3:gap\endcsname{{I.2.2}{}{}{}{}}
+\expandafter\gdef\csname r@frame3:pair\endcsname{{I.2.3}{}{}{}{}}
+\expandafter\gdef\csname r@frame3:cutmodels\endcsname{{I.2.3}{}{}{}{}}
+\expandafter\gdef\csname r@sec:field\endcsname{{I.3}{}{}{}{}}
+\expandafter\gdef\csname r@fld:law\endcsname{{I.3.1}{}{}{}{}}
+\expandafter\gdef\csname r@fld:thm\endcsname{{I.3.1}{}{}{}{}}
+\expandafter\gdef\csname r@fld:pair\endcsname{{I.3.2}{}{}{}{}}
+\expandafter\gdef\csname r@fld:cube\endcsname{{I.3.3}{}{}{}{}}
+\expandafter\gdef\csname r@fld:leb\endcsname{{I.3.4}{}{}{}{}}
+\expandafter\gdef\csname r@fld:two\endcsname{{I.3.5}{}{}{}{}}
+\expandafter\gdef\csname r@fld:dt\endcsname{{I.3.6}{}{}{}{}}
+\expandafter\gdef\csname r@fld:loss\endcsname{{I.3.7}{}{}{}{}}
+\expandafter\gdef\csname r@fld:walk\endcsname{{I.3.8}{}{}{}{}}
+\expandafter\gdef\csname r@fld:split\endcsname{{I.3.9}{}{}{}{}}
+\expandafter\gdef\csname r@fld:W\endcsname{{I.3.10}{}{}{}{}}
+\expandafter\gdef\csname r@fld:ends\endcsname{{I.3.11}{}{}{}{}}
+\expandafter\gdef\csname r@sec:slab\endcsname{{I.4}{}{}{}{}}
+\expandafter\gdef\csname r@slab:setting\endcsname{{I.4.1}{}{}{}{}}
+\expandafter\gdef\csname r@slab:S\endcsname{{I.4.1}{}{}{}{}}
+\expandafter\gdef\csname r@slab:green\endcsname{{I.4.1}{}{}{}{}}
+\expandafter\gdef\csname r@slab:heat\endcsname{{I.4.2}{}{}{}{}}
+\expandafter\gdef\csname r@slab:q\endcsname{{I.4.3}{}{}{}{}}
+\expandafter\gdef\csname r@slab:int\endcsname{{I.4.4}{}{}{}{}}
+\expandafter\gdef\csname r@slab:skel\endcsname{{I.4.2}{}{}{}{}}
+\expandafter\gdef\csname r@slab:eqG\endcsname{{I.4.5}{}{}{}{}}
+\expandafter\gdef\csname r@slab:pair\endcsname{{I.4.3}{}{}{}{}}
+\expandafter\gdef\csname r@slab:one\endcsname{{I.4.6}{}{}{}{}}
+\expandafter\gdef\csname r@slab:H\endcsname{{I.4.7}{}{}{}{}}
+\expandafter\gdef\csname r@slab:J\endcsname{{I.4.4}{}{}{}{}}
+\expandafter\gdef\csname r@slab:response\endcsname{{I.4.4}{}{}{}{}}
+\expandafter\gdef\csname r@slab:F\endcsname{{I.4.8}{}{}{}{}}
+\expandafter\gdef\csname r@slab:resp\endcsname{{I.4.5}{}{}{}{}}
+\expandafter\gdef\csname r@slab:h\endcsname{{I.4.9}{}{}{}{}}
+\expandafter\gdef\csname r@slab:main\endcsname{{I.4.6}{}{}{}{}}
+\expandafter\gdef\csname r@slab:ineq\endcsname{{I.4.10}{}{}{}{}}
+\expandafter\gdef\csname r@slab:B\endcsname{{I.4.11}{}{}{}{}}
+\expandafter\gdef\csname r@slab:sub\endcsname{{I.4.12}{}{}{}{}}
+\expandafter\gdef\csname r@slab:cube\endcsname{{I.4.7}{}{}{}{}}
+\expandafter\gdef\csname r@slab:dom\endcsname{{I.4.13}{}{}{}{}}
+\expandafter\gdef\csname r@slab:in\endcsname{{I.4.8}{}{}{}{}}
+\expandafter\gdef\csname r@sec:mix3\endcsname{{I.5}{}{}{}{}}
+\expandafter\gdef\csname r@mix3:setting\endcsname{{I.5.1}{}{}{}{}}
+\expandafter\gdef\csname r@mix3:g\endcsname{{I.5.1}{}{}{}{}}
+\expandafter\gdef\csname r@mix3:thm\endcsname{{I.5.1}{}{}{}{}}
+\expandafter\gdef\csname r@mix3:cross\endcsname{{I.5.2}{}{}{}{}}
+\expandafter\gdef\csname r@mix3:extremal\endcsname{{I.5.2}{}{}{}{}}
+\expandafter\gdef\csname r@mix3:cut\endcsname{{I.5.3}{}{}{}{}}
+\expandafter\gdef\csname r@mix3:fluxbound\endcsname{{I.5.3}{}{}{}{}}
+\expandafter\gdef\csname r@mix3:exit\endcsname{{I.5.4}{}{}{}{}}
+\expandafter\gdef\csname r@mix3:one\endcsname{{I.5.5}{}{}{}{}}
+\expandafter\gdef\csname r@mix3:compose\endcsname{{I.5.6}{}{}{}{}}
+\expandafter\gdef\csname r@mix3:hybrid\endcsname{{I.5.4}{}{}{}{}}
+\expandafter\gdef\csname r@sec:read3\endcsname{{I.6}{}{}{}{}}
+\expandafter\gdef\csname r@read3:insert\endcsname{{I.6.1}{}{}{}{}}
+\expandafter\gdef\csname r@read3:layer\endcsname{{I.6.2}{}{}{}{}}
+\expandafter\gdef\csname r@read3:Y\endcsname{{I.6.1}{}{}{}{}}
+\expandafter\gdef\csname r@read3:cov\endcsname{{I.6.3}{}{}{}{}}
+\expandafter\gdef\csname r@read3:gauss\endcsname{{I.6.4}{}{}{}{}}
+\expandafter\gdef\csname r@read3:dom\endcsname{{I.6.2}{}{}{}{}}
+\expandafter\gdef\csname r@read3:G\endcsname{{I.6.3}{}{}{}{}}
+\expandafter\gdef\csname r@read3:p\endcsname{{I.6.4}{}{}{}{}}
+\expandafter\gdef\csname r@read3:blocks\endcsname{{I.6.5}{}{}{}{}}
+\expandafter\gdef\csname r@read3:square\endcsname{{I.6.5}{}{}{}{}}
+\expandafter\gdef\csname r@read3:exp\endcsname{{I.6.6}{}{}{}{}}
+\expandafter\gdef\csname r@read3:main\endcsname{{I.6.6}{}{}{}{}}
+\expandafter\gdef\csname r@read3:H5\endcsname{{I.6.7}{}{}{}{}}
+\expandafter\gdef\csname r@sec:frame3\endcsname{{I.7}{}{}{}{}}
+\expandafter\gdef\csname r@frame3:field\endcsname{{I.7.1}{}{}{}{}}
+\expandafter\gdef\csname r@frame3:compare\endcsname{{I.7.1}{}{}{}{}}
+\expandafter\gdef\csname r@frame3:cut\endcsname{{I.7.2}{}{}{}{}}
+\expandafter\gdef\csname r@frame3:second\endcsname{{I.7.1}{}{}{}{}}
+\expandafter\gdef\csname r@frame3:h\endcsname{{I.7.3}{}{}{}{}}
+\expandafter\gdef\csname r@frame3:local\endcsname{{I.7.2}{}{}{}{}}
+\expandafter\gdef\csname r@frame3:check\endcsname{{I.7.4}{}{}{}{}}
+\expandafter\gdef\csname r@frame3:covh\endcsname{{I.7.3}{}{}{}{}}
+\expandafter\gdef\csname r@sec:plane\endcsname{{I.8}{}{}{}{}}
+\expandafter\gdef\csname r@plane:setting\endcsname{{I.8.1}{}{}{}{}}
+\expandafter\gdef\csname r@plane:split\endcsname{{I.8.1}{}{}{}{}}
+\expandafter\gdef\csname r@plane:S\endcsname{{I.8.1}{}{}{}{}}
+\expandafter\gdef\csname r@plane:exit\endcsname{{I.8.2}{}{}{}{}}
+\expandafter\gdef\csname r@plane:F\endcsname{{I.8.2}{}{}{}{}}
+\expandafter\gdef\csname r@plane:resp\endcsname{{I.8.3}{}{}{}{}}
+\expandafter\gdef\csname r@plane:sandwich\endcsname{{I.8.3}{}{}{}{}}
+\expandafter\gdef\csname r@plane:V\endcsname{{I.8.4}{}{}{}{}}
+\expandafter\gdef\csname r@plane:linear\endcsname{{I.8.4}{}{}{}{}}
+\expandafter\gdef\csname r@plane:apriori\endcsname{{I.8.5}{}{}{}{}}
+\expandafter\gdef\csname r@plane:barriers\endcsname{{I.8.6}{}{}{}{}}
+\expandafter\gdef\csname r@plane:half\endcsname{{I.8.7}{}{}{}{}}
+\expandafter\gdef\csname r@plane:slab\endcsname{{I.8.5}{}{}{}{}}
+\expandafter\gdef\csname r@plane:ode\endcsname{{I.8.8}{}{}{}{}}
+\expandafter\gdef\csname r@plane:g\endcsname{{I.8.9}{}{}{}{}}
+\expandafter\gdef\csname r@plane:pairA\endcsname{{I.8.10}{}{}{}{}}
+\expandafter\gdef\csname r@plane:int\endcsname{{I.8.11}{}{}{}{}}
+\expandafter\gdef\csname r@plane:lower\endcsname{{I.8.7}{}{}{}{}}
+\expandafter\gdef\csname r@plane:decay\endcsname{{I.8.8}{}{}{}{}}
+\expandafter\gdef\csname r@plane:flux\endcsname{{I.8.9}{}{}{}{}}
+\expandafter\gdef\csname r@sec:time\endcsname{{I.9}{}{}{}{}}
+\expandafter\gdef\csname r@time:setting\endcsname{{I.9.1}{}{}{}{}}
+\expandafter\gdef\csname r@time:law\endcsname{{I.9.1}{}{}{}{}}
+\expandafter\gdef\csname r@time:martingale\endcsname{{I.9.1}{}{}{}{}}
+\expandafter\gdef\csname r@time:gross\endcsname{{I.9.2}{}{}{}{}}
+\expandafter\gdef\csname r@time:LSI\endcsname{{I.9.2}{}{}{}{}}
+\expandafter\gdef\csname r@time:two\endcsname{{I.9.3}{}{}{}{}}
+\expandafter\gdef\csname r@time:cov\endcsname{{I.9.3}{}{}{}{}}
+\expandafter\gdef\csname r@sec:mark11\endcsname{{I.10}{}{}{}{}}
+\expandafter\gdef\csname r@mark11:thm\endcsname{{I.10.1}{}{}{}{}}
+\expandafter\gdef\csname r@mark11:setting\endcsname{{I.10.2}{}{}{}{}}
+\expandafter\gdef\csname r@mark11:decay\endcsname{{I.10.1}{}{}{}{}}
+\expandafter\gdef\csname r@mark11:S\endcsname{{I.10.2}{}{}{}{}}
+\expandafter\gdef\csname r@mark11:low\endcsname{{I.10.3}{}{}{}{}}
+\expandafter\gdef\csname r@mark11:flux\endcsname{{I.10.4}{}{}{}{}}
+\expandafter\gdef\csname r@mark11:assoc\endcsname{{I.10.5}{}{}{}{}}
+\expandafter\gdef\csname r@mark11:hess\endcsname{{I.10.6}{}{}{}{}}
+\expandafter\gdef\csname r@mark11:convex\endcsname{{I.10.2}{}{}{}{}}
+\expandafter\gdef\csname r@mark11:form\endcsname{{I.10.7}{}{}{}{}}
+\expandafter\gdef\csname r@mark11:one\endcsname{{I.10.3}{}{}{}{}}
+\expandafter\gdef\csname r@mark11:grad\endcsname{{I.10.8}{}{}{}{}}
+\expandafter\gdef\csname r@mark11:local\endcsname{{I.10.4}{}{}{}{}}
+\expandafter\gdef\csname r@mark11:energy\endcsname{{I.10.9}{}{}{}{}}
+\expandafter\gdef\csname r@mark11:finite\endcsname{{I.10.5}{}{}{}{}}
+\expandafter\gdef\csname r@mark11:time\endcsname{{I.10.10}{}{}{}{}}
+\expandafter\gdef\csname r@sec:rows11\endcsname{{I.11}{}{}{}{}}
+\expandafter\gdef\csname r@rows11:gamma\endcsname{{I.11.1}{}{}{}{}}
+\expandafter\gdef\csname r@rows11:LSI\endcsname{{I.11.1}{}{}{}{}}
+\expandafter\gdef\csname r@rows11:ito\endcsname{{I.11.2}{}{}{}{}}
+\expandafter\gdef\csname r@rows11:stab\endcsname{{I.11.3}{}{}{}{}}
+\expandafter\gdef\csname r@rows11:growth\endcsname{{I.11.4}{}{}{}{}}
+\expandafter\gdef\csname r@rows11:lattice\endcsname{{I.11.2}{}{}{}{}}
+\expandafter\gdef\csname r@rows11:two\endcsname{{I.11.5}{}{}{}{}}
+\expandafter\gdef\csname r@rows11:limit\endcsname{{I.11.3}{}{}{}{}}
+\expandafter\gdef\csname r@rows11:H\endcsname{{I.11.4}{}{}{}{}}
+\expandafter\gdef\csname r@rows11:linear\endcsname{{I.11.5}{}{}{}{}}
+\expandafter\gdef\csname r@sec:introK\endcsname{{II.1}{}{}{}{}}
+\expandafter\gdef\csname r@thm:K1\endcsname{{II.1.1}{}{}{}{}}
+\expandafter\gdef\csname r@thm:K2\endcsname{{II.1.2}{}{}{}{}}
+\expandafter\gdef\csname r@thm:K3\endcsname{{II.1.3}{}{}{}{}}
+\expandafter\gdef\csname r@sec:unqh\endcsname{{II.2}{}{}{}{}}
+\expandafter\gdef\csname r@unqh:main\endcsname{{II.2.1}{}{}{}{}}
+\expandafter\gdef\csname r@unqh:setting\endcsname{{II.2.2}{}{}{}{}}
+\expandafter\gdef\csname r@unqh:inputs\endcsname{{II.2.2}{}{}{}{}}
+\expandafter\gdef\csname r@unqh:A\endcsname{{II.2.1}{}{}{}{}}
+\expandafter\gdef\csname r@unqh:pf\endcsname{{II.2.3}{}{}{}{}}
+\expandafter\gdef\csname r@unqh:form\endcsname{{II.2.2}{}{}{}{}}
+\expandafter\gdef\csname r@unqh:twine\endcsname{{II.2.3}{}{}{}{}}
+\expandafter\gdef\csname r@unqh:rho\endcsname{{II.2.4}{}{}{}{}}
+\expandafter\gdef\csname r@unqh:log\endcsname{{II.2.4}{}{}{}{}}
+\expandafter\gdef\csname r@unqh:dlog\endcsname{{II.2.5}{}{}{}{}}
+\expandafter\gdef\csname r@unqh:mean\endcsname{{II.2.6}{}{}{}{}}
+\expandafter\gdef\csname r@unqh:quot\endcsname{{II.2.5}{}{}{}{}}
+\expandafter\gdef\csname r@unqh:zeroform\endcsname{{II.2.7}{}{}{}{}}
+\expandafter\gdef\csname r@unqh:K\endcsname{{II.2.8}{}{}{}{}}
+\expandafter\gdef\csname r@unqh:gram\endcsname{{II.2.9}{}{}{}{}}
+\expandafter\gdef\csname r@unqh:seq\endcsname{{II.2.10}{}{}{}{}}
+\expandafter\gdef\csname r@sec:fmh\endcsname{{II.3}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:sec\endcsname{{II.3.1}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:w\endcsname{{II.3.1}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:gauss\endcsname{{II.3.2}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:cyl\endcsname{{II.3.1}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:far\endcsname{{II.3.3}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:slope\endcsname{{II.3.2}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:step\endcsname{{II.3.3}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:limit\endcsname{{II.3.2}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:grad\endcsname{{II.3.4}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:corr\endcsname{{II.3.5}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:limitform\endcsname{{II.3.6}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:H0\endcsname{{II.3.7}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:main\endcsname{{II.3.4}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:defect\endcsname{{II.3.8}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:trial\endcsname{{II.3.9}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:two\endcsname{{II.3.3}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:strip\endcsname{{II.3.5}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:conv\endcsname{{II.3.10}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:eq\endcsname{{II.3.11}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:cyl2\endcsname{{II.3.6}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:zero\endcsname{{II.3.4}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:localF\endcsname{{II.3.12}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:zeroform\endcsname{{II.3.13}{}{}{}{}}
+\expandafter\gdef\csname r@fmh:span\endcsname{{II.3.7}{}{}{}{}}
+\expandafter\gdef\csname r@sec:skh\endcsname{{II.4}{}{}{}{}}
+\expandafter\gdef\csname r@skh:sec\endcsname{{II.4.1}{}{}{}{}}
+\expandafter\gdef\csname r@skh:walk\endcsname{{II.4.1}{}{}{}{}}
+\expandafter\gdef\csname r@skh:dt\endcsname{{II.4.2}{}{}{}{}}
+\expandafter\gdef\csname r@skh:exact\endcsname{{II.4.1}{}{}{}{}}
+\expandafter\gdef\csname r@skh:moments\endcsname{{II.4.3}{}{}{}{}}
+\expandafter\gdef\csname r@skh:below\endcsname{{II.4.4}{}{}{}{}}
+\expandafter\gdef\csname r@skh:kernels\endcsname{{II.4.2}{}{}{}{}}
+\expandafter\gdef\csname r@skh:thm\endcsname{{II.4.3}{}{}{}{}}
+\expandafter\gdef\csname r@skh:first\endcsname{{II.4.5}{}{}{}{}}
+\expandafter\gdef\csname r@mom12:sec\endcsname{{II.4.2}{}{}{}{}}
+\expandafter\gdef\csname r@skh:bound\endcsname{{II.4.4}{}{}{}{}}
+\expandafter\gdef\csname r@mom12:identity\endcsname{{II.4.5}{}{}{}{}}
+\expandafter\gdef\csname r@mom12:parts\endcsname{{II.4.6}{}{}{}{}}
+\expandafter\gdef\csname r@mom12:fisher\endcsname{{II.4.7}{}{}{}{}}
+\expandafter\gdef\csname r@mom12:var\endcsname{{II.4.8}{}{}{}{}}
+\expandafter\gdef\csname r@mom12:v\endcsname{{II.4.9}{}{}{}{}}
+\expandafter\gdef\csname r@bey:sec\endcsname{{II.4.3}{}{}{}{}}
+\expandafter\gdef\csname r@bey:thm\endcsname{{II.4.6}{}{}{}{}}
+\expandafter\gdef\csname r@bey:cyl\endcsname{{II.4.7}{}{}{}{}}
+\expandafter\gdef\csname r@bey:rare\endcsname{{II.4.8}{}{}{}{}}
+\expandafter\gdef\csname r@bey:mix\endcsname{{II.4.9}{}{}{}{}}
+\expandafter\gdef\csname r@bey:var\endcsname{{II.4.10}{}{}{}{}}
+\expandafter\gdef\csname r@sec:mass12\endcsname{{II.5}{}{}{}{}}
+\expandafter\gdef\csname r@mass12:masses\endcsname{{II.5.1}{}{}{}{}}
+\expandafter\gdef\csname r@mass12:KL\endcsname{{II.5.1}{}{}{}{}}
+\expandafter\gdef\csname r@mass12:onefield\endcsname{{II.5.2}{}{}{}{}}
+\expandafter\gdef\csname r@mass12:rho\endcsname{{II.5.2}{}{}{}{}}
+\expandafter\gdef\csname r@mass12:shells\endcsname{{II.5.3}{}{}{}{}}
+\expandafter\gdef\csname r@mass12:decay\endcsname{{II.5.4}{}{}{}{}}
+\expandafter\gdef\csname r@mass12:cross\endcsname{{II.5.3}{}{}{}{}}
+\expandafter\gdef\csname r@mass12:list\endcsname{{II.5.5}{}{}{}{}}
+\expandafter\gdef\csname r@mass12:rates\endcsname{{II.5.4}{}{}{}{}}
+\expandafter\gdef\csname r@mass12:sum\endcsname{{II.5.6}{}{}{}{}}
+\expandafter\gdef\csname r@mass12:three\endcsname{{II.5.7}{}{}{}{}}
+\expandafter\gdef\csname r@sec:strict12\endcsname{{II.6}{}{}{}{}}
+\expandafter\gdef\csname r@strict12:rows\endcsname{{II.6.1}{}{}{}{}}
+\expandafter\gdef\csname r@strict12:main\endcsname{{II.6.1}{}{}{}{}}
+\expandafter\gdef\csname r@strict12:huang\endcsname{{II.6.2}{}{}{}{}}
+\expandafter\gdef\csname r@strict12:limit\endcsname{{II.6.2}{}{}{}{}}
+\expandafter\gdef\csname r@strict12:pole\endcsname{{II.6.3}{}{}{}{}}
+\expandafter\gdef\csname r@strict12:strict\endcsname{{II.6.3}{}{}{}{}}
+\expandafter\gdef\csname r@line12:moments\endcsname{{II.7.1}{}{}{}{}}
+\expandafter\gdef\csname r@line12:pair\endcsname{{II.7.1}{}{}{}{}}
+\expandafter\gdef\csname r@line12:KL\endcsname{{II.7.2}{}{}{}{}}
+\expandafter\gdef\csname r@sec:one12\endcsname{{II.8}{}{}{}{}}
+\expandafter\gdef\csname r@one12:main\endcsname{{II.8.1}{}{}{}{}}
+\expandafter\gdef\csname r@one12:lists\endcsname{{II.8.2}{}{}{}{}}
+\expandafter\gdef\csname r@one12:smear\endcsname{{II.8.3}{}{}{}{}}
+\expandafter\gdef\csname r@one12:pole\endcsname{{II.8.1}{}{}{}{}}
+\expandafter\gdef\csname r@one12:meet\endcsname{{II.8.4}{}{}{}{}}
+\expandafter\gdef\csname r@one12:second\endcsname{{II.8.2}{}{}{}{}}
+\expandafter\gdef\csname r@one12:one\endcsname{{II.8.3}{}{}{}{}}
+\expandafter\gdef\csname r@one12:far\endcsname{{II.8.4}{}{}{}{}}
+\expandafter\gdef\csname r@one12:minors\endcsname{{II.8.5}{}{}{}{}}
+\expandafter\gdef\csname r@one12:long\endcsname{{II.8.5}{}{}{}{}}
+\expandafter\gdef\csname r@one12:span\endcsname{{II.8.6}{}{}{}{}}
+\expandafter\gdef\csname r@one12:even\endcsname{{II.8.8}{}{}{}{}}
+\expandafter\gdef\csname r@one12:evenlists\endcsname{{II.8.6}{}{}{}{}}
+
+\title[Slow-Particle Hard-Disk Scattering in 3D $\phi^4$ Theory]{Slow Particles Scatter Like Hard Disks in the Mean at Every Positive Coupling in Symmetric Above-Critical 3D $\phi^4$ Theory}
+\author{Dave Goel}
+\subjclass[2020]{Primary 81T08; Secondary 81U20, 81T10, 82B20}
+\keywords{three-dimensional $\phi^4$ quantum field theory, two-dimensional $\phi^4$ theory, 3D Ising scaling limit, two-particle scattering, low-energy universality, hard-disk scattering, random current representation}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25629357}{December 25, 2026, 13:10 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/QSVBT.LVNBQ}{mathpreprints.org/QSVBT.LVNBQ}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We study how two of the lightest particles of the $\phi^4$ quantum field theory in three space-time dimensions act on each other, for every positive coupling and every mass above the critical one, without a linear term. We prove that they scatter, also into other directions. Slow ones scatter like hard disks in quantum mechanics: for pairs without angular momentum, a logarithmically weighted mean of the scattering strength $1-\operatorname{Re}\mathsf s_0(k)$ at small momenta has the same limit as for hard disks of any fixed positive radius, for every positive coupling, however small. The same law holds for the scaling limit of the Ising model in three dimensions above its critical temperature, where nothing is small. In two dimensions, for every coupling $\lambda>0$, if the vacuum is unique and there is a mass gap, two of the lightest particles scatter too, and the phase of two slow particles tends to $-1$ in the mean. For weak coupling it was known that the scattering matrix is not the identity, and there Bros and Iagolnitzer found the law for slow particles, for the amplitude itself. Our law is one for mean values, but it holds for every positive coupling. We use that all states of these theories consist of particles, and that the lightest particle is unique, which was proved in earlier papers.
+The proof has two parts. An inequality of Huang for random currents gives a strict bound for the four-point function that does not depend on the lattice spacing. Near the threshold, below the physical cut, the derivative of the amplitude with respect to the energy is asymptotic to the squared norm of a state. Computing this norm gives a differential equation for the negative reciprocal of the amplitude. This state consists almost completely of two distant particles, so its norm can be computed.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/QSVBT.LVNBQ}{mathpreprints.org/QSVBT.LVNBQ} and \href{https://github.com/david44hello/paper_3d-phi4-hard-disk-slow-scattering/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-25, 13:10 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25629357}{doi:10.5281/zenodo.25629357} (latest \href{https://doi.org/10.5281/zenodo.25629356}{25629356}) \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-phi4-hard-disk-slow-scattering/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Two particles at low energy}\label{sec:introL}
+\begin{itemize}[leftmargin=*]
+\item We prove that two of the lightest particles of the $\phi^4$ theory in three space-time dimensions scatter at energies just above the threshold, for every coupling $\lambda>0$ and every mass above the critical one. With a positive probability they change their directions.
+\item We prove that slow ones scatter like hard disks, whatever the positive coupling $\lambda>0$ is. This is a statement on mean values of the zero-angular-momentum scattering strength $1-\operatorname{Re}\mathsf s_0(k)$. For weak coupling Bros and Iagolnitzer (1998) found the law for the amplitude itself. It holds in the Ising theory too, which has no coupling constant.
+\item We prove that in the $\phi^4$ theory in two dimensions the phase of two slow particles tends to $-1$ in the mean, for every $\lambda>0$, if the vacuum is unique and there is a mass gap.
+\end{itemize}
+
+\subsection{Results}
+The $\phi^4$ theory in three dimensions is the simplest interacting quantum field theory that needs a renormalization of the mass. Without a linear term the Euclidean field $X$ on $\R^3$ has formally the law
+\[
+ \exp\Big(-\int_{\R^3}\big(\tfrac12|\nabla X|^2+\tfrac12(1+\mu-\infty)X^2+\lambda X^4\big)\Big)\prod_xdX(x),\qquad\lambda>0,\ \mu\in\R .
+\]
+It is constructed as a limit of lattice fields, whose mass term contains the usual two counterterms \eqref{frame3:S}. (The companion papers also treat a linear term with a coefficient $h$. In this paper $h=0$.) Let $\mu_c(\lambda)$ be the infimum of the numbers $\mu$ for which the susceptibility of the lattice fields is bounded, uniformly in the volume and in small lattice spacings. For $\mu>\mu_c(\lambda)$ Peroni and Weber \cite{PW} proved that the limit exists, that it is invariant under all Euclidean motions, and that it defines a quantum field theory in two space dimensions with a unique vacuum $\Omega$ and a mass gap $m>0$. Let $\cH$ be its Hilbert space, $H$ the Hamiltonian, $\mathbf P$ the momentum, $M=(H^2-|\mathbf P|^2)^{1/2}$ the mass operator, $\cH_{\rm p}$ the closed span of the eigenvectors of $M$ that are orthogonal to $\Omega$, and $\Gamma(\cH_{\rm p})$ the symmetric Fock space over $\cH_{\rm p}$.
+
+We use two results on this theory.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Completeness} \cite{PartJ}. There are unitary maps $\Omega_+,\Omega_-:\Gamma(\cH_{\rm p})\to\cH$ that intertwine the representations of the connected Poincar\'e group. On particles with different velocities they are the limits, as $t\to+\infty$ and $t\to-\infty$, of products of localized states of the single particles. So every state is a scattering state, and $\Omega_+^*\Omega_-$ is the scattering matrix.
+\item \emph{One lightest particle} \cite{PartK}. The eigenspace $\mathcal K$ of $M$ for the mass gap $m$ is an irreducible representation of the connected Poincar\'e group with spin zero. It is the closed span of the projections of the vectors $X(f)\Omega$ to this eigenspace, where $f$ runs through the test functions with compact support at positive times. The vectors in $\mathcal K$ change their sign with the field.
+\end{enumerate}
+The next two theorems say how two particles in $\mathcal K$ act on each other.
+\begin{theorem}[Scattering]\label{thm:scatter}
+Let $\lambda>0$ and $\mu>\mu_c(\lambda)$. There are wave packets $f,g$ of two particles in $\mathcal K$ with
+\[
+ \langle\Omega_+g,\Omega_-f\rangle\ne\langle g,f\rangle .
+\]
+The total momentum of $f$ and $g$ can be taken as close to zero as we like, and their energies in any open interval above $2m$ that is close enough to $2m$. The directions of the relative momentum before and after the collision, in the frame where the centre of mass rests, can be restricted to any two nonempty open arcs. Here a direction and its opposite are not distinguished, since the two particles are identical.
+\end{theorem}
+If the two arcs are disjoint, also after an exchange of the particles, then $\langle g,f\rangle=0$. So the particles change their directions with a positive probability.
+
+Very slow particles scatter in a universal way. Let $k>0$ be the length of the relative momentum of two particles in $\mathcal K$ in the frame where their centre of mass rests, and let $\mathsf s_0(k)$ be the matrix element of $\Omega_+^*\Omega_-$ between pairs without angular momentum in this frame (Section~\ref{sec:slow3}). By (a) and (b) it is a phase, if $k$ is small (see Section~\ref{sec:shp12}), and $1-\operatorname{Re}\mathsf s_0=\frac12|1-\mathsf s_0|^2$ measures the strength of the scattering. For free particles $\mathsf s_0=1$.
+\begin{theorem}[Slow particles]\label{thm:slow3}
+Let $\lambda>0$ and $\mu>\mu_c(\lambda)$. Then
+\begin{equation}\label{introl:law}
+ \lim_{\kappa\to0}\ \log\frac1\kappa\int_0^\kappa\big(1-\operatorname{Re}\mathsf s_0(k)\big)\,\frac{dk}k=\frac{\pi^2}2 .
+\end{equation}
+The same holds for the lightest particle in the scaling limit of the Ising model with nearest neighbors in three dimensions, without a field, when the temperature decreases to the critical one.
+\end{theorem}
+For two hard disks of any fixed positive exclusion radius $a$ in quantum mechanics, the Dirichlet boundary condition gives $\tan\delta_0(k)=\mathrm J_0(ka)/\mathrm Y_0(ka)$, and hence the limiting constant in \eqref{introl:law} is $\frac{\pi^2}2$. (Here $\mathrm J_0$ and $\mathrm Y_0$ are the Bessel functions; elsewhere $J_0(z)$ is the scattering amplitude.) For $\lambda=0$ the integral is zero, so the limit is not continuous at $\lambda=0$. The Ising theory has no coupling constant, and nothing in it is small. Nevertheless its slow particles scatter like those of every $\phi^4$ theory with $\lambda>0$. The theorem is contained in Theorem~\ref{shp12:main}(i) and Corollary~\ref{shp12:ising}. For the Ising theory completeness was proved in \cite{PartTwo}, scattering in \cite{Goel223}, and the uniqueness of the lightest particle in \cite{PartK}.
+
+In two space-time dimensions there are no arcs of directions, since in one space dimension two identical particles can only keep or exchange their momenta. So their scattering just above $2m$ is the multiplication by one number $\mathsf s(k)$ of modulus one.
+\begin{theorem}[Two dimensions]\label{thm:linel}
+Consider the $\phi^4$ theory in two space-time dimensions with $\lambda>0$ and without a linear term, for a mass for which it has a unique vacuum and a mass gap. Two of its lightest particles scatter: $\mathsf s$ differs from one on a set of positive measure in every interval $(0,\epsilon)$. For slow particles
+\[
+ \lim_{\varepsilon\to0}\frac1\varepsilon\int_0^\varepsilon|\mathsf s(k)+1|^2\,dk=0 .
+\]
+\end{theorem}
+So slow particles on a line behave like impenetrable ones, or like free fermions, however small $\lambda>0$ is. This is contained in Theorems~\ref{line12:main} and~\ref{shp12:main}(ii).
+
+\subsection{Prior work}
+\emph{Scattering.} For weak coupling the scattering matrix is not the identity. This was proved in two dimensions by Osterwalder and S\'en\'eor \cite{OsterwalderSeneor} and by Eckmann, Epstein and Fr\"ohlich \cite{EckmannEpsteinFrohlich}, and in three dimensions by Constantinescu \cite{Constantinescu}. For theories with weak coupling in two and three dimensions Bros and Iagolnitzer obtained completeness in the region of two particles from properties of the kernel of Bethe and Salpeter \cite{BrosIagolnitzer}. We know of no earlier result for a coupling that is not small. A field that is not Gaussian is not enough for such a statement, since nonlinear functions of a free field have nonzero higher cumulants too. For the scaling limit of the Ising model in three dimensions above the critical temperature we proved scattering in \cite{Goel223}, for the maps of Haag and Ruelle. We follow the plan of that paper, but our theorem is about the maps $\Omega_\pm$, and we need no fields at real times.
+
+\emph{Slow particles.} In quantum mechanics two slow particles in the plane without angular momentum have the leading phase shift $\delta_0\sim-\frac\pi2\big(\log\frac1k\big)^{-1}$ for hard disks of any fixed positive radius and for large classes of potentials, apart from exceptional cases; the radius or potential enters the next term. Earlier field-theoretic analyses by Bros and Iagolnitzer (building on their general partial-wave representation) and by Chadan, Khuri, Martin and Wu, using analyticity, elastic unitarity, and a regularity assumption at physical energies just above the threshold (such as continuity of the amplitude or partial wave), show that either $\delta_0$ has this logarithmic form or $\delta_0=O(k^2)$ \cite[(1) and the text after it]{BrosIagolnitzer98}, \cite[Section~3]{ChadanKhuriMartinWu}. In their 1998 letter \cite{BrosIagolnitzer98}, which outlines constructive estimates using the kernel of Bethe and Salpeter, Bros and Iagolnitzer obtained the logarithmic alternative for weakly coupled theories (including $\phi^4$ in three dimensions), argued that it is generic in general relativistic quantum field theory, and noted that at weak coupling the region where the law is visible shrinks like $\exp(-\mathrm{const}/\lambda)$. Theorem~\ref{thm:slow3} is about every positive coupling, and it assumes no continuity of the amplitude. But it is a statement about mean values. In two dimensions the value $-1$ at the threshold is expected in general, and it is known in many models that can be solved.
+
+\subsection{Why the particles scatter}
+If the particles did not act on each other, the fourth cumulant of the field would vanish at the physical momenta of the lightest particle, after its four poles are removed. We bound this quantity away from zero at imaginary momenta, below the threshold of two particles, and then continue it to physical momenta. The bound comes from an inequality of Huang for the common points of random currents \cite{Huang}. A $\phi^4$ spin is a limit of blocks of Ising spins \cite{GriffithsSimon}, and the common site runs over a block. For $D=-\frac12U_4$, where $U_4$ is the fourth cumulant, and for vectors with $|q_i|<m$ this gives
+\begin{equation}\label{introl:strict}
+ \int D(x_1,x_2,x_3,0)\,e^{\sum q_i\cdot x_i}\,dx_1dx_2dx_3\ \ge\ \Big(\mathcal B(q)+\frac2{3\lambda}\Big)^{-1}\prod_{i=1}^4\int e^{q_i\cdot x}\,G(x)\,dx ,\qquad q_3=-q_1,\ q_4=-q_2,
+\end{equation}
+where $G$ is the pair function and $\mathcal B(q)$ is a sum of integrals of $G(x)^2$ with exponential weights (Proposition~\ref{strict12:strict}). Each of the four factors on the right side has the pole of the particle at $|q_i|=m$, and $\mathcal B(q)$ stays bounded there, if $q_1\ne\pm q_2$. The counterterms do not appear, and there is no loss when the lattice spacing tends to zero, because $G^2$ is locally integrable in three dimensions. The number $\frac2{3\lambda}$ comes from the cases in which the two common points in the second moment of Proposition~\ref{strict12:rows} are the very same Ising spin of a block. For small $\lambda$ it dominates, and the bound is of the order $\lambda$, as it should be.
+
+For the continuation we need three facts about the theory. The states that are even under the change of sign of the field and orthogonal to the vacuum have masses of at least $2m$. On the odd states the spectrum of the mass below $3m$ consists of isolated masses, each with finitely many particles. Both are proved in \cite{PartK}. And the fourth cumulant decays with the right rate, when one or two of its points are far away in time. For this we cut the field at several times, and use the Markov property from \cite{PartJ}. At physical momenta the four-point function has to be compared with the maps $\Omega_\pm$. Two Euclidean fields at a large distance are almost independent, so they create a product of two localized states, and $\Omega_\pm$ are the limits of such products.
+
+\subsection{Why slow particles are universal}
+At the threshold of two particles $\mathcal B(q)$ diverges, and its leading term contains only the mass $m$ and the residue $Z$ of the pole of the pair function. In three dimensions it is a logarithm. So it dominates the term $\frac2{3\lambda}$, and the lower bound for the scattering amplitude below the threshold does not depend on $\lambda$. An upper bound of the same form follows from $|\mathsf s_0|\le1$. The two bounds differ by a factor of two. To close this gap let $J_0$ be the amplitude at an energy $z$ below the threshold (Section~\ref{sec:slow3}). It is real. The derivative of $-1/J_0$ with respect to $z$ is the square of the norm of a state, divided by $J_0^2$, up to a relative error that tends to zero at the threshold. Near the threshold this norm tends to infinity, by the lower bound. At bounded energies the states of a bounded region of space form a compact set, up to small errors. So nearly all of this state is a pair of particles at a large distance, and its wave function is known: it is the amplitude times a Green function of the free motion. Hence we know the derivative up to a small relative error, and we integrate it. The same proof works in two dimensions, where $\mathcal B(q)$ diverges like the inverse of the relative momentum.
+
+Here we need that the lightest particle is unique. If there were a second particle with the mass $m$, the pair could turn into pairs of the other particles, and a part of the state would be lost for the amplitude. For a sum of independent copies of one field this happens, and the limit in \eqref{introl:law} is smaller (Section~\ref{sec:shp12}).
+
+\subsection{What is not covered}
+We do not know the function $\mathsf s_0(k)$ at a single small $k$, only its mean values, and we do not know how small $k$ has to be. In our lower bound, for fixed $m$ and $Z$, the logarithm is larger than the term $\frac2{3\lambda}$ only at momenta that are exponentially small in $\frac1\lambda$. This does not tell at which momenta the law becomes visible. With a linear term we do not know that the particles scatter, because the inequality of Huang needs the symmetry of the spins. The case $\mu\le\mu_c(\lambda)$ is not treated.
+
+\subsection{Plan}
+Section~\ref{sec:decay12} contains the facts about the masses that we use, and the decay of the fourth cumulant in time. In Section~\ref{sec:source12} we connect two distant Euclidean fields with $\Omega_\pm$, and in Section~\ref{sec:scat12} we prove Theorem~\ref{thm:scatter}. Section~\ref{sec:line12} contains the changes for two dimensions. The last two sections are about slow particles: first bounds in three dimensions (Section~\ref{sec:slow3}), and the limits in two and three dimensions (Section~\ref{sec:shp12}).
+
+\emph{Letters.} We write $x=(x_0,x')$ with the time $x_0$, and $X_t(g)=X(\delta_t\otimes g)$ for the field at the time $t$. The letter $\Omega$ is the vacuum, and $\Omega_\pm$ are the maps in (a). Numbers that begin with I refer to \cite{PartJ}, and those that begin with II to \cite{PartK}. So Theorem~\ref{mass12:masses} is a theorem in \cite{PartK}.
+
+
+\section{The decay in time}\label{sec:decay12}
+From now on $\lambda>0$, $\mu>\mu_c(\lambda)$, and $|\cdot|$ is the Euclidean norm. Tests are smooth functions with compact support. Let $m$ be the mass gap and $G(x-y)$ the pair function of $X$. The law of $X$ is even. So $X\mapsto-X$ defines a unitary involution $\mathsf F$ on $\cH$, the \emph{flip}, which commutes with the representation of the Poincar\'e group. We call the elements of its eigenspaces $\cH_+$ and $\cH_-$ even and odd. We use the following facts about the masses, Theorem~\ref{mass12:masses}: on the even vectors that are orthogonal to $\Omega$ we have $M\ge2m$; for every $b<3m$ there are only finitely many odd particles with masses in $(0,b]$; and there are $Z>0$, $m'>m$ and a measure $\rho'\ge0$ on $[m',\infty)$ with $\int s^{-2}\rho'(ds)<\infty$ and
+\[
+ G(x)=Z\,\frac{e^{-m|x|}}{4\pi|x|}+\int\frac{e^{-s|x|}}{4\pi|x|}\,\rho'(ds)\qquad(x\ne0).
+\]
+By Theorem~\ref{one12:main} there is exactly one particle with the mass $m$. It has spin zero, it is odd, and its states are the closed span $\mathcal K$ of the vectors $\one_{\{m\}}(M)X(f)\Omega$ with tests $f$ that have support in $\{x_0>0\}$. Let $\tilde f(\omega,p)=\int e^{-\omega x_0-ip\cdot x'}f(x)\,dx$ and $\omega_s(p)=(s^2+|p|^2)^{1/2}$. By Lemma~\ref{mass12:onefield} the closed span of the vectors $X(f)\Omega$ is a space of functions of $(s,p)$, on which $H$, $\mathbf P$ and $M$ are the multiplications by $\omega_s(p)$, $p$ and $s$, with the scalar product \eqref{mass12:shells}. So $\one_{\{m\}}(M)X(f)\Omega\mapsto\tilde f(\omega_m(p),p)$ is an isometry of $\mathcal K$ onto the space of the functions on $\R^2$ that are square integrable with respect to $Z\,d^2p/((2\pi)^22\omega_m(p))$.
+
+\subsection{Three gaps}\label{sec:gaps12}
+Fix a number $\bar m$ with $2m<\bar m<3m$. (It is called $M$ in \cite{Goel223}.) Let $\mathcal D$ be the finite set of the masses of odd particles in $(m,\bar m]$. As in \cite[Section~3]{Goel223} put
+\begin{equation}\label{mass12:j}
+ Q(r)=\prod_{s\in\mathcal D}\frac{r+s^2}{s^2-m^2},\qquad\psi=b*Q(-\Delta)X,\qquad j=(-\Delta+m^2)\,\psi .
+\end{equation}
+Here $\Delta$ is the Laplacian in $\R^3$, and $b\ge0$ is a smooth radial function with support in the open unit ball and with $\int e^{mx_0}b(x)\,dx=1$. So $\psi(x)$ and $j(x)$ are smeared fields with tests that are translates of two fixed radial functions. Their moments do not depend on $x$. All estimates of this section hold with the same proofs if $j(x)$ is replaced by a derivative of any order in $x$, also by different ones at different points: a derivative does not change the factor $(m^2-s^2)Q(-s^2)$ below. In coordinates that are adapted to the direction of the time a reflection multiplies each coordinate derivative by a sign, and a derivative in fixed coordinates is a combination of derivatives of the same order in the adapted ones, with bounded coefficients. For the covariance one uses the Cauchy--Schwarz inequality.
+
+\begin{lemma}\label{mass12:above}
+Choose any direction as the one of the time. If $x_0\ge1$, then $H\ge\bar m$ in the vector $j(x)\Omega$, that is, its spectral measure vanishes on $[0,\bar m)$. For all $x,y$ we have $|\E[j(x)j(y)]|\le Ce^{-\bar m|x-y|}$.
+\end{lemma}
+\begin{proof}
+If $j(x)=X(f)$, then the integration by parts in $\tilde f$, where $-\Delta$ acts on $e^{-\omega x_0-ip\cdot x'}$ as the number $|p|^2-\omega^2$, gives
+\[
+ \tilde f(\omega_s(p),p)=(m^2-s^2)\,Q(-s^2)\,\tilde b_x(\omega_s(p),p),\qquad b_x=b(\cdot-x) .
+\]
+This is zero for $s=m$ and for $s\in\mathcal D$. By Theorem~\ref{mass12:masses}(ii) the measure $\rho=Z\delta_m+\rho'$ in \eqref{mass12:shells} has no other mass in $[m,\bar m]$. So by \eqref{mass12:shells} the spectral measure of $M$ in $j(x)\Omega$ vanishes on $[0,\bar m]$, and $H\ge M$. For the second claim let the line through $x$ and $y$ be the axis of the time, and $|x-y|\ge2$. Then $\E[j(x)j(y)]=\langle j(e_0)\Omega,e^{-(|x-y|-2)H}j(e_0)\Omega\rangle$ with $e_0=(1,0,0)$, by the reflection in the middle plane.
+\end{proof}
+
+By Theorem~\ref{thm:main11}(i) we have $\cH=L^2(\pi)$, where $\pi$ is the law of $X_0$, and $e^{-tH}g(X_0)=\E[g(X_t)\mid X_0]$ for $t\ge0$. For $s<s'$ and a bounded function $f$ of the field at the times in $(s,s')$ let $B_f$ be the operator on $\cH=L^2(\pi)$ with
+\[
+ \langle u,B_fv\rangle=\E\big[\overline{u(X_s)}\,f\,v(X_{s'})\big],\qquad\|B_f\|\le\sup|f| .
+\]
+The bound is the Cauchy--Schwarz inequality, since $X_s$ and $X_{s'}$ have the law $\pi$.
+\begin{lemma}\label{mass12:slabs}
+Let $s_0\le s_1<s_1'\le s_2<s_2'\le\dots<s_n'\le s_{n+1}$. Let $\mathsf A$ be a square integrable function of the field at the times before $s_0$, $\mathsf A'$ one of the field at the times after $s_{n+1}$, and $f_i$ a bounded function of the field at the times in $(s_i,s_i')$. Let $u(X_{s_0})=\E[\overline{\mathsf A}\mid X_{s_0}]$ and $v(X_{s_{n+1}})=\E[\mathsf A'\mid X_{s_{n+1}}]$. Then
+\[
+ \E[\mathsf A\,f_1\cdots f_n\,\mathsf A']=\big\langle u,\ e^{-(s_1-s_0)H}\,B_{f_1}\,e^{-(s_2-s_1')H}\,B_{f_2}\cdots B_{f_n}\,e^{-(s_{n+1}-s_n')H}\,v\big\rangle .
+\]
+For $n=0$ this says that $\E[\mathsf A\mathsf A']=\langle u,e^{-(s_1-s_0)H}v\rangle$.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{mark11:thm} the conditional mean of $\mathsf A'$ given the field at the times before $s_{n+1}$ is $v(X_{s_{n+1}})$. By Theorems~\ref{thm:main11}(i) and~\ref{mark11:thm} the conditional mean of $v(X_{s_{n+1}})$ given the field at the times before $s_n'$ is $w(X_{s_n'})$ with $w=e^{-(s_{n+1}-s_n')H}v$. By the same theorem the one of $f_nw(X_{s_n'})$ given the field at the times before $s_n$ is a function of $X_{s_n}$, and by the definition of $B_{f_n}$ this function is $B_{f_n}w$. Go on in this way.
+\end{proof}
+
+\begin{proposition}[Product gap]\label{mass12:gap}
+Let $U_j$ be the fourth cumulant of $j$. Let $d$ be the diameter of the set $\{x_1,\dots,x_4\}$, and let $g_1,g_2,g_3\ge0$ be the gaps between the successive projections of the four points onto a line. Then
+\[
+ |U_j(x_1,\dots,x_4)|\le C(1+d)^2\exp\big(-\bar m(g_1+g_3)-2m\,g_2\big).
+\]
+In particular $|U_j(x_1,\dots,x_4)|\le C(1+d)^2e^{-2md}$. The constant does not depend on the line.
+\end{proposition}
+\begin{proof}
+The field is invariant under rotations, so we may take the line as the axis of the time. Let $t_1\le t_2\le t_3\le t_4$ be the times of the points, numbered in this order, and $\mathsf a_i=j(x_i)$. This is a function of the field at the times in $(t_i-1,t_i+1)$. We say that there is a cut at $g_i$, if $g_i>2$. Then the times $t_i+1$ and $t_{i+1}-1$ have the distance $g_i-2>0$.
+
+\emph{Products of two.} By Lemma~\ref{mass12:above} $|\E[\mathsf a_i\mathsf a_k]|\le Ce^{-\bar m(t_k-t_i)}$ for $i<k$. So $\E[\mathsf a_1\mathsf a_3]\E[\mathsf a_2\mathsf a_4]$ and $\E[\mathsf a_1\mathsf a_4]\E[\mathsf a_2\mathsf a_3]$ are at most $Ce^{-\bar m(g_1+2g_2+g_3)}$, and this is less than a constant times the claimed bound. Moreover $|\E[\mathsf a_1\mathsf a_2]\E[\mathsf a_3\mathsf a_4]|\le Ce^{-\bar m(g_1+g_3)}$. This is enough if $g_2\le2$. So we have to bound $\mathsf S=\E[\mathsf a_1\mathsf a_2\mathsf a_3\mathsf a_4]$ if there is no cut at $g_2$, and $\mathsf S=\E[\mathsf a_1\mathsf a_2\mathsf a_3\mathsf a_4]-\E[\mathsf a_1\mathsf a_2]\E[\mathsf a_3\mathsf a_4]$ otherwise.
+
+\emph{Clipping.} The cuts divide the points into groups. If there is no cut, $\mathsf S$ is bounded, and this suffices. Otherwise there are a first group, a last group, and perhaps groups between them. In the latter there are at most two points, among $x_2,x_3$. For these points we replace $\mathsf a_i$ by $\hat{\mathsf a}_i=\max(-D,\min(D,\mathsf a_i))$ with $D=1+d$. By \eqref{frame3:moments} $\log\E e^{t\mathsf a_i}\le C(1+|t|^{7/3})$ for $t\in\R$. With $|t|=cD^{3/4}$ we get $\Pp(|\mathsf a_i|>D)\le Ce^{-cD^{7/4}}$. So by H\"older's inequality $\mathsf S$ changes by at most $Ce^{-cD^{7/4}}$. Since $\bar m(g_1+g_3)+2mg_2\le3m\,d$ and $\frac74>1$, this is less than a constant times the claimed bound.
+
+\emph{The norms.} We use Lemma~\ref{mass12:slabs} with $f_i$ equal to the products of the $\hat{\mathsf a}_i$ in the groups between the first and the last one, and with the planes at distance one from the times of the first and the last point of each group. The first group gives a vector $u$ and the last one a vector $v$. Their norms are at most $C$, since the moments are bounded. If there is a cut at $g_1$, then the first group is $x_1$ alone, and by the reflection in the plane $\{x_0=t_1+1\}$ the vector $u$ is $j(e_0)\Omega$, up to a translation in space. So by Lemma~\ref{mass12:above}
+\begin{equation}\label{mass12:ends}
+ \|e^{-(g_1-2)H}u\|\le Ce^{-\bar mg_1},\qquad\text{and in the same way}\quad\|e^{-(g_3-2)H}v\|\le Ce^{-\bar mg_3},
+\end{equation}
+if there is a cut at $g_3$. If there is no cut at $g_1$, then $e^{-\bar mg_1}\ge e^{-2\bar m}$, and we do not need a gain there. The same holds for $g_3$.
+
+If there is no cut at $g_2$, there is at most one group between the first and the last one, and its operator has the norm at most $D^2$. So $|\mathsf S|\le CD^2e^{-\bar m(g_1+g_3)}$ up to the error of the clipping, and $g_2\le2$.
+
+Let there be a cut at $g_2$. Then after the clipping
+\[
+ \mathsf S=\langle w,e^{-(g_2-2)H}w'\rangle-\langle w,\Omega\rangle\langle\Omega,w'\rangle ,
+\]
+where $w=B_{\hat{\mathsf a}_2}^*e^{-(g_1-2)H}u$ if there is a cut at $g_1$, and $w=u$ if not. On the other side $w'=B_{\hat{\mathsf a}_3}e^{-(g_3-2)H}v$ if there is a cut at $g_3$, and $w'=v$ if not. For the subtracted term use Lemma~\ref{mass12:slabs} with $\mathsf A'=1$ and with $\mathsf A=1$. The clipping is an odd function. So $w$ and $w'$ come from products of two odd functions of the field, and they are even. By \eqref{mass12:ends} $\|w\|\le CDe^{-\bar mg_1}$ and $\|w'\|\le CDe^{-\bar mg_3}$. By Theorem~\ref{mass12:masses}(i) $H\ge2m$ on the even vectors that are orthogonal to $\Omega$. So $|\mathsf S|\le CD^2e^{-\bar m(g_1+g_3)-2mg_2}$. For the last claim take a line through two points with the distance $d$. Then $g_1+g_2+g_3=d$.
+\end{proof}
+In \cite{Goel223} the corresponding bound for the Ising model was proved with rows of a lattice on a cylinder. Here the Markov property in the full space makes this unnecessary.
+
+\section{Two distant smeared fields create two particles}\label{sec:source12}
+Let $h=0$. In this section we connect the maps $\Omega_+$ and $\Omega_-$ of Theorem~\ref{thm:main} with the Euclidean field. In \cite{Goel223} the scattering states were constructed by the theory of Haag and Ruelle, from fields at real times. We do not need this theory here. The maps $\Omega_\pm$ are limits of products of localized states, and a pair of Euclidean fields at a large distance is such a product.
+
+Even and odd vectors belong to the flip, as in Section~\ref{sec:decay12}. Let $m^\sharp>m$ be a number such that $M$ has no spectrum in $(m,m^\sharp)$ on the odd vectors. It exists by Theorem~\ref{mass12:masses}(ii). Let $\varrho$ be a smooth real function on $\R^3$ with support in the unit ball, and
+\[
+ \psi(t,x)=X\big(\varrho(\,\cdot-(t,x))\big),\qquad t\in\R,\ x\in\R^2 .
+\]
+(In the other sections $\psi$ is this field for one special $\varrho$.) For $t>1$ this is a function of the field at positive times. Let $\psi(t,x)\Omega$ be its vector in $\cH$. It is odd, and $\psi(t,x)\Omega=e^{-ix\cdot\mathbf P}\psi(t,0)\Omega$. Let $\omega(p)=(m^2+|p|^2)^{1/2}$, and let $v_t$ be the projection of $\psi(t,0)\Omega$ to the eigenspace of $M$ for the eigenvalue $m$. Then $v_{t+t'}=e^{-t'\omega(\mathbf P)}v_t$ for $t'\ge0$. So for a bounded function $g$ with compact support the vector $\big(g\,e^{t\omega}\big)(\mathbf P)\,v_t$ does not depend on $t>1$. These vectors belong to the space $\mathcal K$ of Theorem~\ref{thm:scatter}, the space of the lightest particle that the field creates.
+
+For a point $p=(p_1,p_2)\in\R^2\times\R^2$ we write $\omega_i=\omega(p_i)$. We consider smooth functions $f$ of $p$ with compact support and \emph{separate velocities}: the two sets of the $p_1/\omega_1$ and of the $p_2/\omega_2$ with $p\in\operatorname{supp}f$ have a positive distance. For such a function let
+\[
+ I(f)=\big[\big(f\,e^{t(\omega_1+\omega_2)}\big)(\mathbf P_1,\mathbf P_2)\,(v_t\otimes v_t)\big]\in\Gamma(\cH_{\rm p}),\qquad t>1 .
+\]
+Here $\mathbf P_i$ acts in the $i$th factor, and $[\,\cdot\,]$ is the linear map with $[y_1\otimes y_2]=a^*(y_1)a^*(y_2)\Omega$, that is, $\sqrt2$ times the projection to the symmetric tensors. The same formula defines $I(f)$ for bounded Borel functions $f$ with compact support and separate velocities, and $\|I(f)\|\le C\sup|f|$, where $C$ depends on the support only.
+
+Fix a real number $s$ and $c>1+\frac12|s|$. Now let $f$ be smooth again, with compact support and separate velocities. Let $\check f(x_1,x_2)=(2\pi)^{-4}\int e^{i(p_1\cdot x_1+p_2\cdot x_2)}f(p)\,dp$, and
+\[
+ Y_s(f)=\int\!\!\int\check f(x_1,x_2)\;\psi\big(c+\tfrac s2,x_1\big)\,\psi\big(c-\tfrac s2,x_2\big)\Omega\;dx_1dx_2 .
+\]
+Here $\psi\psi\,\Omega$ is the vector of the product of the two random variables. The fourth moments of $\psi$ are finite, so the integral converges in norm.
+\begin{proposition}\label{src12:limit}
+Let $f$ be smooth with compact support and separate velocities, and let $\eta$ be a continuous function with compact support in $(0,m+m^\sharp)$. For $\tau\to+\infty$ and for $\tau\to-\infty$
+\[
+ e^{i\tau H}\,\eta(H)\,Y_s\big(e^{-i\tau(\omega_1+\omega_2)}f\big)\ \to\ \Omega_\pm I(k),\qquad k(p)=\eta(\omega_1+\omega_2)\,e^{-(c+\frac s2)\omega_1-(c-\frac s2)\omega_2}\,f(p) .
+\]
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{frame3:check} and \cite[Proposition~3.1]{PartFour} all statements of \cite[Sections~3 to~6]{PartTwo} hold for the lattice fields $\widehat\Pp_a$, $a\to0$, in infinite volume. We work in the Hilbert space $\mathfrak H\supset\cH$ of \cite[Section~4.1]{PartTwo}. (It is called $\mathcal K$ there.) We use the convention of \cite[Section~4.1]{PartTwo} for the functional calculus of $H$ on $\mathfrak H$, and the positive lower bound $\nu$ of \cite[Section~7.2]{PartJ}. Its vectors are represented by bounded sequences of functions of the row at the time zero under $\widehat\Pp_a$, and the conditional expectations $E_A$ given the field on the part $A$ of the row act on it. Let $F$ be a product of at most two smeared fields at positive times. Its vector $F\Omega\in\cH$ is represented by the conditional means of $F$ given the row. For bounded continuous functions of smeared fields this is the definition of the embedding of $\cH$, and the squares of our $F$ are uniformly integrable by Lemma~\ref{frame3:cut} and \eqref{frame3:moments}. All bounds for the lattice fields below are uniform in $a$. So they hold in $\mathfrak H$: for fixed $\tau$ we let $a\to0$ first, and $\tau\to\pm\infty$ afterwards. The operators $\mathbf P$ and $M$ act in $\cH$. We let $\tau$ be large and positive first.
+
+\emph{Step 1. The packet.} Let $w_\tau$ be the function $\check f$ for $e^{-i\tau(\omega_1+\omega_2)}f$ in place of $f$. Choose bounded open sets $D_1,D_2\subset\R^2$ with a positive distance such that $D_i$ contains a neighborhood of the velocities $p_i/\omega_i$ that belong to $f$. If $(x_1,x_2)\notin\tau D_1\times\tau D_2$, the gradient $(x_1-\tau p_1/\omega_1,\,x_2-\tau p_2/\omega_2)$ of the phase has a length of at least $c'(\tau+|x_1|+|x_2|)$ on the support of $f$. So integrations by parts give
+\[
+ |w_\tau|\le C\quad\text{everywhere},\qquad|w_\tau(x_1,x_2)|\le C_N(\tau+|x_1|+|x_2|)^{-N}\quad\text{outside of }\tau D_1\times\tau D_2 .
+\]
+We call a quantity negligible if it is at most $C_N\tau^{-N}$ for all $N$.
+
+\emph{Step 2. The pair is a product.} Let $x_i\in\tau D_i$, $F_1=\psi(c+\frac s2,x_1)$ and $F_2=\psi(c-\frac s2,x_2)$. Let $A_i$ be the union of the tiles at a distance of at most $\sqrt\tau$ from $x_i$. The variables $F_1$ and $F_2$ depend on the field in two bounded sets in a slab of a fixed thickness, at positive times and at a distance of at least $c'\tau$. We use the uniform independence (H2) of \cite{PartFour} twice. With the whole row at the time zero held fixed it says that
+\[
+ \big|\E[F_1F_2\mid\text{row}]-\E[F_1\mid\text{row}]\,\E[F_2\mid\text{row}]\big|\le Ce^{-c'\tau}\,\E[|F_1|\mid\text{row}]\,\E[|F_2|\mid\text{row}] .
+\]
+With the row held fixed on $A_i$ only it says that $|\E[F_i\mid\text{row}]-E_{A_i}F_i|\le Ce^{-c'\sqrt\tau}E_{A_i}|F_i|$, where $E_{A_i}F_i$ is the conditional mean of $F_i$ given the row on $A_i$. The fourth moments of the $F_i$ are bounded, uniformly in $a$ and $x_i$, conditional means do not increase the norm in $L^4$, and $\|gh\|_2\le\|g\|_4\|h\|_4$. So in norm
+\begin{equation}\label{src12:pair}
+ F_1F_2\Omega=E_{A_1}F_1\cdot E_{A_2}F_2+O(e^{-c'\sqrt\tau}),\qquad F_i\Omega=E_{A_i}F_i+O(e^{-c'\sqrt\tau}) .
+\end{equation}
+Let $\mathcal D_i$ be the union of the tiles at a distance of at most $\sqrt\tau$ from $\tau D_i$, and $\mathcal J^0$ the raw product map for $\mathcal D_1$ and $\mathcal D_2$. It begins with the projections $E_{\mathcal D_1}\otimes E_{\mathcal D_2}$ and reads a function of the row on $\mathcal D_1$ and of the row on $\mathcal D_2$ in two factors as the same function in one factor. Its norm is at most two \cite[Proposition~3.4]{PartTwo}. So the product in \eqref{src12:pair} is $\mathcal J^0(E_{A_1}F_1\otimes E_{A_2}F_2)$, and $F_1F_2\Omega=\mathcal J^0(F_1\Omega\otimes F_2\Omega)+O(e^{-c'\sqrt\tau})$. Multiply by $w_\tau(x_1,x_2)$ and integrate over $\tau D_1\times\tau D_2$, a set of volume $C\tau^4$. The integrals of the same expressions over the other points are negligible by Step 1. Hence, up to negligible errors in norm,
+\begin{equation}\label{src12:z}
+ Y_s\big(e^{-i\tau(\omega_1+\omega_2)}f\big)=\mathcal J^0z_\tau,\qquad z_\tau=\int\!\!\int w_\tau(x_1,x_2)\,\psi\big(c+\tfrac s2,x_1\big)\Omega\otimes\psi\big(c-\tfrac s2,x_2\big)\Omega\,dx_1dx_2 .
+\end{equation}
+By $\psi(t,x)\Omega=e^{-ix\cdot\mathbf P}\psi(t,0)\Omega$ and Fourier's inversion formula
+\[
+ z_\tau=e^{-i\tau(\omega(\mathbf P_1)+\omega(\mathbf P_2))}f(\mathbf P_1,\mathbf P_2)\,\big(\psi(c+\tfrac s2,0)\Omega\otimes\psi(c-\tfrac s2,0)\Omega\big).
+\]
+So $\|z_\tau\|\le C$, and the vectors \eqref{src12:z} are bounded uniformly in $\tau$. Also $\|I(k)\|\le C\sup|\eta|$. Therefore it suffices to prove the proposition for functions $\eta$ that are dense in the supremum norm. We take Gevrey functions with compact support in $(0,m+m^\sharp)$, as in \cite[Lemma~2.3]{PartTwo}.
+
+\emph{Step 3. The energy.} By \eqref{src12:pair} and Step 1 $z_\tau$ differs from $(E_{\mathcal D_1}\otimes E_{\mathcal D_2})z_\tau$ by a negligible vector. The sets $\mathcal D_i$ consist of at most $C\tau^2$ tiles and have a distance of at least $c'\tau$. Let $\mathcal J^{0\prime}$ be the raw product map for the larger sets in \cite[Proposition~3.4(iii)]{PartTwo}, the neighborhoods of the $\mathcal D_i$ whose radius is a third of the distance of $\mathcal D_1$ and $\mathcal D_2$. This proposition says that $\eta(H)\,\mathcal J^0z_\tau=\mathcal J^{0\prime}\,\eta(H_1+H_2)\,(E_{\mathcal D_1}\otimes E_{\mathcal D_2})z_\tau$ up to a negligible error, where $H_i$ is $H$ in the $i$th factor. By the first sentence of this step the projections may be left out. Let $\varphi$ be a Gevrey cutoff with compact support in $(0,\infty)$ that is one on $[\nu_0,E]$. Here $\nu_0>0$ is smaller than all numbers in the support of $\eta$ and smaller than the positive lower bound $\nu$ of $H$ on $\mathfrak H$ (Lemma~\ref{frame3:check}), and we take a bound $E\ge m+m^\sharp$ that is large enough for \cite[Lemma~5.20]{PartTwo} and vectors with an energy below $m+m^\sharp$, for example $E=3(m+m^\sharp)$. Let $\mathcal J=\varphi(H)\mathcal J^{0\prime}$. Then $\varphi(H)\eta(H)=\eta(H)$. We apply $\varphi(H)$ to the last equation and obtain
+\begin{equation}\label{src12:energy}
+ \eta(H)\,\mathcal J^0z_\tau=\mathcal J\,\eta(H_1+H_2)\,z_\tau\qquad\text{up to a negligible error.}
+\end{equation} The two factors of $z_\tau$ are odd vectors. So $H_1\ge m$ and $H_2\ge m$ there. On the range of $\eta(H_1+H_2)$ we have $H_1+H_2<m+m^\sharp$. So both $H_i$ are smaller than $m^\sharp$, and the masses $M_i\le H_i$ too. Hence $M_1=M_2=m$ and $H_i=\omega(\mathbf P_i)$ on $\eta(H_1+H_2)z_\tau$. This means that
+\[
+ \eta(H_1+H_2)\,z_\tau=e^{-i\tau(H_1+H_2)}\,y,\qquad y=\big(\eta(\omega_1+\omega_2)f\big)\,(v_{c+s/2}\otimes v_{c-s/2})=\big(k\,e^{t(\omega_1+\omega_2)}\big)\,(v_t\otimes v_t),
+\]
+where the functions are taken at $(\mathbf P_1,\mathbf P_2)$. So $[y]=I(k)$.
+
+\emph{Step 4. The limit.} The vector $y$ lies in $\cH_{\rm p}\otimes\cH_{\rm p}$, has bounded energy, and the velocities $\mathbf P_i/H_i$ of its factors have their spectral supports in compact subsets of $D_i$. Choose open sets $D_i'\supset D_i$ with a positive distance such that for large $\tau$ the sets in the definition of $\mathcal J^{0\prime}$ are contained in $\tau D_i'$. They contain $\tau D_i$. Let $\mathcal J_\tau$ be the product map for the sets $\tau D_i'$, with the same cutoff $\varphi(H)$. By \cite[Lemma~5.20(i)]{PartTwo} $e^{i\tau H}\mathcal J_\tau e^{-i\tau(H_1+H_2)}y$ converges to $\Omega_+[y]=\Omega_+I(k)$. (For a product $y=y_1\otimes y_2$ this is the definition of $\Omega_+$. Both sides are linear in $y$ and bounded, and the products with velocities in compact subsets of $D_1$ and $D_2$ span a dense subspace of the vectors $y$ in question.) In the proof of this lemma there are states $b_\tau$ on $\tau D_1\times\tau D_2$ with $\|b_\tau-e^{-i\tau(H_1+H_2)}y\|\to0$. The maps $\mathcal J$ and $\mathcal J_\tau$ read $b_\tau$ as the same function of the row, up to errors that tend to zero, and their norms are at most two. So $\mathcal J_\tau$ may be replaced by $\mathcal J$. With \eqref{src12:z} and \eqref{src12:energy} this is the claim for $\tau\to+\infty$. (The limit is one in $\mathfrak H$, and all vectors $e^{i\tau H}\eta(H)Y_s(\dots)$ and the limit lie in the closed subspace $\cH$.)
+
+\emph{Negative times.} Let $\Theta$ be the complex conjugation of functions of the row. It is antiunitary, commutes with $H$ and $M$, changes the sign of $\mathbf P$, and $\Omega_-=\Theta\Omega_+\Theta$ \cite[Section~5]{PartTwo}. Let $f^\natural(p)=\overline{f(-p)}$. The variables $\psi(t,x)$ are real, and $\omega(-p)=\omega(p)$. So $\Theta Y_s(f)=Y_s(f^\natural)$, $\Theta v_t=v_t$ and $\Theta I(f)=I(f^\natural)$, and the function $k$ for $\overline\eta$ and $f^\natural$ is $k^\natural$. For $\tau>0$ this gives
+\[
+ \Theta\,e^{-i\tau H}\eta(H)\,Y_s\big(e^{i\tau(\omega_1+\omega_2)}f\big)=e^{i\tau H}\,\overline\eta(H)\,Y_s\big(e^{-i\tau(\omega_1+\omega_2)}f^\natural\big)\ \to\ \Omega_+I(k^\natural)=\Omega_+\Theta I(k) .
+\]
+Apply $\Theta$ to both sides.
+\end{proof}
+The vacuum component of $Y_s(f)$ does not matter, because $\eta(0)=0$.
+\begin{remark}[The Ising theory]\label{src12:ising}
+The proof uses the properties (H1) to (H5) of \cite[Section~3]{PartFour}, that all moments of the smeared field are bounded, and that $m$ is an isolated mass on the odd vectors. The scaling limit of the Ising model in three dimensions above the critical temperature has all of them \cite{PartTwo,Goel223}. So Proposition~\ref{src12:limit} holds for it too. The last part of the proof in \cite{Goel223} uses the maps of Haag and Ruelle only through its Lemma~6.2. If we replace this lemma by Proposition~\ref{src12:limit}, the proof shows that $\Omega_+\ne\Omega_-$ on pairs of the lightest particle, for the maps $\Omega_\pm$ of \cite{PartTwo}.
+\end{remark}
+\section{The particles scatter}\label{sec:scat12}
+In this section we prove Theorem~\ref{thm:scatter}. In \cite{Goel223} the same was proved for the scaling limit of the Ising model above the critical temperature, for the scattering maps of Haag and Ruelle. The last part of that proof goes from imaginary momenta below the threshold of two particles to physical momenta. It uses only a few properties of the field, and they are proved in Section~\ref{sec:decay12} and in \cite{PartK}. We say where each of them is used, and we replace the one lemma that contains the maps of Haag and Ruelle by Proposition~\ref{src12:limit}, which is about the maps $\Omega_\pm$ of Theorem~\ref{thm:main}. We keep the notation of Section~\ref{sec:decay12}, in particular $\bar m$, $\psi$ and $j$ in \eqref{mass12:j} and the space $\mathcal K$. (In \cite{Goel223} our numbers $\bar m$ and $m$ are called $M$ and $m$, and the vacuum has no letter, so that $\Omega$ is an energy there, which we call $\varpi$.)
+
+\subsection{The strict sign below the threshold}
+For $0<z<2m$ and a unit vector $e\in\R^2$ let $\kappa=(m^2-\frac{z^2}4)^{1/2}$ and
+\begin{equation}\label{scat12:q}
+ q_1=(-\tfrac z2,-\kappa e),\qquad q_2=(-\tfrac z2,\kappa e),\qquad q_3=-q_1,\qquad q_4=-q_2 .
+\end{equation}
+Then $|q_i|=m$, and $q_1\ne\pm q_2$. Let $\mathcal B(q)$ be the number in Proposition~\ref{strict12:strict}, and
+\[
+ \mathcal L_qU_j=\int U_j(x_1,x_2,x_3,0)\,e^{q_1\cdot x_1+q_2\cdot x_2+q_3\cdot x_3}\,dx_1dx_2dx_3 .
+\]
+\begin{proposition}\label{scat12:strict}
+The integral converges absolutely, and
+\[
+ \mathcal L_qU_j\le-\frac{2Z^4}{\mathcal B(q)+\frac2{3\lambda}}<0 .
+\]
+\end{proposition}
+\begin{proof}
+\emph{Convergence.} The $q_i$ are opposite in the pairs $13$ and $24$. So
+\begin{equation}\label{scat12:weight}
+ \sum_iq_i\cdot x_i=q_1\cdot(x_1-x_3)+q_2\cdot(x_2-x_4)\le m\,|x_1-x_3|+m\,|x_2-x_4|\le2md ,
+\end{equation}
+where $d$ is the diameter of the four points. By Proposition~\ref{mass12:gap}, for a line through two points with the distance $d$, the integrand is at most $C(1+d)^2\exp\big(\sum q_i\cdot x_i-2md-(\bar m-2m)(g_1+g_3)\big)$. We claim that for a suitable line the exponent is at most $-\epsilon d$ with a fixed $\epsilon>0$. By scaling we may take $d=1$. Suppose that the claim is false. Then there are configurations with $d=1$ for which $\sum q_i\cdot x_i$ tends to $2m$ and $g_1+g_3$ tends to zero for lines through two points with the distance one. After translations a subsequence has a limit, with $\sum q_i\cdot x_i=2m$ and with $g_1=g_3=0$ for one such line. Then the points are two coincident pairs, since two points that have the same projection as one of the ends of a diameter agree with this end. By \eqref{scat12:weight} the vectors $x_1-x_3$ and $x_2-x_4$ have the length one and the directions of $q_1$ and $q_2$. Both are differences of the two ends. So $q_1=\pm q_2$, a contradiction. The same bound holds with $\frac\epsilon2$ for all complex $q_i$ with $\sum q_i=0$ that are close to these.
+
+\emph{Sign.} Let $0<r<1$ and $D=-\frac12U_4$ as in Section~\ref{sec:strict12}. By \eqref{mass12:j} $U_j$ arises from $U_4$ by convolutions with $b$ and by the differential operators $(-\Delta_i+m^2)\,Q(-\Delta_i)$. The integral $\mathcal L_{rq}D$ converges absolutely by Proposition~\ref{strict12:strict}(i). So we may integrate by parts, with all derivatives on the functions $b$, and get
+\[
+ -\tfrac12\,\mathcal L_{rq}U_j=\mathcal L_{rq}D\ \prod_{i=1}^4\Big[(m^2-r^2m^2)\,Q(-r^2m^2)\int e^{rq_i\cdot x}\,b(x)\,dx\Big].
+\]
+For $r\uparrow1$ the numbers $Q(-r^2m^2)$ and the integrals of $b$ tend to one, by the normalization in \eqref{mass12:j}. The left side tends to $-\frac12\mathcal L_qU_j$ by the first step. So the claim follows from Proposition~\ref{strict12:strict}(ii).
+\end{proof}
+
+\subsection{From imaginary to physical momenta}
+We follow \cite{Goel223}. Take the coordinates
+\begin{align*}
+ x_1&=\big({-\tfrac T2}-\tfrac s2,\,-\tfrac{\mathsf x}2+\tfrac y2\big),&x_2&=\big({-\tfrac T2}+\tfrac s2,\,-\tfrac{\mathsf x}2-\tfrac y2\big),\\
+ x_3&=\big(\tfrac T2+\tfrac{s'}2,\,\tfrac{\mathsf x}2+\tfrac{y'}2\big),&x_4&=\big(\tfrac T2-\tfrac{s'}2,\,\tfrac{\mathsf x}2-\tfrac{y'}2\big)
+\end{align*}
+with $\mathsf x,y,y'\in\R^2$, and let $J(z,P;s,k;s',k')$ be the integral of $U_j$ over $T,\mathsf x,y,y'$ with the weight $\exp(zT-iP\cdot\mathsf x+ik\cdot y-ik'\cdot y')$. Here $P$ is the total momentum of two particles, and $k$ and $k'$ are their relative momenta before and after the collision. For $P=0$ and $k=k'=i\kappa e$ the weight is $\exp(\sum_iq_i\cdot x_i)$ with \eqref{scat12:q}. So Proposition~\ref{scat12:strict} says that
+\begin{equation}\label{scat12:sign}
+ \int_{\R^2}J(z,0;s,i\kappa e;s',i\kappa e)\,ds\,ds'<0\qquad(0<z<2m).
+\end{equation}
+Let $F$ be the same transform for $U_\psi$ in place of $U_j$. For small real $P$ and $k$ let $\omega_1$ and $\omega_2$ be the energies of particles of mass $m$ with the momenta $\frac P2+k$ and $\frac P2-k$, $\varpi=\omega_1+\omega_2$, and let $\varpi'$ be the same for $k'$. The table lists the steps of \cite{Goel223} and what they use here.
+\begin{center}\small
+\begin{tabular}{@{}p{0.52\textwidth}p{0.41\textwidth}@{}}
+\toprule
+Step in \cite{Goel223} & Uses\\
+\midrule
+\emph{Proposition 5.1.} Let $2m<B<\bar m$. Near $z=2m$ and for $k,k'$ in a fixed complex neighborhood of zero $J$ is the sum of a function that is holomorphic in $z,k,k'$ and of an integral $\int_{[2m,B]}\frac{d\nu(E)}{E-z}$. Both are measures in $P$ on a ball, and they decay exponentially in $s$ and $s'$. & The moments of $j$ are bounded, and a product of two $j$'s is even. On the even vectors that are orthogonal to the vacuum $H\ge2m$: Theorem~\ref{mass12:masses}(i). In the vectors $j(x)\Omega$ we have $H\ge\bar m$, and the covariance of $j$ decays with this rate: Lemma~\ref{mass12:above}. The decay of $U_j$ in time and in space: Proposition~\ref{mass12:gap}.\\[3pt]
+\emph{Lemma 6.1.} $F=A\,(\varpi-z)^{-1}(\varpi'-z)^{-1}$. For fixed $s$ and $s'$ the function $A$ is, like $J$, the sum of a holomorphic function and of an integral over $[2m,B]$ with the kernel $\frac1{E-z}$, and both are holomorphic in $k$ and $k'$ near zero. For $\varpi=\varpi'=z$ it is a nonzero factor times the integral of $J$ over $s$ and $s'$, with weights that are one for $P=0$. & The step before. $F$ exists for $0<z<2m$, because $|U_4|$ is at most twice a product of two crossed pair functions: Proposition~\ref{strict12:rows}, which holds for $X$ as in Lemma~\ref{strict12:limit}, and \eqref{strict12:pole}.\\[3pt]
+\emph{Lemma 6.2.} Pairs of $\psi$'s with free wave packets converge at late times to scattering states. & It is replaced by Proposition~\ref{src12:limit}.\\[3pt]
+\emph{Proposition 6.3.} If the scattering near the threshold is trivial, the boundary value of $A$ from above is zero just above $2m$, on the mass shell. & For $T>2c$ the transform of $U_\psi$ in space is a matrix element of $e^{-(T-2c)H}$ between vectors of pairs at the time distance $c$ from the plane, without their vacuum parts, minus the two crossed products (see (vi)). Near the threshold the latter contain the mass $m$ only: Theorem~\ref{mass12:masses}(iii) and Lemma~\ref{mass12:onefield}.\\[3pt]
+\emph{Corollary 6.4.} The same with given directions. & $A$ is analytic in the directions.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Apart from this the proofs in \cite[Sections~5 and~6]{Goel223} use the spectral theorem for $(H,\mathbf P)$, the reflection of the time, and calculus. Ising spins enter only through the bound of the cumulant in Lemma~6.1, for which the table names a substitute. Six details are taken for granted there or stand elsewhere.
+\begin{enumerate}
+\item $U_\psi$ and $U_j$ are smooth, and $U_j=\prod_{i=1}^4(-\Delta_i+m^2)\,U_\psi$ at all points, because $U_4$ is a locally integrable function and all derivatives fall on the functions $b$.
+\item The vectors $j(x)j(y)\Omega$ and $\psi(x)\psi(y)\Omega$, for points $x$ and $y$ whose times are at least one, are continuous in $(x,y)$ in norm. Indeed $\E[(j(x)-j(y))^2]\to0$ for $x\to y$, and all moments are bounded, so $j$ is continuous in $L^4$ by H\"older's inequality.
+\item The function $q\mapsto\int e^{q\cdot x}b(x)\,dx$ is entire and invariant under rotations. So it depends on $q\cdot q$ only, and it is one on the whole complex surface $q\cdot q=m^2$, by \eqref{mass12:j}. Also $Q(-m^2)=1$. So $\psi$ creates the particles in $\mathcal K$ with the same weight as $X$, for every momentum.
+\item The convolution with the functions $b$ removes the singularity in \eqref{strict12:pole}. So $|U_\psi(x_1,\dots,x_4)|\le Ce^{-m|t_1-t_3|-m|t_2-t_4|}$, where $t_i$ is the time of $x_i$. Here $|t_1-t_3|+|t_2-t_4|\ge2|T|$. Hence the integral of $e^{zT}U_\psi$ over $T$ is a bounded function of the other variables for $0<z<2m$, and $F$ is a tempered distribution.
+\item The product $\E[\psi(x_1)\psi(x_2)]\,\E[\psi(x_3)\psi(x_4)]$ in $U_\psi$ is the vacuum part of the matrix element. So in the formula for large $T$ one has to take $Y_s(f)-\langle\Omega,Y_s(f)\rangle\Omega$ in place of the vector $Y_s(f)$ of Section~\ref{sec:source12}. After the application of $\eta(H)$ both are the same, because $\eta(0)=0$.
+\item Let $\psi'$ be an independent copy of $\psi$. The sum of the two crossed products is the scalar product of the vectors $2^{-1/2}\big(\psi(x_1)\psi'(x_2)+\psi'(x_1)\psi(x_2)\big)\Omega$ and the same for $x_3,x_4$, up to the reflection of the time. By \eqref{mass12:shells} the part with the mass $m$ in both factors is the scalar product in the symmetric square of $\mathcal K$ with the normalization in Section~\ref{sec:source12}.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:scatter}]
+Let an open interval above $2m$ be given. Inside of it we choose a closed interval $I_0$ of positive length. The given interval has to be so close to $2m$ that Proposition~\ref{src12:limit} holds for the functions with support in $I_0$, and that $I_0$ lies in the disk about $2m$ in which Proposition~5.1 and Lemma~6.1 of \cite{Goel223} describe $J$ and $F$. Let $B_P$ be a ball of positive radius about zero, for the total momenta, so small that $E^2-|P|^2>4m^2$ for $E\in I_0$ and $P\in B_P$, and that all relative momenta below lie in the fixed neighborhood of zero in these statements. Let two open arcs of directions be given. If \eqref{scat12:trivial} below holds for $I_0$, $B_P$ and the arcs, it holds for smaller ones too. So we may make $I_0$ and $B_P$ smaller when we need it. We write $\mathsf f$ and $\mathsf g$ for vectors in the symmetric square of $\mathcal K$ with energies in $I_0$ and total momenta in $B_P$, where the directions of the relative momentum in the rest frame of the centre of mass lie in the first arc for $\mathsf f$ and in the second arc for $\mathsf g$. (The particles are identical, so a direction and its opposite are the same.) Suppose that
+\begin{equation}\label{scat12:trivial}
+ \langle\Omega_+\mathsf g,\Omega_-\mathsf f\rangle=\langle\mathsf g,\mathsf f\rangle\qquad\text{for all these }\mathsf f\text{ and }\mathsf g .
+\end{equation}
+
+\emph{The boundary value of $A$.} Let $f(P,k)$ and $g(P,k')$ be smooth profiles that belong to such vectors. We may take their supports so small that the velocities are separate in the sense of Section~\ref{sec:source12}, because the relative momentum is not zero. Let $\eta$ be a smooth real function with support in $I_0$, let $s,s'>2$, and take one number $c>1+\frac12\max(s,s')$ for both pairs. In the proof of \cite[Proposition~6.3]{Goel223} the discontinuity of $F$ at the real axis is integrated against $\eta(E)^2e^{-2cE}\,\overline{g(P,k')}\,f(P,k)$ and the phase $e^{i\tau(\varpi+\varpi'-2E)}$. With the vectors of Proposition~\ref{src12:limit} the result is, up to a factor that is not zero,
+\[
+ \big\langle e^{i\tau H}\eta(H)Y_{s'}(e^{-i\tau\varpi'}g),\ e^{-i\tau H}\eta(H)Y_s(e^{i\tau\varpi}f)\big\rangle ,
+\]
+minus the same expression for the crossed products in (vi). By Theorem~\ref{mass12:masses}(iii) only the mass $m$ occurs in the latter, if $I_0$ is close enough to $2m$. By Proposition~\ref{src12:limit}, at the time $\tau$ for $g$ and at the time $-\tau$ for $f$, the limit for $\tau\to\infty$ is $\langle\Omega_+\mathsf g,\Omega_-\mathsf f\rangle-\langle\mathsf g,\mathsf f\rangle$ with vectors $\mathsf f,\mathsf g$ as above, whose profiles are $f$ and $g$ times smooth functions. By \eqref{scat12:trivial} it is zero. On the other hand, the two factors $(\varpi-z)^{-1}(\varpi'-z)^{-1}$ in Lemma~6.1 of \cite{Goel223} and the phase single out the boundary value of $A$ from above at $\varpi=\varpi'=E$. So this boundary value is zero for $E$ in the interior of $I_0$, for $P\in B_P$ and for all directions in the two arcs. It is analytic in the directions, and so it is zero for all directions \cite[Corollary~6.4]{Goel223}.
+
+\emph{Below the threshold.} Take equal directions $e$ before and after the collision, and let $k=k'$ be the relative momentum $K(z,P,e)$ of two particles with the total energy $z$, the total momentum $P$ and this direction \cite[(6.4)]{Goel223}. The square root in it is continued from $I_0$ to the upper half of a disk about $2m$ that contains $I_0$. Integrate $A$ at these momenta over $P\in B_P$ with a smooth function. This gives an analytic function of $z$ in the half disk, whose boundary value on the interior of $I_0$ is zero in the sense of distributions. So it is zero everywhere \cite[Section~6.4]{Goel223}, and by continuation it is zero for real $z<2m$ near $2m$. There $A$ is a continuous function of $P$, and we may take $P=0$. The relative momenta are $k=k'=i\kappa e$ with $\kappa=(m^2-\frac{z^2}4)^{1/2}$ then, and by \cite[(6.3)]{Goel223} $A$ is a nonzero factor times the integral in \eqref{scat12:sign}. This is a contradiction.
+
+So for each choice of $I_0$, $B_P$ and the arcs there are $\mathsf f$ and $\mathsf g$ with $\langle\Omega_+\mathsf g,\Omega_-\mathsf f\rangle\ne\langle\mathsf g,\mathsf f\rangle$.
+\end{proof}
+
+\section{The theory in two dimensions}\label{sec:line12}
+In this section $X$ is the $\phi^4$ field in the plane with $\lambda>0$ and without a linear term, for a parameter $\mu$ for which the theory has a unique vacuum and a mass gap $m$. (This is so if $\mu$ is larger than a critical value.) In \cite{PartFour} we proved that its states consist of particles. We use the notation of Section~\ref{sec:decay12}, with points $x=(x_0,x')\in\R\times\R$, and $\mathcal K$ is again the closed span of the vectors $\one_{\{m\}}(M)X(f)\Omega$, for tests $f$ at positive times.
+\begin{theorem}\label{line12:main}
+Two particles in $\mathcal K$ scatter: there are wave packets $\mathsf f,\mathsf g$ in the symmetric square of $\mathcal K$ with $\langle\Omega_+\mathsf g,\Omega_-\mathsf f\rangle\ne\langle\mathsf g,\mathsf f\rangle$. Their energies can be taken in any open interval above $2m$ that is close enough to $2m$, and their total momenta as close to zero as we like.
+\end{theorem}
+On a line two identical particles cannot change their directions. They can only keep or exchange their momenta, and this is the same state. So for these pairs the scattering is described by one number for each mass. By the main theorem of \cite{PartFour} $\Omega_+$ and $\Omega_-$ intertwine the representations of the connected Poincar\'e group. The values of $H$ and $\mathbf P$ determine a pair of identical particles on a line, and any two such pairs with the same mass $M$ are related by a boost. So there is a measurable function $\mathsf s$ of the mass, unique up to sets of measure zero and with $|\mathsf s|\le1$, such that
+\begin{equation}\label{line12:s}
+ \langle\Omega_+\mathsf g,\Omega_-\mathsf f\rangle=\langle\mathsf g,\mathsf s(M)\,\mathsf f\rangle\qquad\text{for all }\mathsf f,\mathsf g\text{ in the symmetric square of }\mathcal K .
+\end{equation}
+The theorem says that for each $\epsilon>0$ the numbers $M$ in $(2m,2m+\epsilon)$ with $\mathsf s(M)\ne1$ form a set of positive measure. For small $\lambda$ it was known that the scattering matrix is not the identity \cite{OsterwalderSeneor,EckmannEpsteinFrohlich}.
+
+\emph{When $\mathsf s$ is a phase.} By Theorem~\ref{one12:main} $\mathcal K$ contains all particles with the mass $m$. So a pair in $\mathcal K$ cannot turn into a pair of other particles with this mass, and $|\mathsf s(M)|=1$ for almost every $M$ in $(2m,m+m^\sharp)$, with $m^\sharp>m$ as in Section~\ref{sec:source12}. Indeed look at even states with masses below $m+m^\sharp$. Three particles in $\mathcal K$ form odd states, whose masses fill $[3m,\infty)$. So $m^\sharp\le3m$, and $m+m^\sharp\le4m$. Two odd particles that do not both have the mass $m$ have together a mass of at least $m+m^\sharp$. Two even particles, two odd ones with an even one, and four odd ones have a mass of at least $4m$. Therefore these even states consist of two particles in $\mathcal K$, or they are the vacuum or states of one even particle, on which $\Omega_+=\Omega_-$. By completeness and by parity the unitary operator $\Omega_+^*\Omega_-$ maps the states of two particles in $\mathcal K$ with these masses onto themselves.
+
+By \cite[Lemmas~3.2 and~3.3]{PartFour} the law of $X$ is invariant under all motions and reflections of the plane, the field $X_t$ at a sharp time exists, the fields at positive and at negative times are independent given $X_0$, and $\cH=L^2(\pi)$ with the law $\pi$ of $X_0$. So each direction in the plane may be taken as the one of the time. This takes the place of Theorem~\ref{mark11:thm}. We go through Sections~\ref{sec:decay12} to~\ref{sec:scat12} and say what changes.
+
+\subsection{Masses, three gaps and the strict bound}
+Theorem~\ref{mass12:masses} holds for this theory too \cite{PartK}, with the pair function \eqref{line12:KL}
+\[
+ G(x)=\frac Z{2\pi}\,\mathsf K_0(m|x|)+\int\frac{\mathsf K_0(s|x|)}{2\pi}\,\rho'(ds),
+\]
+where $\mathsf K_0$ is the modified Bessel function, and the exponential moments of the smeared fields are finite \eqref{line12:moments}.
+
+\emph{Three gaps.} The definition of $j$, Lemma~\ref{mass12:above}, Lemma~\ref{mass12:slabs} and Proposition~\ref{mass12:gap} do not change. The error of the clipping is $Ce^{-cD^2}$ by \eqref{line12:moments}.
+
+\emph{The strict bound.} Proposition~\ref{strict12:strict} holds in the plane too \cite{PartK}, where $\mathsf B(q)=\int e^{q\cdot x}G(x)^2dx$ is finite for $|q|<2m$. (For $|q|\to2m$ it grows like $(2m-|q|)^{-1/2}$. For Theorem~\ref{line12:main} we need it at a fixed distance from $2m$ only.) The vectors
+\begin{equation}\label{line12:q}
+ q_1=(-\tfrac z2,-\kappa),\quad q_2=(-\tfrac z2,\kappa),\quad q_3=-q_1,\quad q_4=-q_2,\qquad\kappa=\big(m^2-\tfrac{z^2}4\big)^{1/2},\quad0<z<2m,
+\end{equation}
+have the length $m$, and $q_1\ne\pm q_2$. So Proposition~\ref{scat12:strict} holds with the same proof.
+
+\subsection{Two particles}
+Proposition~\ref{src12:limit} holds with $p_1,p_2\in\R$. In the proof we work in $\cH=L^2(\pi)$ itself, as in \cite[Section~3.1]{PartFour}: the vector of $F$ is $\E[F\mid X_0]$, and $E_A$ is the conditional mean given $X_0$ on $A$. No sequences of lattice fields are needed, and \eqref{line12:moments} bounds the fourth moments. The powers of $2\pi$ change, and the scalar product in $\mathcal K$ is the one of $L^2\big(\R,\frac{Z\,dp}{2\pi\,2\omega(p)}\big)$. The sets $D_1$ and $D_2$ are bounded open sets on the line with a positive distance, the domain $\tau D_1\times\tau D_2$ has the volume $C\tau^2$, and the sets $\mathcal D_i$ consist of at most $C\tau$ tiles. The other steps use the hypotheses (H1) to (H5) in one space dimension and the statements of \cite{PartTwo} that follow from them \cite[Section~3]{PartFour}.
+
+It remains to go from imaginary to physical momenta, as in Section~\ref{sec:scat12}. In \cite[Section~5]{Goel223} integrals over $\mathsf x,y,y'\in\R^2$ become integrals over the line. The estimates there use that $U_j$ and the covariance of $j$ decay exponentially in the diameter, the spectral theorem for $(H,\mathbf P)$, and that $H\ge2m$ on the even vectors that are orthogonal to the vacuum. The dimension does not enter. In \cite[Lemma~6.1]{Goel223} only $\omega_1$, $\omega_2$ and the relative times occur. In \cite[Proposition~6.3]{Goel223} the relative momentum is expressed by the energy $u$, the total momentum $P$ and a direction. On the line there are two directions $\mathsf n=\pm1$, and
+\[
+ k=\frac u{\mathsf w}\,\Big(\frac{\mathsf w^2}4-m^2\Big)^{1/2}\,\mathsf n,\qquad\mathsf w=(u^2-P^2)^{1/2} .
+\]
+For $u$ in a compact interval above $2m$ and small $P$ this is a smooth function of $(u,P)$ for each $\mathsf n$, with $\partial k/\partial u>0$ for $\mathsf n=1$. The velocities of the two particles are different there, since $k\ne0$. So the coordinates $u$ and $u'$ of the two pairs can be varied independently, as before. If the scattering is trivial for all packets with energies in an interval $I_0$ and total momenta near zero, then the boundary value of $A$ on $I_0$ is zero for all four choices of the directions before and after the collision. We take $\mathsf n=\mathsf n'=1$. The rest of the proof of Theorem~\ref{thm:scatter} does not change: the analytic continuation to $0<z<2m$ at $P=0$ has $k=k'=i\kappa$, and there the integral of $J$ is strictly negative. This proves Theorem~\ref{line12:main}.
+
+\subsection{Near the threshold}\label{line12:thr}
+The mean values below show that the function $\mathsf s$ in \eqref{line12:s} cannot tend to the free value one at threshold, however small $\lambda>0$ is. (The estimate below gives a constant $C$ containing a contribution proportional to $m/(\lambda Z^2)$ from the contact term $\frac2{3\lambda}$; we make no assertion about the optimal constant or the size of the interval $(0,\delta)$.) Let $k=(\frac{M^2}4-m^2)^{1/2}$ be the relative momentum of two particles of mass $m$ in their rest frame. From now on we write $\mathsf s(k)$ for $\mathsf s(M)$ with $M=2(m^2+k^2)^{1/2}$, $k>0$. This is the function in Theorem~\ref{thm:linel}.
+\begin{theorem}\label{line12:threshold}
+There are $C,\delta>0$ with
+\[
+ \frac{2\kappa}\pi\int_0^\delta\frac{\operatorname{Re}\mathsf s(k)}{k^2+\kappa^2}\,dk\ \le\ C\kappa\qquad(0<\kappa<\delta).
+\]
+\end{theorem}
+The weights $\frac{2\kappa}{\pi(k^2+\kappa^2)}$ have the integral $1-O(\kappa)$ over $(0,\delta)$. So these are mean values of $\operatorname{Re}\mathsf s$ over momenta of the order $\kappa$. For $\lambda=0$ we have $\mathsf s=1$, and the means tend to one. For $\lambda>0$ they are at most $C\kappa$. In particular $\mathsf s(k)$ does not tend to one for $k\to0$.
+\begin{proof}
+\emph{1. An analytic function.} For $0<z<2m$ let $\mathfrak J(z)=\mathcal L_qU_j$ with the vectors \eqref{line12:q}. So $\mathfrak J(z)$ is the integral of $J(z,0;s,i\kappa;s',i\kappa)$ over $s$ and $s'$. By \cite[Proposition~5.1]{Goel223} $J$ continues to $z$ in a disk about $2m$ without the cut $[2m,\infty)$, as a measure in the total momentum. The same proof works for the single total momentum zero: let $\mathcal D_0$ consist of the vectors $\mathsf A\Omega-\langle\Omega,\mathsf A\Omega\rangle\Omega$, where $\mathsf A$ is a polynomial in smeared fields with tests in bounded regions at positive times. For $v,v'\in\mathcal D_0$ the function $a\mapsto\langle v,e^{-ia\mathbf P}v'\rangle$ decays exponentially, by the mass gap, used in the direction of space. Let $\langle v,v'\rangle_0=\int_\R\langle v,e^{-ia\mathbf P}v'\rangle\,da$. This form is positive, since $\langle v,v\rangle_0$ is the limit of $\frac1n\|\int_0^ne^{-ia\mathbf P}v\,da\|^2$. The operators $e^{-tH}$, $t\ge0$, map $\mathcal D_0$ into itself and are symmetric for this form, and by the same limit $\langle e^{-tH}v,e^{-tH}v\rangle_0\le e^{-4mt}\langle v,v\rangle_0$ for even $v$. So in the completion of the even vectors in $\mathcal D_0$ they form a strongly continuous semigroup, and it has a self-adjoint generator $H_0\ge2m$. The spectral projections and the exponential functions of $H$ in the cited proof are now those of $H_0$. In the cited proof the norm of the vector $V$ of two fields $j$ is bounded by the fourth moment. Here we need that $\langle V,V\rangle_0=\int\langle V,e^{-ib\mathbf P}V\rangle\,db$ is bounded, uniformly in the relative coordinates of the two fields and in their distance from the plane. This is so. The four points in $\langle V,e^{-ib\mathbf P}V\rangle$ are two pairs whose centres differ by $b$ in space. So their diameter $d$ is at least $|b|$, and the cumulant is at most $C(1+d)^2e^{-2md}$ by Proposition~\ref{mass12:gap}. In each of the two crossed products the two distances add up to at least $2|b|$. For the other estimates take the power $1-\theta$ of the bound in the cited proof and the power $\theta$ of this one, with a small $\theta>0$. The gains in the exponents are strict there, so they survive. For real $z<2m$ close to $2m$ the continuation in $k$ and $k'$ to $i\kappa$ is the integral itself, because it converges absolutely for $k=k'=0$ and for $k=k'=i\kappa$, hence between these points too, by the convexity of the weights. So $\mathfrak J$ is analytic in the disk without the cut, where $\kappa=(m^2-\frac{z^2}4)^{1/2}$ has a positive real part, and
+\[
+ |\mathfrak J(z)|\le\frac C{\operatorname{dist}(z,[2m,\infty))} .
+\]
+
+\emph{2. Other total momenta.} Let $P$ be real and small, $\mathsf w=(z^2-P^2)^{1/2}$, and let $k=k'$ be the relative momentum on the mass shell for $z$, $P$ and $\mathsf n=1$, so that $\omega_1+\omega_2=z$. By \cite[(6.3)]{Goel223} the function $e^{\delta s+\delta's'}A$, $\delta=\delta'=\frac12(\omega_1-\omega_2)$, does not depend on $s$ and $s'$ there. We call it $A_{\rm sh}(z,P)$. (The factor $e^{-\delta s-\delta's'}$ of $A$ belongs to the profiles, see step 3.) We claim that
+\begin{equation}\label{line12:shell}
+ A_{\rm sh}(z,P)=\frac{\mathfrak J(\mathsf w)}{16\,\omega_1^2\omega_2^2} .
+\end{equation}
+For $P=0$ this is \cite[(6.3)]{Goel223}. Now let $z$ be in a compact interval below $2m$, and let $P$ be small, depending on this interval. By \cite[(6.3)]{Goel223} $16\,\omega_1^2\omega_2^2A_{\rm sh}$ is the integral of $U_j$ with a weight $\exp(\sum_iq_i'\cdot x_i)$, where the $q_i'$ arise from the vectors \eqref{line12:q} for $\mathsf w$ in place of $z$ by the complex rotation $\left(\begin{smallmatrix}\cosh\beta & i\sinh\beta\\ -i\sinh\beta & \cosh\beta\end{smallmatrix}\right)$ acting on the column $(q_{i,0},q_{i,1})$, with $\sinh\beta=P/\mathsf w$. For this fixed $\mathsf w$ consider the integral for the vectors that are rotated by an angle $\theta$. By the first step in the proof of Proposition~\ref{scat12:strict} it converges absolutely for all $\theta$ in a complex neighborhood of zero, and it is analytic there. For real $\theta$ it is $\mathfrak J(\mathsf w)$, since $U_j$ is invariant under rotations. So it is $\mathfrak J(\mathsf w)$ for this complex rotation too, and \eqref{line12:shell} holds for these $z$ and $P$. Integrate it over $P$ with a smooth function of small support. Then both sides are analytic in $z$ in the upper half of the disk about $2m$ and across the interval. So the equation holds in the half disk too. If we exchange $x_1$ and $x_2$, or $x_3$ and $x_4$, we see that the other choices of the directions give the same function.
+
+\emph{3. The boundary values.} We keep the constants in the proof of \cite[Proposition~6.3]{Goel223}, with one space dimension. The packets there are $e^{c(\omega_1+\omega_2)+\delta s}f$ and $e^{c(\omega_1+\omega_2)+\delta's'}g$ here. Writing $D_E=|\partial k_{\mathsf n}/\partial E|$ (which does not depend on $\mathsf n$), for the vectors $I(f)$, $I(g)$ of Section~\ref{sec:source12} with energies close to $2m$ and small total momenta it gives
+\[
+\begin{aligned}
+ \langle\Omega_+I(g),\Omega_-I(f)\rangle-\langle I(g),I(f)\rangle&=\int dE\,dP\ \frac i{4\pi^2}\,D_E^2\,A_{\rm sh}(E+i0,P)\sum_{\mathsf n,\mathsf n'}\overline{g(P,k_{\mathsf n'})}\,f(P,k_{\mathsf n}),\\
+ \langle I(g),I(f)\rangle&=\int dE\,dP\ D_E\,\frac{Z^2}{16\pi^2\omega_1\omega_2}\sum_{\mathsf n,\mathsf n'}\overline{g(P,k_{\mathsf n'})}\,f(P,k_{\mathsf n}).
+\end{aligned}
+\]
+Here $\frac i{4\pi^2}=(2\pi)^{-3}\,2\pi i$. The second line is the scalar product in the symmetric square of $\mathcal K$. Moreover
+\[
+ \Big|\frac{\partial E}{\partial k}\Big|=\Big|\frac{p_1}{\omega_1}-\frac{p_2}{\omega_2}\Big|=\frac{\mathsf w\,\mathsf k}{\omega_1\omega_2},\qquad\mathsf k=\Big(\frac{\mathsf w^2}4-m^2\Big)^{1/2},
+\]
+because $|p_1\omega_2-p_2\omega_1|$ is invariant under boosts and equal to $\mathsf w\mathsf k$ at rest. With \eqref{line12:shell} we get, in the sense of distributions,
+\begin{equation}\label{line12:phase}
+ \mathsf s=1+\frac{i\,\mathfrak J(M+i0)}{4\,Z^2\,k\,M}\qquad(M>2m\text{ close to }2m).
+\end{equation}
+
+\emph{4. A bounded function.} For $\operatorname{Im}p>0$, $|p|<\delta_0$ let
+\begin{equation}\label{line12:F}
+ \mathfrak S(p)=1+\frac{i\,\mathfrak J(\mathsf w)}{4\,Z^2\,p\,\mathsf w},\qquad\mathsf w=2(m^2+p^2)^{1/2} .
+\end{equation}
+The points $p=i\kappa$ belong to $\mathsf w=z<2m$, and there $\mathfrak S$ is real. By \eqref{line12:phase} the boundary value of $\mathfrak S$ is $\mathsf s(p)$ for $p>0$, and it is $\overline{\mathsf s(-p)}$ for $p<0$, since $\mathfrak J(\bar z)=\overline{\mathfrak J(z)}$. So its modulus is at most one there. The distance of $p^2$ from $[0,\infty)$ is at least $(\operatorname{Im}p)^2$. So $|\mathfrak S(p)|\le C(\operatorname{Im}p)^{-3}$, and $\mathfrak S$ has a boundary value on $(-\delta_0,\delta_0)$ in the sense of distributions. We claim
+\begin{equation}\label{line12:bounded}
+ |\mathfrak S(p)|\le1+C\operatorname{Im}p\qquad(\operatorname{Im}p>0,\ |p|\le\delta_1).
+\end{equation}
+For $n=4$ the boundary value of $p^n\,\mathfrak S$ is a bounded function, namely $p^n$ times the boundary value of $\mathfrak S$ outside of $0$, because a distribution with support in $0$ that occurs here has at most the order three. The difference of $p^n\,\mathfrak S$ and the Poisson integral of this function, restricted to a smaller interval, has the boundary value zero. So it continues across the interval by the reflection principle, which holds for boundary values in the sense of distributions, and $p^n\,\mathfrak S$ is bounded in a smaller half disk $\{|p|<2\delta_1,\ \operatorname{Im}p>0\}$. Therefore $\log|p^n\,\mathfrak S|$ is at most the harmonic function on this half disk with the same boundary values. On $(-2\delta_1,2\delta_1)$ these are at most $n\log|p|$, and $\log|p|$ is harmonic in this half disk and equal to the Poisson integral of its boundary values. So for $|p|\le\delta_1$, $\log|\mathfrak S(p)|$ is at most $C$ times the harmonic measure of $\{|z|=2\delta_1,\ \operatorname{Im}z>0\}$, seen from $p$, and this is at most $C\operatorname{Im}p$. This proves \eqref{line12:bounded}. Hence $\mathfrak S$ is the Poisson integral of its boundary values in $\{|p|<\delta_1,\ \operatorname{Im}p>0\}$, and
+\begin{equation}\label{line12:mean}
+ \frac{2\kappa}\pi\int_0^{\delta_1}\frac{\operatorname{Re}\mathsf s(k)}{k^2+\kappa^2}\,dk=\mathfrak S(i\kappa)+O(\kappa)\qquad(\kappa\to0).
+\end{equation}
+
+\emph{5. The strict bound.} We use Proposition~\ref{scat12:strict} with the pairings $13|24$ and $12|34$. We have $|q_1+q_2|=z$ and $|q_1-q_2|=2\kappa$. So $\mathcal B(q)=2\,\mathsf B(q_1+q_2)+4\,\mathsf B(q_1-q_2)+2\,\mathsf B(0)$, and only the first term is unbounded for $z\to2m$. By \eqref{line12:KL} $G$ is $\frac Z{2\pi}\mathsf K_0(m|x|)$ plus a function that is locally in $L^2$ and at most $Ce^{-m'|x|}$ for $|x|\ge1$, with $m'>m$. Hence
+\[
+ \mathsf B(q_1+q_2)=Z^2\int e^{zx_0}\Big(\frac{\mathsf K_0(m|x|)}{2\pi}\Big)^2dx+O(1)=\frac{Z^2}{2\pi z\kappa}\arctan\frac z{2\kappa}+O(1)\le\frac{Z^2}{4z\kappa}+C .
+\]
+So $\mathfrak J(z)\le-2Z^4\big(\frac{Z^2}{2z\kappa}+C\big)^{-1}\le-4z\kappa Z^2(1-C\kappa)$, where $C$ depends on $\lambda$. By \eqref{line12:F}
+\begin{equation}\label{line12:half}
+ \mathfrak S(i\kappa)=1+\frac{\mathfrak J(z)}{4\,Z^2\,\kappa\,z}\le C\kappa .
+\end{equation}
+With \eqref{line12:mean} this is the theorem.
+\end{proof}
+
+\section{Slow particles in three dimensions: first bounds}\label{sec:slow3}
+We return to the theory in three dimensions with $\lambda>0$, $\mu>\mu_c(\lambda)$ and $h=0$. How strong is the scattering of two slow particles? In this section we find the answer up to a factor of two. The exact value is in Section~\ref{sec:shp12}, and its proof begins with the bounds \eqref{slow3:two} below. Here we do not use that the lightest particle is unique. So the bounds also hold for the scaling limit of the Ising model, see the remark at the end.
+
+Let $k=(\frac{M^2}4-m^2)^{1/2}>0$ be the length of the relative momentum of two particles of mass $m$ in the frame where their centre of mass rests. We look at pairs without angular momentum in this frame. These are the vectors $I(f)$ of Section~\ref{sec:source12}, formed with the field $\psi$ in \eqref{mass12:j}, with profiles $f(p_1,p_2)=\mathsf F(\omega_1+\omega_2,\,p_1+p_2)$. Here $\mathsf F$ is a bounded Borel function of the total energy $E$ and the total momentum $P$, with compact support in $\{E>0,\ E^2-|P|^2>4m^2\}$, and $I(f)$ is defined by the same formula. By (iii) in Section~\ref{sec:scat12} $\psi$ creates the particles in $\mathcal K$ with the same weight as $X$, for every momentum. So in the momentum representation \eqref{mass12:shells} the vector $I(f)$ is $\sqrt2$ times the symmetric part of the function $f$. This makes sense also if the velocities are not separate. We write $I(\mathsf F)$ for this vector. By \eqref{mass12:shells} $\mathcal K$ is an irreducible representation of the connected Poincar\'e group with spin zero. In its symmetric square each mass $M>2m$ occurs once with every even integer $l$ as its spin, and these representations of the connected group are not equivalent to each other, also not for $l$ and $-l$. Since $\Omega_\pm$ intertwine the representations, there is a measurable function $\mathsf s_0$ of $k>0$ with $|\mathsf s_0|\le1$ and
+\begin{equation}\label{slow3:s}
+ \langle\Omega_+I(\mathsf G),\Omega_-I(\mathsf F)\rangle=\langle I(\mathsf G),\mathsf s_0\,I(\mathsf F)\rangle\qquad\text{for all }\mathsf F,\mathsf G .
+\end{equation}
+For a free field $\mathsf s_0=1$. In general $1-\operatorname{Re}\mathsf s_0\ge\frac12|1-\mathsf s_0|^2$.
+\begin{proposition}\label{slow3:main}
+Let $\lambda>0$, $\mu>\mu_c(\lambda)$ and $h=0$. Then for $\kappa\to0$
+\[
+ \frac{\pi^2}4\ \le\ \liminf\ \log\tfrac1\kappa\int_0^\kappa\big(1-\operatorname{Re}\mathsf s_0(k)\big)\frac{dk}k\ \le\ \limsup\ \log\tfrac1\kappa\int_0^\kappa\big(1-\operatorname{Re}\mathsf s_0(k)\big)\frac{dk}k\ \le\ \frac{\pi^2}2 .
+\]
+\end{proposition}
+The upper number is the limiting constant for two impenetrable disks of any fixed positive exclusion radius $a$ in quantum mechanics, where $\mathsf s_0=e^{2i\delta_0}$ and the Dirichlet boundary condition gives $\tan\delta_0(k)=\mathrm J_0(ka)/\mathrm Y_0(ka)$ (here $\mathrm J_0$ and $\mathrm Y_0$ are the Bessel functions; in the proof below $J_0(z)$ is the scattering amplitude), hence $\delta_0\sim-\frac\pi2\big(\log\frac1k\big)^{-1}$ (and similarly for large classes of potentials \cite{ChadanKhuriMartinWu}). So in this logarithmic mean, and for $\kappa\to0$, $1-\operatorname{Re}\mathsf s_0$ is between one half of the value for hard disks and this value, for every $\lambda>0$, however small. For $\lambda=0$ the integral is zero, so the limit $\kappa\to0$ is not continuous at $\lambda=0$. The scale at which the logarithmic term dominates the explicit contact term in this bound depends on $\lambda$: in the proof a term $\frac{Z^2}{4\pi m}\log\frac1\kappa$ competes with $\frac2{3\lambda}$, dominating only if $\kappa$ is at most of the order $\exp(-\frac{8\pi m}{3Z^2\lambda})$ (we do not control the other constants for $\lambda\to0$, and this comparison does not determine the actual onset of the asymptotic law). The proposition says nothing about $\mathsf s_0(k)$ at a single $k$.
+
+By Theorem~\ref{shp12:main} the upper number is the limit. This needs Theorem~\ref{one12:main}, because other particles with the mass $m$ can change the limit. Let $X_1,\dots,X_N$ be independent copies of a field that scatters like hard disks. The particle that $N^{-1/2}(X_1+\dots+X_N)$ creates is $N^{-1/2}(e_1+\dots+e_N)$, and $e_i$ and $e_j$ do not act on each other for $i\ne j$. So for this particle $1-\mathsf s_0$ is $\frac1N$ times the one for $e_1$, and the limit is $\frac{\pi^2}{2N}$. This sum is not a $\phi^4$ field. For $N\ge3$ the limit is below the lower bound in the proposition. So the strict inequality for the $\phi^4$ field is really needed for this bound.
+
+\begin{proof}
+Let $z$ be in a small disk about $2m$ without the cut $[2m,\infty)$, and let $\kappa=(m^2-\frac{z^2}4)^{1/2}$ with a positive real part. All neighborhoods of $2m$ and of zero below may become smaller from step to step. We write $\zeta(z)=\frac{z^2}4-m^2=-\kappa^2$.
+
+\emph{1. An analytic function.} (In steps~1 to~3 we write $k,k'$ for the relative momentum vectors in $\R^2$ or $\C^2$, returning to the scalar length $k>0$ in step~5.) We use the functions $J(z,P;s,k;s',k')$ of Section~\ref{sec:scat12} at the single total momentum $P=0$. As in step~1 of the proof of Theorem~\ref{line12:threshold}, with $\langle v,v'\rangle_0=\int_{\R^2}\langle v,e^{-ia\cdot\mathbf P}v'\rangle\,da$ now, the proof of \cite[Proposition~5.1]{Goel223} holds for this form and for the generator $H_0\ge2m$ on the even vectors. It gives vectors $W(s,y)$ in the completion with energies in $[2m,B]$ and $\|W(s,y)\|_0\le Ce^{-c(|s|+|y|)}$. They come from the products of $j$ at the points $(a+\frac s2,\frac y2)$ and $(a-\frac s2,-\frac y2)$. So $W(-s,-y)=W(s,y)$, and the analytic function
+\[
+ w(k)=\int\!\!\int e^{-ik\cdot y}\,W(s,y)\,ds\,dy\qquad(k\in\C^2\text{ near }0)
+\]
+is \emph{even}. Let $\mathsf E$ be the spectral measure of $H_0$. (For small complex $\delta$ we may also insert a factor $e^{\delta s}$. Then $w$ depends analytically on $\delta$ too, and it is even in $(k,\delta)$. We need this in step 2.) Integrated over $s$ and $s'$ the proposition says that
+\begin{equation}\label{slow3:J}
+ \mathfrak J(z;k,k'):=\int\!\!\int J(z,0;s,k;s',k')\,ds\,ds'=\mathsf R(z;k,k')+\int_{[2m,B]}\frac{\langle w(\bar k),\mathsf E(dE)\,w(k')\rangle_0}{E-z},
+\end{equation}
+where $\mathsf R$ is analytic near $(2m,0,0)$. An exchange of $x_1$ and $x_2$, or of $x_3$ and $x_4$, shows that $\mathfrak J$ is even in $k$ and in $k'$. So $\mathsf R$ is, too. Let $J_0(z)$ be the mean of $\mathfrak J(z;i\kappa n,i\kappa n')$ over the unit vectors $n$ and $n'$. We claim
+\begin{equation}\label{slow3:nu}
+ J_0(z)=\mathsf h(z)+\int_{[2m,B]}\frac{\nu(dE)}{E-z},\qquad\nu\ge0,
+\end{equation}
+with a finite measure $\nu$ and a function $\mathsf h$ that is analytic near $2m$ and real on the real axis, and
+\begin{equation}\label{slow3:dir}
+ |J_0(z)-\mathfrak J(z;i\kappa e,i\kappa e)|\le C\kappa^2\qquad(z<2m\text{ real},\ |e|=1).
+\end{equation}
+The mean of $w(k)$ over the directions of $k$ is a function $\bar w(k\cdot k)$, and $\bar w$ is analytic near zero. So in $J_0(z)$ the numerator is $\langle\bar w(\overline{\zeta(z)}),\mathsf E(dE)\,\bar w(\zeta(z))\rangle_0$. Put $\nu(dE)=\langle\bar w(\zeta(E)),\mathsf E(dE)\,\bar w(\zeta(E))\rangle_0$ for $E$ near $2m$. This measure is positive. The difference of the two numerators, expanded in powers of $\zeta(z)$ and $\zeta(E)$ and divided by $E-z$, is analytic in $z$, since $\zeta(z)^n-\zeta(E)^n$ is divisible by $z-E$. The part of the integral with $E$ away from $2m$ is analytic too. This is \eqref{slow3:nu}. Since $U_j$ is real, $\overline{\mathfrak J(z;k,k')}=\mathfrak J(\bar z;-\bar k,-\bar k')=\mathfrak J(\bar z;\bar k,\bar k')$. Hence $J_0$ and $\mathfrak J(\,\cdot\,;i\kappa e,i\kappa e)$ are real for real $z<2m$.
+
+For \eqref{slow3:dir} note that $\mathfrak J(z;k,k')$ does not change if a rotation or a reflection of the plane acts on $k$ and $k'$. It is even in $k$ and in $k'$. So it is an analytic function of $k\cdot k$, $k'\cdot k'$ and $(k\cdot k')^2$, and
+\[
+ \mathfrak J(z;k,k')=\mathfrak J_1(z;k\cdot k,k'\cdot k')+(k\cdot k')^2\,\mathfrak J_2(z;k,k').
+\]
+By \eqref{slow3:J} and Cauchy's estimate $|\mathfrak J_2|\le C/\operatorname{dist}(z,[2m,\infty))$, and for real $z<2m$ this is at most $C\kappa^{-2}$. For $k=i\kappa n$ and $k'=i\kappa n'$ the last term is $\kappa^4(n\cdot n')^2\mathfrak J_2=O(\kappa^2)$. The first term does not depend on $n$ and $n'$.
+
+\emph{2. Other total momenta.} We fix the disk about $2m$ first, and then a compact interval of real numbers $z<2m$ in it. For these $z$ and for real $P$, $k$, $k'$, $\delta$, $\delta'$ that are small, depending on the interval, let
+\[
+ \Psi(z,P;k,\delta;k',\delta')=\int\!\!\int e^{\delta s+\delta's'}J(z,P;s,k;s',k')\,ds\,ds' .
+\]
+This is the integral of $U_j$ with the weight $\exp(\sum_iq_i\cdot x_i)$,
+\[
+\begin{aligned}
+ q_1&=\big({-\tfrac z2}-\delta,\ i(\tfrac P2+k)\big),&q_2&=\big({-\tfrac z2}+\delta,\ i(\tfrac P2-k)\big),\\
+ q_3&=\big(\tfrac z2+\delta',\ -i(\tfrac P2+k')\big),&q_4&=\big(\tfrac z2-\delta',\ -i(\tfrac P2-k')\big).
+\end{aligned}
+\]
+The real parts of the $q_i$ have only a component in time. So by Proposition~\ref{mass12:gap} the integral converges absolutely. Rotate the $q_i$ in the plane of the time and of $P$ by an angle $\theta+i\beta$. A rotation by $i\beta$ leaves the form of the $q_i$ as it is, and the one by $\theta$ does not change the convergence, since the bound for $U_j$ is invariant. So the integral is analytic in the angle near zero, and it is constant for real angles, hence constant. Choose $\sinh\beta=|P|/\mathsf w$ up to the sign, $\mathsf w=(z^2-|P|^2)^{1/2}$, such that the total momentum becomes zero. We get
+\begin{equation}\label{slow3:boost}
+ \Psi(z,P;k,\delta;k',\delta')=\Psi(\mathsf w,0;k_*,\delta_*;k_*',\delta_*'),
+\end{equation}
+with
+\[
+ k_*=k+\Big(\frac{P\cdot k}{\mathsf w\,(z+\mathsf w)}-\frac{\delta}{\mathsf w}\Big)P,\qquad\delta_*=\frac{z\,\delta-P\cdot k}{\mathsf w},
+\]
+and the same for $k'$ and $\delta'$. These functions are analytic in $z$ and $P$, also at $P=0$. For real $k$ and $k'$ and $z<2m$ the function $\Psi$ is continuous in $P$, and it is the density of the measure in \cite[Proposition~5.1]{Goel223}. By this proposition, and by step 1 for the right side, both sides continue to complex $k,k',\delta,\delta'$ in a fixed neighborhood of zero and to the upper half of the disk for $z$, if we integrate them over $P$ with a smooth function. So \eqref{slow3:boost} holds there. We use it on the mass shell, that is, for the relative momenta $k=K(z,P,n)$, $k'=K(z,P,n')$ of two particles with the total energy $z$, the total momentum $P$ and the directions $n,n'$ in the rest frame \cite[(6.4)]{Goel223}, with $\delta=\frac12(\omega_1-\omega_2)$ and $\delta'=\frac12(\omega_1'-\omega_2')$. Since $\omega_1^2-\omega_2^2=|p_1|^2-|p_2|^2=2P\cdot k$, we have $z\,\delta=P\cdot k$. So $\delta_*=\delta_*'=0$, $k_*=\zeta(\mathsf w)^{1/2}n$ and $k_*'=\zeta(\mathsf w)^{1/2}n'$. With \cite[(6.3)]{Goel223} the function $A$ of Section~\ref{sec:scat12} satisfies on the mass shell
+\begin{equation}\label{slow3:shell}
+ e^{\delta s+\delta's'}A=\frac{\mathfrak J(\mathsf w;k_*,k_*')}{16\,\omega_1\omega_2\omega_1'\omega_2'} .
+\end{equation}
+
+\emph{3. The boundary values.} We keep the constants in the proof of \cite[Proposition~6.3]{Goel223}, as in step~3 of the proof of Theorem~\ref{line12:threshold}. Here $dn$ is the arc length on the circle, so its total mass is $2\pi$. For fixed $P$ let $n$ be the direction of the relative momentum in the rest frame. The measure $\frac{dp_1\,dp_2}{\omega_1\omega_2}$ is invariant under boosts, and at rest $dk=\frac E4\,dE\,dn$ and $\omega_1\omega_2=\frac{E^2}4$. So
+\[
+ \frac{dp_1\,dp_2}{\omega_1\,\omega_2}=\frac{dP\,dE\,dn}{\mathsf w} .
+\]
+For smooth $f$ and $g$, written as functions of $(E,P,n)$, with small supports that belong to small arcs of directions the two particles have separate velocities, because $k\ne0$. The cited proof and Proposition~\ref{src12:limit} give, for energies close to $2m$ and small total momenta,
+\[
+\begin{aligned}
+ \langle\Omega_+I(g),\Omega_-I(f)\rangle&-\langle I(g),I(f)\rangle\\
+ &=\frac i{16\,(2\pi)^5}\int\frac{dE\,dP}{\mathsf w^2}\int\!\!\int\mathfrak J(\mathsf w+i0;k_*,k_*')\,\overline{g(E,P,n')}\,f(E,P,n)\,dn\,dn',\\
+ \langle I(g),I(f)\rangle&=\frac{Z^2}{4\,(2\pi)^4}\int\frac{dE\,dP}{\mathsf w}\int\big(\overline{g(E,P,n)}+\overline{g(E,P,-n)}\big)f(E,P,n)\,dn .
+\end{aligned}
+\]
+Here $\frac i{(2\pi)^5}=(2\pi)^{-6}\,2\pi i$. Both sides are sesquilinear. The supports of $\mathsf F$ and $\mathsf G$ are compact in $\{E^2-|P|^2>4m^2\}$, so $|k|$ is bounded from below there, and finitely many such pieces suffice. So the formulas hold for smooth functions $\mathsf F$ and $\mathsf G$ of $(E,P)$ in place of $f$ and $g$. Then the first line is $\frac i{16(2\pi)^3}\int\mathsf w^{-2}J_0(\mathsf w+i0)\,\overline{\mathsf G}\,\mathsf F\,dE\,dP$, and the second one is $\frac{Z^2}{2(2\pi)^3}\int\mathsf w^{-1}\,\overline{\mathsf G}\,\mathsf F\,dE\,dP$. With \eqref{slow3:s} this says that in the sense of distributions
+\begin{equation}\label{slow3:phase}
+ \mathsf s_0=1+\frac{i\,J_0(M+i0)}{8\,Z^2M}\qquad(M>2m\text{ close to }2m).
+\end{equation}
+So the boundary value of $J_0$ above $2m$ is a bounded function, and $|\mathsf s_0|\le1$ means that
+\begin{equation}\label{slow3:unitary}
+ \operatorname{Im}J_0(M+i0)\ge\frac{|J_0(M+i0)|^2}{16\,Z^2M} .
+\end{equation}
+By \eqref{slow3:nu} $\nu$ has the density $\varrho=\frac1\pi\operatorname{Im}J_0$ on an interval $(2m,2m+r)$. It is bounded there.
+
+\emph{4. The two bounds below the threshold.} Let $\Lambda(\kappa)=\frac1{16\pi mZ^2}\log\frac1\kappa$. We show that for real $z<2m$ close to $2m$
+\begin{equation}\label{slow3:two}
+ \frac1{2\Lambda(\kappa)+C}\ \le\ -J_0(z)\ \le\ \frac1{\Lambda(\kappa)-C} .
+\end{equation}
+
+\emph{The lower bound.} We have $\mathfrak J(z;i\kappa e,i\kappa e)=\mathcal L_qU_j$ with the vectors \eqref{scat12:q}. Indeed for $k=k'=i\theta\kappa e$, $0\le\theta\le1$, the $q_i$ are opposite in the pairs $13$ and $24$ and have a length of at most $m$. So the integral of $U_j$ with the weight $\exp(\sum_iq_i\cdot x_i)$ converges absolutely and locally uniformly in $\theta$, by the first step of the proof of Proposition~\ref{scat12:strict}, and it is equal to the continuation from $\theta=0$. We use Proposition~\ref{scat12:strict} with the pairings $13|24$ and $12|34$. We have $|q_1+q_2|=z$ and $|q_1-q_2|=2\kappa$. So $\mathcal B(q)=2\,\mathsf B(q_1+q_2)+4\,\mathsf B(q_1-q_2)+2\,\mathsf B(0)$, and only the first term is unbounded for $z\to2m$. By \eqref{mass12:KL} $G(x)=Z\,\frac{e^{-m|x|}}{4\pi|x|}$ up to a function that is at most $C|x|^{-1}e^{-m''|x|}$ with $m''>m$. (For $|x|\le1$ use $G(x)\le C|x|^{-1}$.) So
+\[
+ \mathsf B(q_1+q_2)=\frac{Z^2}{16\pi^2}\int e^{zx_0-2m|x|}\,\frac{dx}{|x|^2}+O(1)=\frac{Z^2}{8\pi z}\log\frac{2m+z}{2m-z}+O(1)=\frac{Z^2}{8\pi m}\log\frac1\kappa+O(1),
+\]
+because $4\kappa^2=(2m-z)(2m+z)$. Hence $\mathcal B(q)+\frac2{3\lambda}\le2Z^4(2\Lambda(\kappa)+C)$, where $C$ depends on $\lambda$, and $\mathfrak J(z;i\kappa e,i\kappa e)\le-(2\Lambda(\kappa)+C)^{-1}$. By \eqref{slow3:dir} the same holds for $J_0$ with another constant, since $\kappa^2\Lambda(\kappa)^2\to0$.
+
+\emph{The value at the threshold.} Let $\mathsf u(\tau)=-J_0(2m-\tau)$ for small $\tau>0$. So $\mathsf u>0$. By \eqref{slow3:nu} the integral of $\nu(dE)/(E-2m+\tau)$ is bounded for $\tau\to0$. So $\nu$ has no mass at $2m$, $\int_0^r\varrho(\varepsilon)\frac{d\varepsilon}\varepsilon<\infty$ with $\varepsilon=E-2m$ (writing $\varrho(\varepsilon)$ for the density at $2m+\varepsilon$ from now on), and with $\mathsf u_0=\lim_{\tau\to0}\mathsf u(\tau)\ge0$
+\begin{equation}\label{slow3:u}
+ \mathsf u(\tau)=\mathsf u_0+\int_0^r\frac{\tau\,\varrho(\varepsilon)}{\varepsilon\,(\varepsilon+\tau)}\,d\varepsilon+O(\tau).
+\end{equation}
+Moreover $J_0(2m+iy)\to-\mathsf u_0$ for $y\downarrow0$, by dominated convergence.
+
+\emph{There is no zero near the threshold.} We claim that $\int_0^r\varrho(\varepsilon)\varepsilon^{-2}d\varepsilon=\infty$. Suppose that this integral is finite. The boundary values of $J_0$ on the real axis near $2m$ are bounded, on the right by \eqref{slow3:phase} and on the left because $\mathsf u$ has a limit, and $\nu$ has no mass at $2m$. So $J_0$ is bounded in the upper half of a disk about $2m$, as in step~4 of the proof of Theorem~\ref{line12:threshold}, and $J_0(2m+iy)$ is the mean of the boundary values with the weights $\frac y{\pi((E-2m)^2+y^2)}$, up to $O(y)$, because the harmonic measure of the half circle, seen from $2m+iy$, is $O(y)$. On the left of $2m$ they tend to $-\mathsf u_0$, and this side has half of the weight. So on the right side the integral of $J_0$ with these weights tends to $-\frac12\mathsf u_0$. By the Cauchy--Schwarz inequality the integral of $|J_0|^2$ there is at least $\frac12\mathsf u_0^2-o(1)$, and by \eqref{slow3:unitary} the integral of $\varrho$ is at least $c\,\mathsf u_0^2-o(1)$. But it is at most $\frac y\pi\int\varrho\,\varepsilon^{-2}d\varepsilon\to0$. So $\mathsf u_0=0$, and \eqref{slow3:u} gives $\mathsf u(\tau)=O(\tau)$. This contradicts the lower bound in \eqref{slow3:two}.
+
+By \eqref{slow3:nu} $\operatorname{Im}J_0(z)=\operatorname{Im}z\,\big(\int\frac{\nu(dE)}{|E-z|^2}+O(1)\big)$, and by the claim and Fatou's lemma the integral tends to infinity for $z\to2m$, since $|E-z|\to E-2m$. So $\operatorname{Im}J_0>0$ in the upper half of a small disk about $2m$.
+
+\emph{The upper bound.} In this half disk $\mathsf Q=-1/J_0$ is analytic with $\operatorname{Im}\mathsf Q=\operatorname{Im}J_0/|J_0|^2>0$. So by the theorem of Herglotz, used after a conformal map of the half disk to the half plane, near $2m$
+\[
+ \mathsf Q(z)=\frac1\pi\int\frac{\sigma(dE)}{E-z}+\mathsf Q_1(z)
+\]
+with a measure $\sigma\ge0$ on an interval about $2m$ and a function $\mathsf Q_1$ that is analytic near $2m$ and contains the part of the half circle. The measure is zero on the left of $2m$, because $\mathsf Q$ is real and continuous there. Mass at $2m$ and singular parts on the right are positive, and they only increase $\mathsf Q(2m-\tau)$. On the right its absolutely continuous part has the density $\operatorname{Im}J_0/|J_0|^2$, taken at $E+i0$, where $J_0(E+i0)\ne0$ for almost all $E$, since $J_0$ is bounded and not zero. By \eqref{slow3:unitary} it is at least $\frac1{16Z^2E}$. Therefore
+\[
+ \frac1{\mathsf u(\tau)}=\mathsf Q(2m-\tau)\ge\frac1\pi\int_0^{r'}\frac{d\varepsilon}{16\,Z^2(2m+\varepsilon)(\varepsilon+\tau)}-C\ge\frac1{32\pi mZ^2}\log\frac1\tau-C' .
+\]
+Here $\tau=2m-z=\frac{\kappa^2}m(1+O(\kappa^2))$. So the right side is $\Lambda(\kappa)-C''$. This is the second half of \eqref{slow3:two}. In particular $\mathsf u_0=0$.
+
+\emph{5. Above the threshold.} Let $\mathsf N(t)=\int_0^t\varrho(\varepsilon)\frac{d\varepsilon}\varepsilon$. For $0<\theta<1$ the kernel in \eqref{slow3:u} is at least $\frac1{(1+\theta)\varepsilon}$ for $\varepsilon\le\theta\tau$, and it is at most $\frac\theta\varepsilon$ for $\varepsilon\ge\tau/\theta$. So
+\[
+ \mathsf N(\theta\tau)\le(1+\theta)\big(\mathsf u(\tau)+C\tau\big),\qquad\mathsf u(\tau)\le\mathsf N(\tau/\theta)+\theta\,\mathsf N(r)+C\tau .
+\]
+By \eqref{slow3:two} $\big(\log\frac1\tau\big)\mathsf u(\tau)$ has its limit points for $\tau\to0$ in $[16\pi mZ^2,\,32\pi mZ^2]$. Use the first inequality with a fixed $\theta$ and let $\theta\to0$ afterwards, and the second one with $\theta=(\log\frac1\tau)^{-2}$. So the limit points of $\big(\log\frac1t\big)\mathsf N(t)$ lie in the same interval. By \eqref{slow3:phase} $\varrho=\frac{8Z^2M}\pi(1-\operatorname{Re}\mathsf s_0)$, and with the scalar $k>0$ of the statement, $M=2m+\varepsilon=2(m^2+k^2)^{1/2}$, we have $\frac{d\varepsilon}\varepsilon=2(1+O(k^2))\frac{dk}k$. So for $t=\frac{\kappa^2}m(1+O(\kappa^2))$
+\[
+ \mathsf N(t)=\frac{32\,mZ^2}\pi\,(1+o(1))\int_0^\kappa\big(1-\operatorname{Re}\mathsf s_0(k)\big)\frac{dk}k,\qquad\log\frac1t=2\log\frac1\kappa+O(1).
+\]
+This is the proposition.
+\end{proof}
+\begin{remark}[The Ising theory]
+Proposition~\ref{slow3:main} holds for the scaling limit of the Ising model in three dimensions above the critical temperature too. The inputs are the isolated odd mass $m$ \cite[Proposition~2.1]{Goel223}, the pole of the pair function at this mass with $Z>0$ (\cite[(4.1)]{Goel223} and the reference there), the decay of $U_j$ \cite[Section~3]{Goel223}, the strict bound without the term $\frac2{3\lambda}$ \cite[Section~4]{Goel223}, and Proposition~\ref{src12:limit} by Remark~\ref{src12:ising}. At short distances $G$ may be more singular than $|x|^{-1}$ there. But $G^2$ is locally integrable \cite[Section~4]{Goel223}, and this is enough for the integral $\mathsf B(q_1+q_2)$.
+\end{remark}
+
+\section{Slow particles are impenetrable}\label{sec:shp12}
+We treat two theories together again: the one in three dimensions with $\lambda>0$, $\mu>\mu_c(\lambda)$, $h=0$, and the one in two dimensions under the assumptions of Section~\ref{sec:line12}. Let $\mathfrak d\in\{1,2\}$ be the number of the space dimensions.
+By Theorem~\ref{one12:main} $\mathcal K$ contains all particles with the mass $m$. As in \cite[Section~2]{PartTwo} a \emph{cutoff} in the energy is a Gevrey cutoff: a smooth function $g$ with compact support in $(0,\infty)$ and with $|g^{(n)}|\le A^{n+1}(n!)^2$ for all $n$ and some $A$.
+\begin{theorem}\label{shp12:main}
+\begin{enumerate}
+\item In three dimensions, with the function $\mathsf s_0$ in \eqref{slow3:s},
+\[
+ \lim_{\kappa\to0}\ \log\tfrac1\kappa\int_0^\kappa\big(1-\operatorname{Re}\mathsf s_0(k)\big)\,\frac{dk}k=\frac{\pi^2}2 .
+\]
+\item In two dimensions, with the function $\mathsf s$ in \eqref{line12:s} and with $\mathsf s(k)$ for its value at $M=2(m^2+k^2)^{1/2}$,
+\[
+ \lim_{\varepsilon\to0}\ \frac1\varepsilon\int_0^\varepsilon|\mathsf s(k)+1|^2\,dk=0 .
+\]
+\end{enumerate}
+\end{theorem}
+So in these mean values slow particles in the plane scatter like hard disks, and slow particles on a line as if they were impenetrable, or as free fermions. The limits do not depend on $\lambda>0$. For $\lambda=0$ we have $\mathsf s_0=1$ and $\mathsf s=1$, and the limits are $0$ and $4$. So they are not continuous at $\lambda=0$. For weak coupling Bros and Iagolnitzer found the logarithmic law with the kernel of Bethe and Salpeter \cite{BrosIagolnitzer98}. Part (i) is a law for mean values, and it holds for every $\lambda>0$. Chadan, Khuri, Martin and Wu \cite{ChadanKhuriMartinWu} also give a formal resummation of the conjectured leading logarithms of perturbation theory. For the planar Ising model above its critical temperature without a field $\mathsf s=-1$ for all $k$ \cite{SMJ}.
+
+It is important that there is only one particle with the mass $m$. A second one can change the limits. For example, let $X_1$ and $X_2$ be two independent copies of the field. The field $2^{-1/2}(X_1+X_2)$ creates the particle $e=2^{-1/2}(e_1+e_2)$, and a particle $e_1$ does not notice a particle $e_2$. So for the pairs $e\otimes e$ the limit in (i) is $\frac{\pi^2}4$, and in two dimensions the matrix element tends to $\frac14(-1-1+1+1)=0$, in the same mean as in (ii). (The sum is not a $\phi^4$ field, so the theorem says nothing about it.)
+
+\emph{The idea.} Below the threshold the function $J_0$ of Section~\ref{sec:slow3} is $\langle\bar w,(H_0-z)^{-1}\bar w\rangle_0$ up to an analytic function, with a vector $\bar w$ that is localized in a bounded region. So its derivative is the square of the norm of $u_z=(H_0-z)^{-1}\bar w$, up to smaller terms. For $z\to2m$ this norm tends to infinity. States of bounded energy in a bounded region can be approximated by finitely many ones, to any accuracy. So nearly all of $u_z$ is outside of every bounded region, and there it is a pair of distant particles. Distant particles are free. Hence the wave function of the pair is a multiple of the Green function $\mathsf g_\kappa$ of $-\Delta+\kappa^2$ in the relative coordinate, and the reduction formula says that the factor is $J_0(z)$ times a known number. So $\frac d{dz}J_0$ is $J_0^2\,\|\mathsf g_\kappa\|^2$ times a known number, up to a small \emph{relative} error. This is a differential equation for $-1/J_0$, and its solution gives the theorem.
+
+\emph{Unitarity is not enough.} Since there is only one particle with the mass $m$, $\mathsf s_0$ and $\mathsf s$ are phases near the threshold. (In three dimensions, as in Section~\ref{sec:line12}, completeness and parity imply that $\Omega_+^*\Omega_-$ maps the states of two particles in $\mathcal K$ with masses in $(2m,m+m^\sharp)$ onto themselves, and it commutes with the angular momentum in the rest frame, so $|\mathsf s_0|=1$ there.) So \eqref{slow3:unitary} is an equality, and as in step~4 of the proof of Proposition~\ref{slow3:main} the theorem of Herglotz gives
+\[
+ -\frac1{J_0(z)}=\frac1{16\pi mZ^2}\,\log\frac1\kappa+\frac1\pi\int\frac{\sigma_{\rm s}(dE)}{E-z}+O(1)
+\]
+with a singular measure $\sigma_{\rm s}\ge0$ on energies above $2m$. It is carried by a null set where the boundary value of $J_0$ is zero, that is, where $\mathsf s_0$ would be one. Theorem~\ref{shp12:main}(i) says that the integral with $\sigma_{\rm s}$ is $o(\log\frac1\kappa)$. In two dimensions the function $e^{-i/p}$ has the modulus one for real $p$, it is at most one for $\operatorname{Im}p>0$, and at $p=i\kappa$ it is $e^{-1/\kappa}$. So it has all properties of the function $\mathfrak S$ that we have used so far, and it does not tend to $-1$. In both cases there would be long-lived states of two particles with energies close to $2m$. We exclude them with Proposition~\ref{shp12:loose}. On the other hand, this proposition alone is not enough either. In quantum mechanics two particles on a line can have a resonance at the energy zero, and then the phase tends to $+1$. This is excluded by the second bound in \eqref{shp12:known}, which comes from the strict bound for the four-point function.
+
+\subsection{The source}\label{shp12:sourcesec}
+Let $z<2m$ be real and close to $2m$, and $\kappa=(m^2-\frac{z^2}4)^{1/2}$. So $2m-z=\frac{\kappa^2}m(1+O(\kappa^2))$. For $\mathfrak d=1$ we write $J_0(z)$ for the function $\mathfrak J(z)$ in Section~\ref{line12:thr}. By \eqref{line12:bounded} and \eqref{line12:half} for $\mathfrak d=1$, and by \eqref{slow3:two} for $\mathfrak d=2$,
+\begin{equation}\label{shp12:known}
+ J_0(z)\to0\quad(z\to2m),\qquad-J_0(z)\ge c\,\kappa .
+\end{equation}
+
+\emph{The space at total momentum zero.} We call a vector $v$ that is orthogonal to the vacuum \emph{localized} if $\|(1-E_{B(0,s)})v\|\le Ce^{-c\sqrt s}$ for all $s$. For even localized vectors with bounded energies the form
+\[
+ \langle v,v'\rangle_0=\int_{\R^{\mathfrak d}}\langle v,e^{-ia\cdot\mathbf P}v'\rangle\,da
+\]
+converges, and it is the one in step~1 of the proof of Theorem~\ref{line12:threshold}. In the notation of \cite[Section~6.1]{PartTwo} it is $(2\pi)^{\mathfrak d}\langle v(0),v'(0)\rangle$, where $v(P)\in\mathfrak h$ is the value of $v$ at the total momentum $P$. So $v\mapsto(2\pi)^{\mathfrak d/2}v(0)$ identifies the part of the completion that we use with a closed subspace of the even part of $\mathfrak h$, and there the generator $H_0$ is the mass operator $M\ge2m$. We write $\|\cdot\|_0$ for the norm. (We do not need that this subspace is the whole even part. To see the identification, take first two of the polynomial vectors in that step and insert $e^{-tH}$, $t\ge0$, in their scalar product. By the decay in $a$ the Fourier transforms of these functions of $a$ are continuous. By uniform approximation and the Cauchy--Schwarz inequality for the spectral measures the equation extends from polynomials in $e^{-H}$ to continuous functions of $e^{-H}$, in particular to our cutoffs. The values $v(P)$ of localized vectors with bounded energies are continuous in $P$ \cite[Lemma~6.2]{PartTwo}, and Fourier's inversion formula gives the value at $P=0$.)
+
+\emph{The vector.} Let $\varepsilon_1>0$ be smaller than $m$, than $m^\sharp-m$, and than $\bar m-2m$. Let $\eta$ be a real Gevrey cutoff with support in $(0,2m+\varepsilon_1)$ and values in $[0,1]$ that is one in a neighborhood of $2m$. In the proof of \cite[Proposition~5.1]{Goel223} we take $\eta(H)$ in place of the projection onto the energies in $[2m,B]$. So let $V_a(s,y)$ be the vector of $j\big(a+\frac s2,\frac y2\big)\,j\big(a-\frac s2,-\frac y2\big)$ without its vacuum part, $a\ge\frac{|s|}2+2$, and $W(s,y)=e^{aH}\eta(H)V_a(s,y)$. As there $\|W(s,y)\|+\|W(s,y)\|_0\le Ce^{-c(|s|+|y|)}$. Take $a=\frac{|s|}2+2$, since $W(s,y)$ is independent of the admissible choice of $a$. By (H2), applied to the two supports in a slab through their centres, the conditional mean defining $V_a(s,y)$ is localized on the time-zero row with exponentially decreasing tails outside a ball of radius $C(1+a+|y|)$. Applying \cite[Lemma~3.1]{PartTwo} to these row approximations and to $e^{-Ca}e^{aH}\eta(H)$, whose Gevrey constants are uniform in $a$ for sufficiently large $C$, shows that the part of $W(s,y)$ outside of $B(0,R)$ is at most $\exp(C(|s|+|y|)-c\sqrt R)$, and with the first bound
+\begin{equation}\label{shp12:Wloc}
+ \|(1-E_{B(0,R)})W(s,y)\|\le C\exp\big(-c(|s|+|y|)-c\sqrt R\big).
+\end{equation}
+Let $w(k)=\int\!\!\int e^{-ik\cdot y}\,W(s,y)\,ds\,dy$ for $k\in\C^{\mathfrak d}$ near zero. Since $W(-s,-y)=W(s,y)$, $w$ is even. Its mean value over the directions of $k$ is $\bar w(k\cdot k)$ with an analytic function $\bar w$. (For $\mathfrak d=1$ it is $w$ itself.) As in \eqref{slow3:J}, with the same proof for $\mathfrak d=1$,
+\begin{equation}\label{shp12:J}
+ J_0(z)=\mathsf h(z)+\langle\bar w(-\kappa^2),u_z\rangle_0,\qquad u_z=(H_0-z)^{-1}\bar w(-\kappa^2),
+\end{equation}
+with a function $\mathsf h$ that is analytic near $2m$. The part of the matrix elements with the weight $1-\eta^2$ belongs to $\mathsf h$, because there the energies have a distance from $2m$.
+
+\begin{lemma}\label{shp12:source}
+For $z\to2m$ we have $\|u_z\|_0\to\infty$ and
+\[
+ J_0'(z)=\|u_z\|_0^2+O\big(1+\|u_z\|_0\big).
+\]
+The vectors $u_z/\|u_z\|_0$ tend weakly to zero, and for every $\varepsilon>0$ the norm of $\one_{\{M\ge2m+\varepsilon\}}u_z$ is bounded.
+\end{lemma}
+\begin{proof}
+The last claim is clear. We have $-\kappa^2=\frac{z^2}4-m^2$, so the derivative of $\bar w(-\kappa^2)$ in $z$ is bounded, and the formula for $J_0'$ follows from \eqref{shp12:J}. The norm of $u_z-(H_0-z)^{-1}\bar w(0)$ is at most $C\kappa^2/(2m-z)\le C$, and the norm of $(H_0-z)^{-1}\bar w(0)$ increases with $z$. If it were bounded, $J_0'$ would be bounded near $2m$, and by the first claim in \eqref{shp12:known} $|J_0(z)|\le C(2m-z)\le C\kappa^2$. This contradicts the second one. So $\|u_z\|_0\to\infty$.
+
+If we replace $\bar w(-\kappa^2)$ by $\bar w(0)$ in $\langle\bar w(-\kappa^2),(H_0-z)^{-1}\bar w(-\kappa^2)\rangle_0$, the error is at most $C\kappa^2/(2m-z)\le C$. So by \eqref{shp12:J} and \eqref{shp12:known} $\langle\bar w(0),(H_0-z)^{-1}\bar w(0)\rangle_0$ is bounded for $z\to2m$. Hence the spectral measure of $\bar w(0)$ has no mass at $2m$. Let $x\in\mathfrak h$ be even with $\|x\|=1$. If $M\ge2m+\varepsilon$ on $x$, then $\langle x,u_z\rangle$ is bounded. If $Mx=2mx$, then $\langle x,\bar w(0)\rangle=0$ and $\langle x,u_z\rangle=(2m-z)^{-1}\langle x,\bar w(-\kappa^2)-\bar w(0)\rangle$ is bounded too. The sums of such vectors are dense.
+\end{proof}
+
+\subsection{Pairs of smeared fields}
+Fix $t_0>1$. With the field $\psi$ in \eqref{mass12:j} let
+\[
+ e(x)=\eta(H)\,\psi(t_0,x_1)\psi(t_0,x_2)\,\Omega,\qquad Vf=\int f(x)\,e(x)\,dx,\qquad x=(x_1,x_2)\in(\R^{\mathfrak d})^2 .
+\]
+(In Section~\ref{sec:source12} any smearing was allowed. We need that the one of $\psi$ is radial and normalized.) These vectors are even and orthogonal to the vacuum, and $e(x_1,x_2)=e(x_2,x_1)$. We write $r=x_1-x_2$ and $\mathsf X=\frac12(x_1+x_2)$. For a function $g$ of the energy let $g(D_{\rm free})$ be the multiplication of the Fourier transform of $f$ by $g(\omega(p_1)+\omega(p_2))$, and let $f^t(x_1,x_2)=f(x_2,x_1)$. We compare $e(x)$ with the vector $\mathsf e(x)=\eta(H_1+H_2)\,\big(\psi(t_0,x_1)\Omega\otimes\psi(t_0,x_2)\Omega\big)$ in $\cH\otimes\cH$. Its two factors are odd. If $H_1+H_2<2m+\varepsilon_1$, then both $H_i$ are smaller than $m+\varepsilon_1<m^\sharp$, and both masses are $m$. So $\mathsf e(x)\in\mathcal K\otimes\mathcal K$. By \eqref{mass12:shells} the scalar products $\langle\mathsf e(x),\mathsf e(x')\rangle$ are the kernel of a Fourier multiplier $\mathsf n(D)$ with symbol $\mathsf n(p_1,p_2)=\frac{Z^2|\eta(\omega(p_1)+\omega(p_2))|^2}{4\omega(p_1)\omega(p_2)}\,e^{-2t_0(\omega(p_1)+\omega(p_2))}$ (unlike $g(D_{\rm free})$, it depends on both momenta separately), a smooth function of compact support, and by the normalization of $\psi$ in \eqref{mass12:j}
+\[
+ \mathsf n(0)=\mathsf N_0:=\frac{Z^2}{4m^2}\,e^{-4t_0m} .
+\]
+In what follows $c_1>0$ is a small constant that may change, and $e^{-c_1\sqrt{|r|}}$ denotes the multiplication by this function.
+
+\begin{lemma}\label{shp12:pairs}
+\begin{enumerate}
+\item Let $g$ be a cutoff, or $g=1$. Then for all $f,f'\in L^2$
+\[
+ \langle Vf',g(H)Vf\rangle=\langle f',\mathsf n(D)g(D_{\rm free})(f+f^t)\rangle+\int\!\!\int\overline{f'(x')}\,\Delta_g(x',x)\,f(x)\,dx\,dx'
+\]
+with $|\Delta_g(x',x)|\le C_g\exp(-c_1\sqrt{\mathsf d})$, where $\mathsf d$ is the diameter of the set $\{x_1,x_2,x_1',x_2'\}$. In particular $V$ is bounded, and
+\begin{equation}\label{shp12:twine}
+ \|g(H)Vf-Vg(D_{\rm free})f\|\le C_g\,\|e^{-c_1\sqrt{|r|}}f\| .
+\end{equation}
+\item If $v$ is a vector of norm one in the range of $E_{B(a,\sigma)}$, and one of the points $x_1,x_2$ has the distance $s$ from $B(a,\sigma)$, then $|\langle v,e(x)\rangle|\le C(1+\sigma)^Ce^{-c_1\sqrt s}$. Moreover $\|(1-E_{B(x_1,s)\cup B(x_2,s)})e(x)\|\le Ce^{-c_1\sqrt s}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Let $U_\psi$ be the fourth cumulant of $\psi$. By Proposition~\ref{strict12:rows} and the exponential decay of the pair function $|U_\psi|$ is at most $C\exp(-m|y_i-y_j|-m|y_k-y_l|)$ for each of the three pairings of its four points. Take the geometric mean of the three bounds. So $|U_\psi|\le Ce^{-c_1\mathsf d}$ with the diameter of the four points. For $t\ge0$ and the vectors $y(x)=\psi(t_0,x_1)\psi(t_0,x_2)\Omega-\langle\Omega,\psi(t_0,x_1)\psi(t_0,x_2)\Omega\rangle\Omega$ the number $\langle y(x'),e^{-tH}y(x)\rangle$ is the sum of two crossed products of pair functions and of a value of $U_\psi$. The crossed products are the same matrix elements for $e^{-t(H_1+H_2)}$ and two independent fields. Now insert the polynomial of \cite[Lemma~2.3]{PartTwo} for the function $g\eta^2$, with $N$ equal to a small multiple of $\mathsf d$. The remainder is at most $Ce^{-c_1\sqrt{\mathsf d}}$, for both expressions. This gives the formula. Schur's test gives the bound for $V$. For \eqref{shp12:twine} write the square of the left side with the formula. The terms with $\mathsf n$ cancel, and $\mathsf d\ge|r|$, $|r'|$. For $g=1$ the left side is zero. For a cutoff $g$ the kernel of $g(D_{\rm free})$ decays like $e^{-c_1\sqrt{|x-x'|}}$, so $\|e^{-c_1\sqrt{|r|}}g(D_{\rm free})f\|\le C\|e^{-c_1'\sqrt{|r|}}f\|$. In the same way, for a single point $x$, the vector $g(H)e(x)$ minus the integral of the $e(x')$ against the kernel of $g(D_{\rm free})$ has a norm of at most $C_ge^{-c_1\sqrt{|r|}}$.
+
+(ii) Let $x_1$ have the distance $s$ from $B(a,\sigma)$. If $|x_1-x_2|\ge\frac s4$, then $x_1$ is the first group and $x_2$ is the second one. Otherwise both points are in the first group. So the points of the first group have a distance of at least $\frac s4$ from the ball and from the second group. By the uniform independence (H2) of \cite{PartFour} the product of the $\psi(t_0,x_i)$ in the first group is almost independent of the rest and of the row on $B(a,\sigma)$. If the group has one point, its mean is zero. If it has two points, only a multiple of the vacuum remains, and $\eta(0)=0$. The cutoff $\eta(H)$ costs the square root, by \cite[Lemma~3.1]{PartTwo}. The second claim is this lemma.
+\end{proof}
+
+\subsection{The far field}
+Let $\mathsf g_\kappa$ be the Green function of $-\Delta+\kappa^2$ on $\R^{\mathfrak d}$. So
+\begin{equation}\label{shp12:green}
+ \|\mathsf g_\kappa\|^2=\int\frac{dk}{(2\pi)^{\mathfrak d}(|k|^2+\kappa^2)^2}=\frac1{4\kappa^3}\ (\mathfrak d=1),\qquad\frac1{4\pi\kappa^2}\ (\mathfrak d=2).
+\end{equation}
+For $r\in\R^{\mathfrak d}$ let $e_r=e(\frac r2,-\frac r2)$ and $v_z(r)=\langle e_r,u_z\rangle_0$.
+\begin{lemma}\label{shp12:far}
+For all $n$ and $\rho\ge1$, with constants that do not depend on $z$,
+\[
+ \Big\|\one_{\{|r|\ge\rho\}}\Big(v_z-\frac{e^{-2t_0m}}{4m}\,J_0(z)\,\mathsf g_\kappa\Big)\Big\|\le C+C_n\rho^{-n}\|u_z\|_0 .
+\]
+\end{lemma}
+\begin{proof}
+\emph{1. One pair is reduced.} For $T\in\R$, $s'\in\R$, $y'\in\R^{\mathfrak d}$ let $Q_T(r;s',y')$ be the integral over $a\in\R^{\mathfrak d}$ of the fourth cumulant of $\psi(x_1),\psi(x_2),j(x_3),j(x_4)$ at the points
+\[
+ x_{1,2}=\big(0,\,a\pm\tfrac r2\big),\qquad x_{3,4}=\big(T\pm\tfrac{s'}2,\,\pm\tfrac{y'}2\big).
+\]
+We need a bound for this cumulant. It is the convolution of $U_j$ in $x_1$ and in $x_2$ with the Green function of $-\Delta+m^2$ on $\R^{1+\mathfrak d}$, since $j=(-\Delta+m^2)\psi$. By Proposition~\ref{mass12:gap} $|U_j|\le C(1+d)^2e^{-2md}$ with the diameter $d$ of the four points $x_1',x_2',x_3,x_4$, and $2d\ge|x_1'-x_j|+|x_2'-x_j|$ for $j=3,4$. With the triangle inequality we get
+\begin{equation}\label{shp12:half}
+ |\operatorname{cum}|\le C(1+\mathsf E)^{C}e^{-\mathsf E},\qquad\mathsf E=m\max_{j=3,4}\big(|x_1-x_j|+|x_2-x_j|\big),
+\end{equation}
+because the $x_i'$ outside of a ball of radius $C(1+\mathsf E)$ contribute less than this. So
+\begin{equation}\label{shp12:E}
+ \mathsf E\ \ge\ m|r|,\qquad\mathsf E\ge2m|T|+m|s'|,\qquad\mathsf E\ge m|(s',y')|,\qquad\mathsf E\ge2m|a| .
+\end{equation}
+For the third inequality use $\mathsf E\ge\frac m2\sum_{i\le2<j}|x_i-x_j|$, and for the last one the centres of the two pairs.
+
+For real $k'$ and $0<z<2m$ let $f_z(r;k')=\int dT\,e^{zT}\int\!\!\int e^{-ik'\cdot y'}Q_T(r;s',y')\,ds'\,dy'$. By \eqref{shp12:E} this converges absolutely, since $z<2m$ and a small part of $\mathsf E$ is enough for the other variables. It is even in $r$. The proof of \cite[Lemma~6.1]{Goel223}, for the first pair alone and at $s=0$, says that its Fourier transform in $r$ is
+\begin{equation}\label{shp12:reduced}
+ \hat f_z(k;k')=\frac{\mathsf a(z;k,k')}{2\omega(k)-z},\qquad\mathsf a(z;k,k')=\int\!\!\int L_z(-u)\,J(z,0;u,k;v,k')\,du\,dv ,
+\end{equation}
+where $L_z$ is analytic near $(2m,0)$ in $(z,k)$, with $|L_z(u)|\le C(1+|u|)e^{\epsilon|u|}$ for small $\epsilon$, $L_z(-u)=L_z(u)$, and $L_z(u)=\frac1{4\omega(k)^2}$ for $2\omega(k)=z$, independent of $u$. (There the time difference in the first pair is positive. But $U_\psi$ is smooth for all time differences and decays with them, and the inverse operators act on functions on the whole line.) By \cite[Proposition~5.1]{Goel223}, in the form at total momentum zero and with $\eta$ as above, $\int J(z,0;u,k;v,k')\,dv$ is for all $k$ and $k'$ in a strip $|\operatorname{Im}k|,|\operatorname{Im}k'|<c$ the sum of a function that is analytic in $(z,k,k')$, also at $z=2m$, and of $\langle\hat W(u,\bar k),(H_0-z)^{-1}w(k')\rangle_0$ with $\hat W(u,k)=\int e^{-ik\cdot y}W(u,y)\,dy$, and both decay exponentially in $u$.
+
+\emph{2. The comparison.} Let $v_z(r;k')=\langle e_r,(H_0-z)^{-1}w(k')\rangle_0$. We claim that $e^{-t_0z}f_z(\,\cdot\,;k')-v_z(\,\cdot\,;k')$ is given by absolutely convergent integrals for all \emph{complex} $k'$ in a fixed neighborhood of zero, that it is analytic there, and that it is at most $C\exp(-c_1|r|^{1/4})$, uniformly in $z$. We have
+\[
+ v_z(r;k')=e^{-t_0z}\int_{t_0}^\infty dT\,e^{zT}\int\!\!\int e^{-ik'\cdot y'}\,Q^{\rm low}_T(r;s',y')\,ds'\,dy',\qquad Q_T^{\rm low}=\langle e_r,e^{-(T-t_0)H_0}\,W(s',y')\rangle_0 .
+\]
+Put $S=|s'|+|y'|$ and let $\alpha>0$ be small.
+
+\emph{(a) $T\ge T_0$ and $S\ge\alpha T$.} We show $\mathsf E\ge2mT+c_\alpha(T+S)$ for large $T_0$. If $|s'|\ge\alpha'T$, this is \eqref{shp12:E}, where for $|y'|\ge4T$ we use the third inequality too. If $|s'|<\alpha'T$ with $\alpha'$ much smaller than $\alpha^2$, then $|y'|\ge\frac\alpha2T$, and for one of the points $x_3,x_4$ the distance from $x_1$ in space is at least $\frac{|y'|}2$. So its distance from $x_1$ is at least $((1-\alpha')^2T^2+\frac{|y'|^2}4)^{1/2}$, and the one from $x_2$ is at least $(1-\alpha')T$. This proves the claim. With \eqref{shp12:half} and a small part of the last inequality in \eqref{shp12:E} the integral of $e^{zT}|e^{-ik'\cdot y'}Q_T|$ over these $T,s',y'$ converges for small $|\operatorname{Im}k'|$, and the part $T\ge T_1$ is at most $Ce^{-c_1T_1}$. The same is true for $Q_T^{\rm low}$, since $\|W(s',y')\|_0\le Ce^{-c_1S}\le Ce^{-c_1'(S+T)}$ and $e^{zT}\|e^{-TH_0}\|\le1$.
+
+\emph{(b) $T\ge T_0$ and $S<\alpha T$.} Now the pairs are separated in time. With $a'=\frac{|s'|}2+2$ the function $Q_T$ is the matrix element of $e^{-(T-t_0-a')H_0}$ between the vector of $\psi(t_0,\frac r2)\psi(t_0,-\frac r2)$ without its vacuum part and $V_{a'}(s',y')$, minus two crossed products. The norms $\|\cdot\|_0$ of the two vectors are bounded, uniformly in $r$, $s'$ and $y'$. For the second one see step~1 of the proof of Theorem~\ref{line12:threshold}, and for the first one use the bound for $U_\psi$ in the proof of Lemma~\ref{shp12:pairs} and the decay of the pair function in the same way. The part of this matrix element with the weight $\eta^2$ is $Q_T^{\rm low}$. In the rest the energy is at least $2m+\varepsilon_2$ with some $\varepsilon_2>0$, so it is at most $Ce^{-(2m+\varepsilon_2)(1-\alpha)T}$. By Lemma~\ref{mass12:above} the vectors of $j$ have no spectrum below $\bar m$. So by the Cauchy--Schwarz inequality each factor of a crossed product, the mean of a $\psi$ and a $j$, is at most $C\exp(-\bar m|x_i-x_j|)$, and $\bar m>2m$. So $e^{zT}|Q_T-Q_T^{\rm low}|\le Ce^{-c_2T}$ for small $\alpha$, and for $|\operatorname{Im}k'|\le c_2/(4\alpha)$ the integral over $S<\alpha T$ and $T\ge T_1$ is at most $Ce^{-c_1T_1}$.
+
+\emph{(c) Small $T$.} For $T\le T_0+\frac{|r|}{12}$ the first three inequalities in \eqref{shp12:E}, with weights close to $\frac13$, and a small part of the last one for the integral over $a$ give $\mathsf E-zT\ge c_1(|r|+|T|+S)-C$. For $t_0\le T\le t_0+|r|^{1/4}$ the vector $e^{-(T-t_0)(H-z)}W(s',y')$ is a function of $H$ with Gevrey constants of at most $C(1+|r|^{1/4})$, applied to $W(s',y')$. Divide $W(s',y')$ into its parts in the shells $j-1\le|x|<j$. Their norms are at most $Ce^{-c_1S-c_1\sqrt j}$ by \eqref{shp12:Wloc}. Consider the translate by $b$, and let $B$ be the ball of radius $\frac18(|r|+|b|)$ about $b$. By \cite[Lemma~3.1]{PartTwo} the part of the translated vector outside of $B$ is small, and one of the points $\pm\frac r2$ has a distance of more than $\frac18(|r|+|b|)$ from $B$. So by Lemma~\ref{shp12:pairs}(ii)
+\[
+ e^{z(T-t_0)}|Q_T^{\rm low}|\le C\int\exp\Big(-c_1S-c_1\Big(\frac{|r|+|b|}{1+|r|^{1/4}}\Big)^{1/2}\Big)\,db\le Ce^{-c_1S-c_1|r|^{1/4}} .
+\]
+
+For $|r|\ge C$ use (a) and (b) for $T\ge t_0+|r|^{1/4}$ and (c) for smaller $T$. For $|r|\le C$ all these integrals are bounded. This proves the claim.
+
+\emph{3. Imaginary momenta.} By step~2 $f_z(r;k')$ continues to complex $k'$ near zero. So does the right side of \eqref{shp12:reduced}, by step~1, and the equation remains true. Take the mean of $f_z(\,\cdot\,;k')$ over the directions of $k'=i\kappa\mathsf n'$, and call it $f_z$. The means of $w(k')$ and of $v_z(\,\cdot\,;k')$ are $\bar w(-\kappa^2)$ and $v_z$. So
+\begin{equation}\label{shp12:compare}
+ \|v_z-e^{-t_0z}f_z\|\le C .
+\end{equation}
+The mean $\mathsf a_z(k)$ of $\mathsf a(z;k,i\kappa\mathsf n')$ is invariant under rotations and reflections of $k$. So near zero it is an analytic function of $k\cdot k$, and by step~1 it is at most $C(1+\|u_z\|_0)$. For $k\cdot k=-\kappa^2$ we have $2\omega(k)=z$, so $L_z=\frac1{z^2}$ there, for all $u$, and
+\[
+ \mathsf a_z=\frac{J_0(z)}{z^2}\qquad\text{for }k\cdot k=-\kappa^2 .
+\]
+Moreover $\frac1{2\omega(k)-z}=\frac{2\omega(k)+z}{4(|k|^2+\kappa^2)}$. Let $\chi_1$ be a smooth radial cutoff in $k$ that is one near zero, with small support. Then
+\[
+ \chi_1\hat f_z=\frac{J_0(z)}{2z}\,\frac{\chi_1}{|k|^2+\kappa^2}+\chi_1\,\mathsf b_z,
+\]
+where $\mathsf b_z$ is smooth, and all its derivatives are at most $C(1+\|u_z\|_0)$. The inverse Fourier transform of $\chi_1\mathsf b_z$ decays faster than any power. So its norm on $\{|r|\ge\rho\}$ is at most $C_n\rho^{-n}(1+\|u_z\|_0)$. If we leave out $\chi_1$ in the first term, the error is at most $C|J_0(z)|\le C$. We may replace $\frac{e^{-t_0z}}{2z}$ by $\frac{e^{-2t_0m}}{4m}$, since $\kappa^2\|\mathsf g_\kappa\|$ is bounded by $C\kappa^{1/2}$.
+
+Write $D_r=-i\nabla_r$, so that on functions of $r$ the Fourier multiplier $\chi_1(D_r)$ has symbol $\chi_1(k)$, while $g(D_{\rm free})$ acts at total momentum zero with symbol $g(2\omega(k))$ (and at total momentum $P$ below with symbol $g(\omega(\frac P2+k)+\omega(\frac P2-k))$). It remains to bound $(1-\chi_1(D_r))f_z$, and by \eqref{shp12:compare} $(1-\chi_1(D_r))v_z$. Let $g$ be a cutoff that is one near $2m$ with a support so small that $(1-\chi_1)\,g(2\omega)=0$. By Lemma~\ref{shp12:source} $(1-g(H_0))u_z$ is bounded. So by \eqref{shp12:twine} and duality, at the total momentum zero, $v_z$ is $g(D_{\rm free})v_z$ up to a function that is bounded in $L^2(dr)$, uniformly in $z$, and a function $h$ with $\|e^{c_1\sqrt{|r|}}h\|\le C\|u_z\|_0$. (The bound \eqref{shp12:twine} holds first for almost every total momentum. Test the functions of $r$ against smooth functions of compact support. The vectors in $\cH$ that arise are localized, so their values at the total momentum $P$ are continuous in $P$, by the proof of \cite[Lemma~6.2]{PartTwo}. The kernel of $g(D_{\rm free})$ in $r$ at the total momentum $P$ decays like $e^{-c_1\sqrt{|r|}}$ and is continuous in $P$. So for such functions of $r$ both sides are continuous in $P$, and these functions are dense. So the bound holds at zero too.) Hence $(1-\chi_1(D_r))v_z$ is $(1-\chi_1(D_r))h$ up to a function that is bounded in $L^2(dr)$, and the kernel of $\chi_1(D_r)$ decays faster than any power. So its norm on $\{|r|\ge\rho\}$ is at most $C+C_n\rho^{-n}\|u_z\|_0$.
+\end{proof}
+
+\subsection{States without mass in a bounded region}
+We use Section~6 of \cite{PartTwo}, which is written for $\mathfrak d=2$, and for $\mathfrak d=1$ see \cite[Section~3.2]{PartFour}. The energy bound there is $y=3m$. In particular $\mathcal T_\sigma=\int e^{-ia\cdot\mathbf P}\varphi_*(H)E_{B(0,\sigma)}\varphi_*(H)e^{ia\cdot\mathbf P}\,da$ is the bounded operator in \cite[Section~6.1]{PartTwo}. All maps there commute with the flip, as in the proof of Theorem~\ref{mass12:masses}(ii).
+
+Let $L\to\infty$. We call a family $w_L$ of even vectors that are orthogonal to $\Omega$, with $\|w_L\|\le1+o(1)$ and with energies below $2m+\varepsilon_1$, \emph{loose} if
+\begin{itemize}[leftmargin=*]
+\item $\|(1-E_B)w_L\|\le Ce^{-c_1L^{1/2}}$ for the ball $B$ of radius $L^{200}$ about $0$,
+\item $\|(1-g(H))w_L\|\to0$ for every cutoff $g$ that is one in a neighborhood of $2m$,
+\item $\langle w_L,\mathcal T_\sigma w_L\rangle\to0$ for every $\sigma$.
+\end{itemize}
+\begin{proposition}\label{shp12:loose}
+For $\rho\ge\rho_0$ there is $\epsilon(\rho)$, with $\epsilon(\rho)\to0$ for $\rho\to\infty$, such that for every loose family
+\[
+ \limsup_{L\to\infty}\big\|w_L-Vu_L\big\|\le\epsilon(\rho),\qquad u_L=(2\mathsf N_0)^{-1}\one_{\{|r|\ge\rho\}}V^*w_L .
+\]
+\end{proposition}
+Here $(V^*w)(x)=\langle e(x),w\rangle$. This is the main step, and it is the only place in the proof of the limiting constants where we use Theorem~\ref{one12:main} (uniqueness).
+\begin{proof}
+We write $w$ for $w_L$ and $o(1)$ for numbers that tend to zero for $L\to\infty$, when $\rho$ and all other parameters are fixed. The functions $V^*w$ and $u=u_L$ are symmetric, $u^t=u$.
+
+\emph{1. Near the diagonal.} We claim that $\|e^{-c_1\sqrt{|r|}}V^*w\|=o(1)$. More generally let $d(x)$ be vectors with energies in the support of $\eta$ and with $\|(1-E_{B(\mathsf X,|r|+s)})d(x)\|\le Ce^{-c_1\sqrt s}$ and $\|d(x)\|\le Ce^{-c_1\sqrt{|r|}}$. Then $\int|\langle d(x),w\rangle|^2dx=o(1)$. Indeed the $d(x)$ are localized and orthogonal to the vacuum. So $|\langle d(x),d(x')\rangle|\le C\exp(-c_1|r|^{1/2}-c_1|r'|^{1/2}-c_1|\mathsf X-\mathsf X'|^{1/2})$ with a smaller $c_1$, and by Schur's test the part $|r|\ge\sigma$ of the integral is at most $Ce^{-c_1\sqrt\sigma}$. For $|r|\le\sigma$ replace $d(x)$ by $\varphi_*(H)E_{B(\mathsf X,3\sigma)}d(x)$, with an error of the same kind. What remains is at most $C\sigma^{\mathfrak d}\langle w,\mathcal T_{3\sigma}w\rangle$. Let $L\to\infty$ first.
+
+\emph{2. The remainder $w'=w-Vu$.} Let $g$ be a cutoff that is one near $2m$, with support in a small neighborhood of $2m$. By \eqref{shp12:twine} and step 1, applied to the vectors at the end of the proof of Lemma~\ref{shp12:pairs}(i), we have $V^*g(H)w=g(D_{\rm free})V^*w+o(1)$. So $V^*w=g(D_{\rm free})V^*w+o(1)$. The operator $\one_{\{|r|\ge\rho\}}$ commutes with $g(D_{\rm free})$ up to an operator whose kernel is at most $C\exp(-c_1||r|-\rho|^{1/2}-c_1||r'|-\rho|^{1/2}-c_1|x-x'|^{1/2})$. By step 1 this gives $o(1)$ on $V^*w$, for fixed $\rho$. Hence $u=g(D_{\rm free})u+o(1)$. We draw three conclusions. By \eqref{shp12:twine} $g(H)w'=w'+O(e^{-c_1\sqrt\rho})+o(1)$. For each fixed $g$ the limits hold for $L\to\infty$. Let the support of $g$ shrink to $2m$ afterwards. So $\mathsf n(D)u=\mathsf N_0u+o(1)$, and Lemma~\ref{shp12:pairs}(i) gives
+\begin{equation}\label{shp12:perp}
+ \big\|\one_{\{|r|\ge\rho\}}V^*w'\big\|\le Ce^{-c_1\sqrt\rho}+o(1),
+\end{equation}
+since $\one_{\{|r|\ge\rho\}}V^*w=2\mathsf N_0u$ and $u+u^t=2u$. And $\langle w',\mathcal T_\sigma w'\rangle=o(1)$ for every $\sigma$, because by Lemma~\ref{shp12:pairs}(ii) and Schur's test $\langle Vu,\mathcal T_\sigma Vu\rangle\le C_\sigma\|e^{-c_1\sqrt{|r|}}u\|^2$. By the first property of loose families, Lemma~\ref{shp12:pairs}(ii) and Schur's test $\|(1-E_{B'})w'\|\le Ce^{-c_1L^{1/2}}$ for the ball $B'$ of radius $2L^{200}$ about $0$.
+
+\emph{3. Splitting $w'$.} Let $L_*$ be a large number that does not depend on $L$. Take the tower of splitting maps of \cite[Section~6.4]{PartTwo} for the vector $w'$, with $t_*=L^{200}$ and with $L_*$ as the smallest scale. (By \cite[Lemma~3.1]{PartTwo} $\varphi_*(H)E_{B'}w'$ is a state on a slightly larger ball for the scale $t_*$, and it differs from $w'$ by at most $Ce^{-c_1L^{1/2}}$. A difference of $\exp(-t_*^{\delta/6})$ with $\delta\le\frac1{1000}$ is allowed there, and this is at least $\exp(-L^{1/30})$.) Let $\mathsf W=S_{L_*}V_I$ be the product of all its maps. By \cite[Lemma~6.8]{PartTwo} there is a bounded map $\mathsf W^+$ with $\mathsf W^+\mathsf Ww'=w'+O(L_*^{-1/2})$. Let $\mathsf W_1$ be the part of $\mathsf W$ in which no step splits, let $\mathsf W_2$ be the rest, and $\mathsf W^+\mathsf W=\mathsf W_1^+\mathsf W_1+\mathsf W_2^+\mathsf W_2$. Applying the proof of \cite[Lemma~6.14(iv)]{PartTwo} to the full tower $V_I$ with $r_0=4t_*^{1+\delta}$ and $\sigma_i=\rho_i$ (the conditions of \cite[Lemma~6.12]{PartTwo} hold by the choice of the tower, and $\rho_I\ge8L_*^3$) gives
+\[
+ \mathsf W_1^+\mathsf W_1w'=\Xi h+O(L_*^{-1}),\qquad\|h\|\le C,\qquad\Xi\Xi^*\le C\,\mathcal T_\sigma,\quad\sigma=CL_* .
+\]
+So $|\langle\mathsf W_1^+\mathsf W_1w',w'\rangle|\le C\langle w',\mathcal T_\sigma w'\rangle^{1/2}+CL_*^{-1}=CL_*^{-1}+o(1)$, by step 2.
+
+The components of $\mathsf W_2w'$ lie in the spaces $\cH^{\otimes k}$ with $k\ge2$, and no factor is in the vacuum. Let $b=g(H_1+\dots+H_k)\,\mathsf W_2w'$, where the support of $g$ is a small neighborhood of $2m$. By \cite[Lemma~6.7(iii)]{PartTwo} the maps intertwine $g(H)$ and $g(H_1+\dots+H_k)$ up to $O(L_*^{-1/2})$. So by step 2 $\mathsf W_2w'=b+O(L_*^{-1/2}+e^{-c_1\sqrt\rho})+o(1)$. The vector $b$ is localized like $\mathsf W_2w'$, and its energies are less than $3m$. Hence $k=2$. It is even, and two even factors have an energy of at least $4m$. So both factors are odd, and as for $\mathsf e(x)$ both masses are $m$. By Theorem~\ref{one12:main} $b$ has values in $\mathcal K\otimes\mathcal K$.
+
+By Lemma~\ref{shp12:back} below $\mathsf W_2^+b=V_2f+O(L_*^{-1/3})$ with $\|f\|\le C$ and $f=0$ for $|r|<c_2L_*$, where $V_2$ is $V$ with a larger cutoff $\eta_2$ in place of $\eta$. Choose $L_*=\rho/c_2$. If $g$ has its support where $\eta=1$, then $V_2^*g(H)=V^*g(H)$. So by step 2 $V_2^*w'=V^*w'+O(e^{-c_1\sqrt\rho})+o(1)$, and by \eqref{shp12:perp} $|\langle V_2f,w'\rangle|=|\langle f,V_2^*w'\rangle|\le Ce^{-c_1\sqrt\rho}+o(1)$. All together
+\[
+ \|w'\|^2\le C\rho^{-1/3}+Ce^{-c_1\sqrt\rho}+o(1).\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{shp12:back}
+Let $\eta_2$ be a cutoff with support in $(0,2m+\varepsilon_1)$ that is one in a neighborhood of the support of $\eta$, and let $V_2$ be the map $V$ with $\eta_2$ in place of $\eta$. Let $b$ be a family with values in $\mathcal K\otimes\mathcal K$, $\|b\|\le1$, with energies in a compact set that has a neighborhood where $\eta$ is one, and with the localization and the indices of $\mathsf W_2w'$. More precisely, its components form a family of states on the products of the balls of radius $CL_*$ about the last indices of uniformly bounded size in the sense of \cite[Section~6.2]{PartTwo} (so their localization estimates hold relative to sizes $q_\alpha$ with $\sum_\alpha q_\alpha^2\le C$), and the total norm of the discarded components whose indices do not fit together is exponentially small at the smallest scale. Then $\mathsf W_2^+b=V_2f+O(L_*^{-1/3})$, where $\|f\|\le C$ and $f(x)=0$ for $|r|<c_2L_*$.
+\end{lemma}
+\begin{proof}
+A cut of a vector by conditional expectations leads out of $\mathcal K$, and a cut of a function of $x$ changes the energies. So we compute the maps on the single vectors $\mathsf e(x)$. There they are explicit operators on $\mathcal K\otimes\mathcal K$. The errors need some care. As in \cite[Section~6.2]{PartTwo} a number is exponentially small at the scale $\vartheta$ if it is at most $Ce^{-c\vartheta^{1/20}}$, and negligible if it is at most $C_N\vartheta^{-N}$ for every $N$. The volume of a cell is at most $e^{C\vartheta^{1/100}}$, so an exponentially small number times such a volume is exponentially small, and exponentially small errors may be integrated over $x$. Errors that are only negligible may not. In $\cH\otimes\cH$ the ones that belong to distant points $x$ are nearly orthogonal, because they are orthogonal to the vacuum in each factor. But in $\cH$ this is not clear: a vector that is localized near $x_1$ and $x_2$ may live near $x_1$ alone, and then its scalar products do not show where $x_2$ is. So we go over to a good grid for a whole packet $\int f\,\mathsf e\,dx$ at once, and we sum the negligible errors in the product of the tiles, before the product map.
+
+\emph{The normal form.} Let $\eta_0=\eta$, and let $\eta_1$ be a cutoff that is one in a neighborhood of the support of $\eta$, such that $\eta_2$ is one in a neighborhood of the support of $\eta_1$. We write $\mathsf e_i(x)$, $e_i(x)$, $V_i$ for the objects with $\eta_i$ in place of $\eta$. We use the momentum representation of $\mathcal K\otimes\mathcal K$ with Lebesgue measure. So the square root of the density in \eqref{mass12:shells} belongs to the functions. Then $\mathsf e_i(x)=e^{-ip_1\cdot x_1-ip_2\cdot x_2}\gamma_i(p)$. The transform of the smooth function in the definition \eqref{mass12:j} of $\psi$ is one on the whole mass shell, since this function is radial. So $\gamma_i(p)$ is $\eta_i(\omega(p_1)+\omega(p_2))$ times a positive multiple of $\prod_l\omega(p_l)^{-1/2}e^{-t_0\,\omega(p_l)}$. Let $\tilde\eta_i$ be a cutoff with support where $\eta_i=1$. Each $Y\in\mathcal K\otimes\mathcal K$ with energies where $\tilde\eta_i=1$ satisfies
+\begin{equation}\label{shp12:normal}
+ Y=\int f(x)\,\mathsf e_i(x)\,dx,\qquad f(x)=\frac1{(2\pi)^{2\mathfrak d}}\int e^{ip_1\cdot x_1+ip_2\cdot x_2}\,\tilde\eta_i\,\gamma_i^{-1}\,Y\,dp,\qquad\|f\|\le C\|Y\| .
+\end{equation}
+Here $f(x)$ is the scalar product of $Y$ with a vector $d_i(x)\in\mathcal K\otimes\mathcal K$. It is a constant multiple of $\tilde\eta_i(H_1+H_2)\,H_1H_2\,e^{2t_0(H_1+H_2)}\big(\psi(t_0,x_1)\Omega\otimes\psi(t_0,x_2)\Omega\big)$. As for $\mathsf e(x)$ the energies in each factor are less than $m+\varepsilon_1$ here, so each $H_l$ may be multiplied by a cutoff. Hence \cite[Lemma~3.1]{PartTwo} applies to $d_i(x)$ too. The parts of $d_i(x)$ and of $\mathsf e_i(x)$ outside of the product of the balls of radius $s$ about $x_1$ and $x_2$ are at most $Ce^{-c_1\sqrt s}$. So if $Y$ is a state on a product of two balls, and we set $f=0$ outside of the product of slightly larger balls, then $Y$ changes by an exponentially small vector.
+
+\emph{Good grids.} Let $\vartheta$ be a scale. Take $2\mathfrak d+1$ grids of the scale $\vartheta$ as in \cite[Section~5.3]{PartTwo}, with squares of side $\epsilon_{\rm t}\vartheta$. The parallel lines of different grids have distances of at least $c\,\epsilon_{\rm t}\vartheta$, so each point of $\R^{\mathfrak d}$ has a distance of at most $2\vartheta^{7/20}$ from the lines of at most $\mathfrak d$ of the grids. Hence for every $x$ there is a grid for which $x_1$ and $x_2$ both have a distance of more than $2\vartheta^{7/20}$ from the lines. Let $D_G$ be the set of the $x$ for which $G$ is the first grid with this property. The sets $D_G$ are a partition of $(\R^{\mathfrak d})^2$. We divide each function $f$ into its parts $f_G=\one_{D_G}f$ \emph{before} a map acts.
+
+The collars have the width $\vartheta^{7/20}$. Let $f$ vanish unless $x_1$ and $x_2$ lie in given cells. Then the vectors $\int f_G\,\mathsf e_i\,dx$ in $\cH\otimes\cH$ and $V_if_G$ in $\cH$ are good for $G$, as states of size $C\|f\|$. Indeed their norms are at most $C\|f\|$, by the multiplier $\mathsf n$ for $\eta_i$ and by Lemma~\ref{shp12:pairs}(i). For $x\in D_G$ the part of $\mathsf e_i(x)$ or $e_i(x)$ outside of the balls of radius $\vartheta^{7/20}$ about $x_1$ and $x_2$ is at most $Ce^{-c_1\vartheta^{7/40}}$. By the Cauchy--Schwarz inequality the integral of $|f|$ is at most $e^{C\vartheta^{1/100}}\|f\|$. So the tails are exponentially small relative to $\|f\|$.
+
+For a pair $T=(T_1,T_2)$ of tiles of $G$ let $f_{G,T}$ be the part of $f_G$ with $x_1\in T_1$ and $x_2\in T_2$. In the same way $\int f_{G,T}\,\mathsf e_i\,dx$ is, up to an exponentially small part, a function of the spins in the cores of $T_1$ in the first factor and of $T_2$ in the second one, and it is orthogonal to the vacuum in both factors. So it is the part of $\int f_G\,\mathsf e_i\,dx$ in which exactly the tile $T_l$ is occupied in the factor $l$, for $l=1,2$, up to one exponentially small error for all $T$ together.
+
+\emph{One pair of tiles.} Let $\operatorname{Op}(F)$ be one of the operators that the maps of \cite[Section~6]{PartTwo} apply to this part. It is a superposition of the motions $e^{i\xi_1\cdot\Lambda_{T_1}}\otimes e^{i\xi_2\cdot\Lambda_{T_2}}$ with the weight $\hat F(\xi)$, where the $\Lambda_{T_l}$ are generators of the Poincar\'e group with the centre of $T_l$ as the base point. The bounds for $F$ do not depend on $T$ and on the indices. The part with $|\xi|\ge\vartheta^{2\delta}$ has a negligible norm. Let $A$ be the rest. It has the following properties, with constants that do not depend on $T$ and on the indices.
+\begin{itemize}[leftmargin=*]
+\item $A$ maps $\mathcal K\otimes\mathcal K$ into itself, because $\mathcal K$ is invariant under the Poincar\'e group. Its norm is at most $C$. It contains no cutoff in the energy. Its motions change the energies by a relative amount of at most $C\vartheta^{2\delta-1}$, in both directions, by \cite[Lemma~5.1(i)]{PartTwo}. So the energies of $AY$ lie in a small neighborhood of those of $Y$.
+\item If $x_1\in T_1$ and $x_2\in T_2$, then $A\,\mathsf e_i(x)$ is a state on the product of the balls of radius $2\vartheta^{1/4}$ about $x_1$ and $x_2$, by \cite[Lemma~5.1(i)]{PartTwo}. (The motions contain translations in time. So there is no better bound at distances smaller than a power of $\vartheta$.)
+\end{itemize}
+Let $i\in\{0,1\}$. For large $L_*$ the energies of $A\,\mathsf e_i(x)$ lie where $\tilde\eta_{i+1}=1$, for a suitable $\tilde\eta_{i+1}$. So
+\begin{equation}\label{shp12:kernel}
+ A\,\mathsf e_i(x)=\int k(x',x)\,\mathsf e_{i+1}(x')\,dx',\qquad k(x',x)=\langle d_{i+1}(x'),A\,\mathsf e_i(x)\rangle ,
+\end{equation}
+and the part of $k(\,\cdot\,,x)$ with $|x'-x|>3\vartheta^{1/4}$ is exponentially small in $L^2(dx')$, uniformly in $x\in T_1\times T_2$. (The map $Y\mapsto\langle d_{i+1}(\,\cdot\,),Y\rangle$ is bounded from $\cH\otimes\cH$ to $L^2$. Use this for the part of $A\,\mathsf e_i(x)$ outside of the two balls, and for the other part the tails of the $d_{i+1}(x')$ and that these vectors are orthogonal to the vacuum in each factor.) The operator with the kernel $k$ is bounded on $L^2$ with a norm of at most $C$: it takes $f$ to $\int f\,\mathsf e_i\,dx$, then $A$ acts, and then \eqref{shp12:normal}. The volume of $T_1\times T_2$ is at most $C\vartheta^{2\mathfrak d}$. So on functions of $x\in T_1\times T_2$ the far part of $k$ has an exponentially small Hilbert--Schmidt norm. Let $\mathsf k$ be the operator with the kernel $k(x',x)\one_{\{|x-x'|\le3\vartheta^{1/4}\}}$. We have shown
+\begin{equation}\label{shp12:tiles}
+ \Big\|\operatorname{Op}(F)\int f_{G,T}\,\mathsf e_i\,dx-\int(\mathsf kf_{G,T})\,\mathsf e_{i+1}\,dx'\Big\|\le C_N\vartheta^{-N}\|f_{G,T}\|,\qquad\|\mathsf kf_{G,T}\|\le C\|f_{G,T}\| .
+\end{equation}
+All vectors here are orthogonal to the vacuum in both factors. If $(\mathsf kf_{G,T})(x')\ne0$, then $x'_l$ lies in $T_l$ and has a distance of more than $\vartheta^{7/20}$ from the lines of $G$. In particular $x'$ and $G$ determine $T$.
+
+We go back from $L_*$ to the largest scale $\rho_1$ of the tower. In each step we treat all components together. The error of a step is squared and summed over the older indices, as in \cite[Lemma~6.8]{PartTwo}, and the following steps are bounded maps for which the product of the norms is bounded. The first step of every map in \cite{PartTwo}, projections and a cutoff, changes our vectors by exponentially small errors only. Components whose indices do not fit together are left out \cite[Lemma~6.7(v)]{PartTwo}. We consider the components in which the split takes place at the scale $\varsigma$.
+
+\emph{Scales $\vartheta<\varsigma$.} (There are none if $\varsigma=L_*$.) At the beginning we write each component of $b$ in the form \eqref{shp12:normal} with $i=0$. We set $f(x)=0$ unless the distance of each $x_l$ to the index of each scale $\vartheta$ in the history is at most $C\vartheta$. This costs an exponentially small error. Below the split we do not use \eqref{shp12:normal} again, because there a step only multiplies $f$ by numbers.
+
+Indeed let the components before the step be $\int f_z\,\mathsf e\,dx$ with the new indices $z=(z_1,z_2)$, $z_l\in\vartheta\Z^{\mathfrak d}$, and $f_z(x)=0$ unless $|x_l-z_l|\le C\vartheta$. The step acts in each factor separately, and it does not split. So it applies $\operatorname{Op}_\vartheta(\mathsf j_z)$ and sums over $z$, where $\mathsf j_z$ is the product of the symbols $j_{\rm one}\varpi_{z_l}$ of the two factors (here and below $\varpi_z$ denotes the partition-of-unity function of \cite[Section~6]{PartTwo}, not the pair energy $\varpi$ of Section~\ref{sec:scat12}). Let $\mathsf Q_q$, $q=(q_1,q_2)$, be the cubes of side $\vartheta^{1/3}$ in $(\R^{\mathfrak d})^2$ with the centres $q$. We claim that the image is
+\[
+ \int\hat f\,\mathsf e\,dx+O(\vartheta^{-1/3})\Big(\sum_z\|f_z\|^2\Big)^{1/2},\qquad\hat f(x)=\sum_z\varpi_{z_1}(q_1)\,\varpi_{z_2}(q_2)\,f_z(x)\quad\text{for }x\in\mathsf Q_q .
+\]
+This is one step in the proof of \cite[Lemma~6.12]{PartTwo}, now for two factors. Put $a=\vartheta^{1/3}$ and $\ell=\vartheta^{2/5}$. The vector $\int_{\mathsf Q_q}f_z\,\mathsf e\,dx$ is a state on $B(q_1,\ell)\times B(q_2,\ell)$ for the scale $\ell$, and its size is at most $C\|\one_{\mathsf Q_q}f_z\|$. On these balls $j_{\rm one}=1$, and $\mathsf j_z$ differs from the number $\varpi_{z_1}(q_1)\varpi_{z_2}(q_2)$ by a symbol of amplitude $C\ell/\vartheta$. For each $q$, only a bounded number of indices $z$ have $f_z\ne0$ on $\mathsf Q_q$. Summing over these $z$, write the error for $q$ as $r'_q+r''_q$, where $r'_q$ is a state on $B(q_1,C\ell)\times B(q_2,C\ell)$ at scale $\ell$ of size at most $C\vartheta^{-3/5}(\sum_z\|\one_{\mathsf Q_q}f_z\|^2)^{1/2}$, and $r''_q$ is a negligible state on $B(q_1,C\vartheta)\times B(q_2,C\vartheta)$ of norm at most $C_N\vartheta^{-N}(\sum_z\|\one_{\mathsf Q_q}f_z\|^2)^{1/2}$ for every $N$, with tails outside that product bounded by $Ce^{-c_1\ell^{1/20}}(\sum_z\|\one_{\mathsf Q_q}f_z\|^2)^{1/2}$ as in the proof of \cite[Lemma~6.12]{PartTwo}. Both lie in $\cH\otimes\cH$ and are orthogonal to the vacuum in each of the two factors. Divide the $q$'s first into at most $C(\ell/a)^{2\mathfrak d}$ classes so that distinct $q,q'$ in the same class satisfy $\max(|q_1-q_1'|,|q_2-q_2'|)\ge C'\ell$; by \cite[Proposition~3.4(i)]{PartTwo} the $r'_q$ within each class are orthogonal up to errors with exponential factor $e^{-c_1\ell^{1/20}}=e^{-c_1\vartheta^{1/50}}$, which beats the number of cubes $q$ for fixed older indices (at most $e^{C\vartheta^{1/100}}$). Summing over the classes gives $\|\sum_qr'_q\|\le C(\ell/a)^{\mathfrak d}\vartheta^{-3/5}(\sum_z\|f_z\|^2)^{1/2}\le C\vartheta^{-7/15}(\sum_z\|f_z\|^2)^{1/2}$, since $(\ell/a)^{\mathfrak d}\le\vartheta^{2/15}$ and $\frac35-\frac2{15}=\frac7{15}>\frac13$. For the second errors, divide the $q$'s into at most $C(\vartheta/a)^{2\mathfrak d}$ classes with separation at least $C'\vartheta$ in at least one factor; again the exponential tails $e^{-c_1\ell^{1/20}}=e^{-c_1\vartheta^{1/50}}$ beat the number of cubes (since $\frac1{50}>\frac1{100}$), and summing over the classes gives $\|\sum_qr''_q\|\le C_N(\vartheta/a)^{\mathfrak d}\vartheta^{-N}(\sum_z\|f_z\|^2)^{1/2}\le C_N\vartheta^{4/3-N}(\sum_z\|f_z\|^2)^{1/2}$, which is negligible. Finally square and sum over the older indices.
+
+Since $\sum_{z_l}\varpi_{z_l}^2=1$, we have $|\hat f|^2\le\sum_z|f_z|^2$. So the norm of the family $f$ does not increase, and $\hat f$ keeps the property of the supports for the older indices. The vector $\int\hat f\,\mathsf e\,dx$ has tails that decay like $e^{-c_1\sqrt s}$ outside of the support of $\hat f$. So it is a state for all larger scales too.
+
+\emph{The split.} The step with $\vartheta=\varsigma$ acts on families $\int f_z\,\mathsf e\,dx$, $z=(z_1,z_2)$, with $f_z(x)=0$ unless $|x_l-z_l|\le C\varsigma$. We fix the older indices. Divide each $f_z$ into the parts $f_{z,G}$. For each $G$ the family of the $\int f_{z,G}\,\mathsf e\,dx$ is good for $G$, and its size is at most $C(\sum_z\|f_z\|^2)^{1/2}$. By \cite[Lemma~6.8(i)]{PartTwo}, used for this whole family, its image under $S_\varsigma^+$ may be computed in the grid $G$, up to a negligible multiple of the size. By the definition of $S_\varsigma^+$ and by the last remark on good grids the image is, again up to such an error,
+\[
+ \mathcal J\sum_{T}\sum_z\operatorname{Op}(F_{T,z})\int f_{z,G,T}\,\mathsf e\,dx .
+\]
+Here $\mathcal J$ is the product map for all tiles of $G$ in \cite[Lemma~6.6]{PartTwo}. The term of $T$ is a vector in the product $\mathcal P$ of the spaces of the tiles, in which exactly $T_1$ and $T_2$ are occupied. The function $F_{T,z}$ is the one in the definition of the splitting map, for the numbered partition of $\{T_1,T_2\}$ into $\{T_1\}$ and $\{T_2\}$. Let $c_{\rm g}$ be the constant that is called $c$ in \cite[Lemma~6.5]{PartTwo}. The function is identically zero unless $T_1$ and $T_2$ have a distance of at least $\frac12c_{\rm g}\varsigma$, and unless $T_l$ is within $C\varsigma$ of $z_l$. We apply \eqref{shp12:tiles} with $i=0$ to each term. For given $\{T_1,T_2\}$ at most $C$ terms are not zero, and the errors for different sets $\{T_1,T_2\}$ are orthogonal in $\mathcal P$. So the squares of the errors can be summed, their sum in $\mathcal P$ has a norm of at most $C_N\varsigma^{-N}(\sum_z\|f_z\|^2)^{1/2}$, and $\|\mathcal J\|\le2$. The number of the tiles does not enter. In the terms that remain the points $x_1'$ and $x_2'$ lie in the cores of $T_1$ and $T_2$. So $\mathcal J\,\mathsf e_1(x')=e_1(x')$ up to an exponentially small vector, as in \eqref{src12:pair} and by \cite[Proposition~3.4(iii)]{PartTwo}, and these errors may be integrated. Hence the image of the family is
+\[
+ V_1f'\ \text{ up to an error of norm at most }C_N\varsigma^{-N}\Big(\sum_z\|f_z\|^2\Big)^{1/2},\qquad f'=\sum_G\sum_T\sum_z\mathsf k_{G,T,z}\,f_{z,G,T} .
+\]
+For given $x'$ and $G$ only one $T$ occurs, and at most $C$ of the $z$. So $\|f'\|^2\le C\sum_z\|f_z\|^2$. Put $c_3=\frac14c_{\rm g}$. Then $f'(x)=0$ for $|r|<c_3\varsigma$, because only pairs $T$ with a distance of at least $\frac12c_{\rm g}\varsigma$ occur.
+
+\emph{The next larger scale $\varsigma_+$.} (If $\varsigma=\rho_1$ is the largest scale, we use \eqref{shp12:tiles} with $\mathsf e_2$ in place of $\mathsf e_1$ in the last step, and are done.) Let $\zeta$ be the older indices. This step acts on vectors $V_1f_z$, $z\in\varsigma_+\mathbb Z^{\mathfrak d}$, where $f_z(x)=0$ unless $|r|\ge c_3\varsigma$ and $|x_l-z|\le C\varsigma_+$. It does not split them. So it applies the operator $\operatorname{Op}_{\varsigma_+}(\mathsf h_z)$, $\mathsf h_z=j_{\rm one}\varpi_z$, in the proof of \cite[Lemma~6.12]{PartTwo}. We fix $z$ first. By the choice of the scales the ball of radius $C\varsigma_+$ about $z$ is a cell for the scale $\varsigma$, and $V_1f_z$ is a state there of size $C\|f_z\|$. By \cite[Proposition~6.4(ii)]{PartTwo}, used for the whole vector, we may replace $\operatorname{Op}_{\varsigma_+}(\mathsf h_z)$ by $\operatorname{Op}_\varsigma(\mathsf h_z)$, up to a vector of norm at most $C_N\varsigma^{-N}\|f_z\|$.
+
+Now take the grids $G$ of the scale $\varsigma$ and the parts $f_{z,G}$ and $f_{z,G,T}$. The constant $\epsilon_{\rm t}$, called $\epsilon_1$ in \cite[Section~6.2]{PartTwo}, which gives the sides of the tiles, may be as small as we like. So from the beginning we take it so small that the tiles of the scale $\varsigma$ have diameters of less than $\frac14c_3\varsigma$. If $f_{z,G,T}\ne0$, then $T_1$ and $T_2$ have a distance of at least $\frac12c_3\varsigma$. So in the product $\mathcal P$ of the tiles of $G$ there is the vector
+\[
+ Y_G=\sum_T\int f_{z,G,T}\,\mathsf e_1\,dx,
+\]
+where exactly $T_1$ and $T_2$ are occupied in the term of $T$. The terms for different sets $\{T_1,T_2\}$ are orthogonal. So $Y_G$ is an inner state of size $C\|f_z\|$ in the sense of \cite[Section~5.3]{PartTwo}. As above $\mathcal JY_G=V_1f_{z,G}$, up to an exponentially small error. By \cite[Lemma~6.6(ii)]{PartTwo} $Y_G$ is then the vector $\iota_GV_1f_{z,G}$ from which $\operatorname{Op}_\varsigma(\mathsf h_z)$ is computed in the grid $G$, up to an error of this kind. The vector $V_1f_{z,G}$ is good for $G$. So by \cite[Proposition~6.4(i)]{PartTwo}, used for this whole vector,
+\[
+ \operatorname{Op}_\varsigma(\mathsf h_z)V_1f_{z,G}=\mathcal J\sum_T\operatorname{Op}(F_{T,z})\int f_{z,G,T}\,\mathsf e_1\,dx
+\]
+up to $C_N\varsigma^{-N}\|f_z\|$, where $F_{T,z}$ is now the function of $\mathsf h_z$ for the tiles $T_1$ and $T_2$. We apply \eqref{shp12:tiles} with $i=1$ to each term, and we sum the errors in $\mathcal P$ as in the last step. This gives
+\[
+ \operatorname{Op}_{\varsigma_+}(\mathsf h_z)V_1f_z=V_2f_z'+R_z,\qquad\|R_z\|\le C_N\varsigma^{-N}\|f_z\|,\qquad f_z'=\sum_G\sum_T\mathsf k_{G,T,z}\,f_{z,G,T} .
+\]
+So $\|f_z'\|\le C\|f_z\|$, and $f_z'(x)=0$ unless $|r|\ge\frac12c_3\varsigma$ and $|x_l-z|\le C\varsigma_+$. In particular $|r|\le C\varsigma_+$.
+
+It remains to sum over $z$, for fixed $\zeta$. The number of the $z$ can be as large as $e^{C\varsigma_+^{1/100}}$, and this is not small compared with $\varsigma^N$. But $R_z$ is localized near the single point $z$, and for vectors that are localized in one ball and orthogonal to the vacuum there is no problem with distant points: $\operatorname{Op}_{\varsigma_+}(\mathsf h_z)V_1f_z$ is a state on the ball of radius $C\varsigma_+$ about $z$ for the scale $\varsigma_+$, of size $C\|f_z\|$, by \cite[Proposition~6.4(v)]{PartTwo}. The part of $V_2f_z'$ outside of such a ball is at most $C\varsigma_+^Ce^{-c_1\sqrt{\varsigma_+}}\|f_z'\|$. So the part of $R_z$ outside of this ball is at most $Ce^{-c\varsigma_+^{1/20}}\|f_z\|$. Both vectors are orthogonal to the vacuum. Therefore $|\langle R_z,R_{z'}\rangle|$ is at most $C_N\varsigma^{-N}\|f_z\|\|f_{z'}\|$ if $|z-z'|\le C\varsigma_+$, and at most $Ce^{-c\varsigma_+^{1/20}}\|f_z\|\|f_{z'}\|$ for the other pairs. By Schur's test $\|\sum_zR_z\|\le C_N\varsigma^{-N}(\sum_z\|f_z\|^2)^{1/2}$.
+
+\emph{All larger scales.} They are at least $\varsigma_+^3$. By \cite[Lemma~6.12]{PartTwo}, with $\varsigma_+$ in place of $L_*$, these steps only multiply by numbers. Let $\zeta=(z^{(1)},z^{(2)},\dots)$ be the indices of these scales. Since the indices fit together, the distance of $z$ from $z^{(i)}$ is at most a constant times the scale of $z^{(i)}$, as the lemma requires. Then the components $V_2f'_{z,\zeta}$ are mapped to $V_2f''+O(\varsigma_+^{-1})$ with
+\[
+ f''=\sum_z\sum_\zeta\prod_i\varpi_{z^{(i)}}(z)\,f'_{z,\zeta},\quad\|f''\|^2\le C\sum_{z,\zeta}\|f'_{z,\zeta}\|^2 .
+\]
+For the bound use $\sum_{z^{(i)}}\varpi_{z^{(i)}}(z)^2=1$ and the Cauchy--Schwarz inequality in $\zeta$ for fixed $z$, and that for given $x$ at most $C$ values of $z$ occur. The cited lemma is stated for vectors $\varphi_*(H)E_Bg$, where $B$ is the ball of radius $C\varsigma_+$ about $z$. The vectors $V_2f'_{z,\zeta}$ have this form up to errors of norm $Ce^{-c_1\sqrt{\varsigma_+}}\|f'_{z,\zeta}\|$. These errors are localized near $z$ and orthogonal to the vacuum. So their scalar products decay with the distance of the $z$, and Schur's test bounds their sum.
+
+\emph{The sum over $\varsigma$.} Let $f_\varsigma$ be the function that we have found for the components with the split at the scale $\varsigma$. It vanishes unless $\frac12c_3\varsigma\le|r|\le C\varsigma_+$ (for $\varsigma=\rho_1$ there is only the lower bound). The scales grow faster than any geometric sequence. So each $r$ belongs to at most two of these shells, and $f=\sum_\varsigma f_\varsigma$ satisfies $\|f\|^2\le2\sum_\varsigma\|f_\varsigma\|^2\le C$. The errors of a step at the scale $\vartheta$, for all components together, are $O(\vartheta^{-1/3})$ below the split, and at the split and at the next larger scale they are negligible at the scale of the split. So they add up to $O(L_*^{-1/3})$, and the errors $O(\varsigma_+^{-1})$ to less than this. This is the lemma with $c_2=\frac12c_3$.
+\end{proof}
+
+\subsection{The end of the proof}
+\begin{proof}[Proof of Theorem~\ref{shp12:main}]
+\emph{1. A loose family.} Let $L=1/\kappa$, let $h_{\rm env}$ be a real smooth function of compact support on $\R^{\mathfrak d}$ with $\int h_{\rm env}^2=1$, and let $h_L(a)=L^{-50\mathfrak d}h_{\rm env}(L^{-100}a)$. Put
+\[
+ w_L=\|u_z\|_0^{-1}\int h_L(a)\,e^{-ia\cdot\mathbf P}\,(H-z)^{-1}\bar w(-\kappa^2)\,da .
+\]
+Let $\mathsf y=(H-z)^{-1}\bar w(-\kappa^2)$. (Here and throughout this section, resolvents $(H-z)^{-1}$ at real $z<2m$ acting on even vectors orthogonal to $\Omega$ are taken on the even subspace orthogonal to $\Omega$, where $H\ge2m$.) On the energies of the even vector $\bar w(-\kappa^2)$ the function $(E-z)^{-1}$ agrees with a cutoff with support in $(m,3m)$, a multiple $CL^2$ of one with a Gevrey constant of at most $CL^2$. So by \eqref{shp12:Wloc} and \cite[Lemma~3.1]{PartTwo}, used for shells as in the proof of Lemma~\ref{shp12:far}, $\|(1-E_{B(0,s)})\mathsf y\|\le CL^{20}\exp(-c_1(s/L^2)^{1/2})$. With balls of radius $\frac{|b|}3$ about $0$ and $b$ we get $|\langle\mathsf y,e^{-ib\cdot\mathbf P}\mathsf y\rangle|\le CL^{40}\exp(-c_1(|b|/L^2)^{1/2})$. The integral of this function over $b$ is $\|u_z\|_0^2$, since it belongs to the total momentum zero, where $H$ is $H_0$. Therefore
+\[
+ \|w_L\|^2=\|u_z\|_0^{-2}\int(h_L*\tilde h_L)(b)\,\langle\mathsf y,e^{-ib\cdot\mathbf P}\mathsf y\rangle\,db=1+O(L^{-5}),\qquad\tilde h_L(b)=h_L(-b),
+\]
+because $h_L*\tilde h_L=1+O(L^{-100}|b|)$. Since $\langle e(x),w_L\rangle=\|u_z\|_0^{-1}\int h_L(\mathsf X+b)\,\langle e_r,e^{-ib\cdot\mathbf P}\mathsf y\rangle\,db$ and $\|h_L(\cdot+b)-h_L\|\le L^{-100}|b|\,\|\nabla h_{\rm env}\|$, the bounds for $\mathsf y$ and Lemma~\ref{shp12:pairs}(ii), integrated over $b$ and $r$, give
+\begin{equation}\label{shp12:fiber}
+ \big\|V^*w_L-\|u_z\|_0^{-1}\,h_L(\mathsf X)\,v_z(r)\big\|=O(L^{-1}) .
+\end{equation}
+The first property of loose families holds. For the second one do the same computation with $(1-g(H))\mathsf y$ in place of $\mathsf y$, and use the last claim of Lemma~\ref{shp12:source}. For the third one we have $\mathcal T_\sigma=\int^\oplus\mathcal T_\sigma(P)\,dP$ with compact operators $\mathcal T_\sigma(P)$ on $\mathfrak h$ that are continuous in $P$ in norm \cite[Lemma~6.2]{PartTwo}. The value of $\mathsf y$ at the total momentum $P$ is $((M^2+|P|^2)^{1/2}-z)^{-1}$, applied to the value of $\bar w(-\kappa^2)$, which is H\"older continuous in $P$ with the exponent $\frac12$ by the proof of the cited lemma. The part of $w_L$ with total momenta $|P|>L^{-99}$ has a norm of $O(L^{-n})$ for every $n$, because the Fourier transform of $h_{\rm env}$ decays faster than any power, $(2m-z)^{-1}\le CL^2$ and $\|u_z\|_0\ge c_1$. So up to $o(1)$ $\langle w_L,\mathcal T_\sigma w_L\rangle$ is the value of the compact form $\mathcal T_\sigma(0)$ on the multiple of $u_z/\|u_z\|_0$ in $\mathfrak h$, and it tends to zero by the weak convergence in Lemma~\ref{shp12:source}.
+
+\emph{2. The norm of $u_z$.} By Proposition~\ref{shp12:loose} $\langle w_L,w_L-Vu_L\rangle$ is at most $\epsilon(\rho)+o(1)$. So
+\[
+ 1=\langle w_L,Vu_L\rangle+O(\epsilon(\rho))+o(1)=\frac1{2\mathsf N_0}\,\big\|\one_{\{|r|\ge\rho\}}V^*w_L\big\|^2+O(\epsilon(\rho))+o(1).
+\]
+By \eqref{shp12:fiber} the last norm is $\|\one_{\{|r|\ge\rho\}}v_z\|/\|u_z\|_0$ up to $o(1)$. Insert Lemma~\ref{shp12:far}. Since $\|u_z\|_0\to\infty$, its error is at most $C_n\rho^{-n}+o(1)$ after the division. Moreover $\|\one_{\{|r|<\rho\}}\mathsf g_\kappa\|=o(\|\mathsf g_\kappa\|)$ for fixed $\rho$, and $\frac1{2\mathsf N_0}\big(\frac{e^{-2t_0m}}{4m}\big)^2=\frac1{8Z^2}$. Let $\kappa\to0$ first, and then $\rho\to\infty$. We get
+\begin{equation}\label{shp12:norm}
+ \|u_z\|_0^2=\big(1+o(1)\big)\,\frac{J_0(z)^2}{8\,Z^2}\,\|\mathsf g_\kappa\|^2\qquad(z\to2m).
+\end{equation}
+
+\emph{3. The equation.} By \eqref{shp12:known} $J_0(z)\ne0$. By Lemma~\ref{shp12:source} and \eqref{shp12:norm}
+\[
+ \frac d{dz}\Big({-\frac1{J_0(z)}}\Big)=\frac{J_0'(z)}{J_0(z)^2}=\big(1+o(1)\big)\,\frac{\|\mathsf g_\kappa\|^2}{8\,Z^2} .
+\]
+Here $\frac{dz}{d\kappa}=-\frac{4\kappa}z=-\frac{2\kappa}m(1+O(\kappa^2))$. With \eqref{shp12:green} the derivative of $-1/J_0$ in $\kappa$ is $-(1+o(1))\big(16mZ^2\kappa^2\big)^{-1}$ for $\mathfrak d=1$ and $-(1+o(1))\big(16\pi mZ^2\kappa\big)^{-1}$ for $\mathfrak d=2$. We integrate from $\kappa$ to a fixed number. For $\kappa\to0$ this gives
+\begin{equation}\label{shp12:law}
+ -\frac1{J_0(z)}=\frac{1+o(1)}{16\,mZ^2\,\kappa}\ \ (\mathfrak d=1),\qquad-\frac1{J_0(z)}=\frac{1+o(1)}{16\pi\,mZ^2}\,\log\frac1\kappa\ \ (\mathfrak d=2).
+\end{equation}
+
+\emph{4. Three dimensions.} With the notation of Section~\ref{sec:slow3} \eqref{shp12:law} says that $-J_0(z)=(1+o(1))\,\Lambda(\kappa)^{-1}$. So $\big(\log\frac1\tau\big)\mathsf u(\tau)\to32\pi mZ^2$ for $\tau\to0$. By the two inequalities in step~5 of the proof of Proposition~\ref{slow3:main} $\big(\log\frac1t\big)\mathsf N(t)$ has the same limit for $t\to0$, and the last formula of that proof gives (i).
+
+\emph{5. Two dimensions.} By \eqref{line12:half} and \eqref{shp12:law} $\mathfrak S(i\kappa)=1+\frac{J_0(z)}{4Z^2\kappa z}\to1-2=-1$. So by \eqref{line12:mean} the mean values of $\operatorname{Re}\mathsf s$ with the weights $\frac{2\kappa}{\pi(k^2+\kappa^2)}$ tend to $-1$ for $\kappa\to0$. Since $|\mathsf s+1|^2\le2+2\operatorname{Re}\mathsf s$, the mean values of $|\mathsf s+1|^2$ tend to zero. For $k\le\kappa$ the weight is at least $\frac1{\pi\kappa}$. This is (ii) with $\varepsilon=\kappa$.
+\end{proof}
+\begin{corollary}[The Ising theory]\label{shp12:ising}
+Consider the scaling limit of the Ising model with nearest neighbors in three dimensions, without a field, when the temperature decreases to the critical one, as in \cite{PartTwo}. Let $\mathsf s_0$ be the function in \eqref{slow3:s} for its lightest particle. Then
+\[
+ \lim_{\kappa\to0}\ \log\tfrac1\kappa\int_0^\kappa\big(1-\operatorname{Re}\mathsf s_0(k)\big)\,\frac{dk}k=\frac{\pi^2}2 .
+\]
+\end{corollary}
+\begin{proof}
+The proofs of Proposition~\ref{slow3:main} and of Theorem~\ref{shp12:main}(i) do not use the action of the field. They use the following facts. We say where each of them is proved for the Ising theory.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Particles.} There is only one particle with the mass $m$. Theorem~\ref{one12:main} contains this theory.
+\item \emph{Masses.} $M\ge2m$ on the even vectors that are orthogonal to $\Omega$, and there are only finitely many odd masses below $b$ for each $b<3m$ \cite[Proposition~2.1]{Goel223}. The formula \eqref{mass12:shells} for the vectors that one field creates, and $Z>0$, are in \cite[Sections~1, 3 and~6.2 and (4.1)]{Goel223} and the single-field representation cited there. The fields $\psi$ and $j$ in \eqref{mass12:j} are the ones of \cite[Section~3]{Goel223}, and Lemma~\ref{mass12:above} is proved there.
+\item \emph{Fourth cumulants.} The decay of $U_j$ in Proposition~\ref{mass12:gap} is \cite[Lemma~3.1]{Goel223}. The bound of the fourth cumulant by products of two pair functions is \cite[(4.3)]{Goel223}. The strict bound, without the term $\frac2{3\lambda}$, is \cite[Proposition~4.2]{Goel223}. At short distances $G$ may be more singular than $|x|^{-1}$. But $G^2$ is locally integrable \cite[Section~4]{Goel223}, and this is enough in Section~\ref{sec:slow3}. In the present section $G$ occurs only after an integration against smooth functions.
+\item \emph{Reduction.} Sections~5 and~6 of \cite{Goel223} are written for this theory, and Proposition~\ref{src12:limit} holds for it by Remark~\ref{src12:ising}.
+\item \emph{Localized states and splitting maps.} Sections~2 to~6 of \cite{PartTwo} are written for this theory. In particular it has the properties (H1) to (H5) of \cite[Section~3]{PartFour}. The laws of its rows are even, so the maps commute with the flip, as in the proof of Theorem~\ref{mass12:masses}(ii). All moments of the smeared fields are bounded \cite[Section~3]{Goel223}.
+\end{enumerate}
+By (a) to (d) Proposition~\ref{slow3:main} and the bounds \eqref{slow3:two} hold, see also the remark at the end of Section~\ref{sec:slow3}. So we have \eqref{shp12:known}, and with (a) to (e) the proof of Theorem~\ref{shp12:main}(i) goes through without a change.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{BrosIagolnitzer} J. Bros and D. Iagolnitzer, \emph{2-particle asymptotic completeness and bound states in weakly coupled quantum field theories}, Comm. Math. Phys. \textbf{119} (1988), 331--351.
+\bibitem{BrosIagolnitzer98} J. Bros and D. Iagolnitzer, \emph{Universality of low-energy scattering in three-dimensional field theory}, arXiv:hep-th/9812146 (1998).
+\bibitem{ChadanKhuriMartinWu} K. Chadan, N.~N. Khuri, A. Martin and T.~T. Wu, \emph{Universality of low-energy scattering in $(2+1)$ dimensions}, Phys. Rev. D \textbf{58} (1998), 025014.
+\bibitem{Constantinescu} F. Constantinescu, \emph{Nontriviality of the scattering matrix for weakly coupled $\Phi^4_3$ models}, Ann. Phys. \textbf{108} (1977), 37--48.
+\bibitem{EckmannEpsteinFrohlich} J.-P. Eckmann, H. Epstein and J. Fr\"ohlich, \emph{Asymptotic perturbation expansion for the S-matrix and the definition of time ordered functions in relativistic quantum field models}, Ann. Inst. H. Poincar\'e Sect. A \textbf{25} (1976), 1--34.
+\bibitem{PartJ} D. Goel, \emph{Above the Critical Mass, 3D $\varphi^4$ Quantum Fields Consist Only of Particles and Obey the Plane Markov Property}, version 1, Zenodo, doi:10.5281/zenodo.25626986 (2026).
+\bibitem{PartK} D. Goel, \emph{2D and Above-Critical 3D $\phi^4$ Theories with Any Linear Term and Symmetric 3D Ising Have One Lightest Particle}, version 1, Zenodo, doi:10.5281/zenodo.25627787 (2026).
+\bibitem{PartTwo} D. Goel, \emph{Particles Account for Every State at Every Energy in High-Temperature 3D Ising Field Theory}, version 2, Zenodo, doi:10.5281/zenodo.25599031 (2026).
+\bibitem{PartFour} D. Goel, \emph{Two-Dimensional Ising and $\phi^4$ Field Theories Consist Entirely of Particles in a Magnetic Field and in the Symmetric Phase}, version 2, Zenodo, doi:10.5281/zenodo.25604528 (2026).
+\bibitem{Goel223} D. Goel, \emph{Particles Proven to Scatter in 3D Ising Field Theory}, Zenodo, doi:10.5281/zenodo.25446359 (2026).
+\bibitem{Huang} T.~C. Huang, \emph{Construction of the three-dimensional Ising conformal field theory}, Hexagon 2612.02399v2 (2026).
+\bibitem{OsterwalderSeneor} K. Osterwalder and R. S\'en\'eor, \emph{The scattering matrix is non-trivial for weakly coupled $P(\phi)_2$ models}, Helv. Phys. Acta \textbf{49} (1976), 525--535.
+\bibitem{PW} J. Peroni and H. Weber, \emph{Ergodicity of the infinite-volume $\Phi^4_3$ dynamics up to the critical temperature}, arXiv:2612.37339v2 (2026).
+\bibitem{SMJ} M. Sato, T. Miwa and M. Jimbo, \emph{Holonomic quantum fields I--V}, Publ. Res. Inst. Math. Sci. \textbf{14} (1978), 223--267, \textbf{15} (1979), 201--278, 577--629, 871--972, \textbf{16} (1980), 531--584.
+\bibitem{GriffithsSimon} B. Simon and R.~B. Griffiths, \emph{The $(\phi^4)_2$ field theory as a classical Ising model}, Comm. Math. Phys. \textbf{33} (1973), 145--164.
+\end{thebibliography}
+
+\end{document}

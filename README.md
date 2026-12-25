@@ -1,0 +1,24 @@
+# Slow Particles Scatter Like Hard Disks in the Mean at Every Positive Coupling in Symmetric Above-Critical 3D φ⁴ Theory
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-25)  
+**Permanent record:** https://mathpreprints.org/QSVBT.LVNBQ  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25629357  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25629356
+
+## Abstract
+
+We study how two of the lightest particles of the φ⁴ quantum field theory in three space-time dimensions act on each other, for every positive coupling and every mass above the critical one, without a linear term. We prove that they scatter, also into other directions. Slow ones scatter like hard disks in quantum mechanics: for pairs without angular momentum, a logarithmically weighted mean of the scattering strength 1 - Re s₀(k) at small momenta has the same limit as for hard disks of any fixed positive radius, for every positive coupling, however small. The same law holds for the scaling limit of the Ising model in three dimensions above its critical temperature, where nothing is small. In two dimensions, for every coupling λ > 0, if the vacuum is unique and there is a mass gap, two of the lightest particles scatter too, and the phase of two slow particles tends to -1 in the mean. For weak coupling it was known that the scattering matrix is not the identity, and there Bros and Iagolnitzer found the law for slow particles, for the amplitude itself. Our law is one for mean values, but it holds for every positive coupling. We use that all states of these theories consist of particles, and that the lightest particle is unique, which was proved in earlier papers. The proof has two parts. An inequality of Huang for random currents gives a strict bound for the four-point function that does not depend on the lattice spacing. Near the threshold, below the physical cut, the derivative of the amplitude with respect to the energy is asymptotic to the squared norm of a state. Computing this norm gives a differential equation for the negative reciprocal of the amplitude. This state consists almost completely of two distant particles, so its norm can be computed.
+
+## Contents
+
+- `paper/3d_phi4_hard_disk_slow_scattering_v1.pdf`: the paper (v1, 34 pages).
+- `paper/3d_phi4_hard_disk_slow_scattering_v1.tex`: its LaTeX source.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->
