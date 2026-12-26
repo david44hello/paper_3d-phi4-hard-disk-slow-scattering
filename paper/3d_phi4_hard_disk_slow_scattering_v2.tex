@@ -309,6 +309,7 @@ The proof has two parts. An inequality of Huang for random currents gives a stri
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/QSVBT.LVNBQ}{mathpreprints.org/QSVBT.LVNBQ} and \href{https://github.com/david44hello/paper_3d-phi4-hard-disk-slow-scattering/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-25, 13:10 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25629357}{doi:10.5281/zenodo.25629357} (latest \href{https://doi.org/10.5281/zenodo.25629356}{25629356}) \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-phi4-hard-disk-slow-scattering/tree/v1}{GitHub v1}
+\item \textbf{2026-12-26, 23:20 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25670282}{doi:10.5281/zenodo.25670282} (latest \href{https://doi.org/10.5281/zenodo.25629356}{25629356}) \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-phi4-hard-disk-slow-scattering/tree/v2}{GitHub v2}
 \end{itemize}}
 \footnotetext[2]{Lean formalization forthcoming.}
 \setcounter{footnote}{2}
@@ -387,6 +388,10 @@ We do not know the function $\mathsf s_0(k)$ at a single small $k$, only its mea
 Section~\ref{sec:decay12} contains the facts about the masses that we use, and the decay of the fourth cumulant in time. In Section~\ref{sec:source12} we connect two distant Euclidean fields with $\Omega_\pm$, and in Section~\ref{sec:scat12} we prove Theorem~\ref{thm:scatter}. Section~\ref{sec:line12} contains the changes for two dimensions. The last two sections are about slow particles: first bounds in three dimensions (Section~\ref{sec:slow3}), and the limits in two and three dimensions (Section~\ref{sec:shp12}).
 
 \emph{Letters.} We write $x=(x_0,x')$ with the time $x_0$, and $X_t(g)=X(\delta_t\otimes g)$ for the field at the time $t$. The letter $\Omega$ is the vacuum, and $\Omega_\pm$ are the maps in (a). Numbers that begin with I refer to \cite{PartJ}, and those that begin with II to \cite{PartK}. So Theorem~\ref{mass12:masses} is a theorem in \cite{PartK}.
+
+After the posting of the initial version, we learned that Shuyang Xu~\cite{Xu2026threshold} had also proved that slow particles of the three-dimensional Ising theory scatter like hard disks. Our proof was found independently. Our theorems go further, to the $\phi^4$ theories in two and three space-time dimensions at every positive coupling. For the Ising theory Xu's result is sharper: it holds for the scattering itself, ours on average.
+
+In detail, building on our earlier three-dimensional Ising scattering and completeness results and a separate uniqueness result for the lightest particle, Theorem~1.1 of~\cite{Xu2026threshold} proves finiteness of the even point spectrum below every $b < 4m$, purely elastic two-particle scattering on an open interval $(2m, 2m+\eta)$, and smoothness of the two-body scattering kernel away from pair thresholds; Theorem~1.2 then obtains the pointwise threshold expansion $M(2m+x; n', n) = -32\pi m Z^2 / (\log(4m/x) + d + i\pi) + O(x^\gamma)$ uniformly in angle, together with a holomorphic regular part for the inverse zero-angular-momentum amplitude and an angle-uniform expansion of the differential cross section. The $\phi^4$ theories are not treated in~\cite{Xu2026threshold}: Theorems~\ref{thm:scatter}, \ref{thm:slow3}, and~\ref{thm:linel} of the present paper prove scattering into distinct directions and the universal slow-particle limits for symmetric $\phi^4$ theory at every positive coupling $\lambda > 0$ in three dimensions ($\mu > \mu_c(\lambda)$) and in two dimensions (whenever the vacuum is unique and there is a mass gap), directly from the Euclidean four-point bound~\eqref{introl:strict} and the below-threshold differential equation for $-1/J_0$, without needing smoothness of the physical scattering kernel.
 
 
 \section{The decay in time}\label{sec:decay12}
@@ -1210,6 +1215,7 @@ This work was done overwhelmingly by AI models, under author's supervision and s
 \bibitem{PW} J. Peroni and H. Weber, \emph{Ergodicity of the infinite-volume $\Phi^4_3$ dynamics up to the critical temperature}, arXiv:2612.37339v2 (2026).
 \bibitem{SMJ} M. Sato, T. Miwa and M. Jimbo, \emph{Holonomic quantum fields I--V}, Publ. Res. Inst. Math. Sci. \textbf{14} (1978), 223--267, \textbf{15} (1979), 201--278, 577--629, 871--972, \textbf{16} (1980), 531--584.
 \bibitem{GriffithsSimon} B. Simon and R.~B. Griffiths, \emph{The $(\phi^4)_2$ field theory as a classical Ising model}, Comm. Math. Phys. \textbf{33} (1973), 145--164.
+\bibitem{Xu2026threshold} S. Xu, \emph{The First Scattering Threshold in the Three-Dimensional Ising Scaling Limit}, Zenodo, doi:10.5281/zenodo.25607411 (2026).
 \end{thebibliography}
 
 \end{document}
