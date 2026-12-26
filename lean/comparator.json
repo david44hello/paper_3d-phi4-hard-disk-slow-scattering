@@ -1,0 +1,16 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "HardDiskScattering.prop_4_1_strict",
+    "HardDiskScattering.thm_5_2_line_threshold",
+    "HardDiskScattering.prop_6_1_slow3_bounds",
+    "HardDiskScattering.lem_7_2_source"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

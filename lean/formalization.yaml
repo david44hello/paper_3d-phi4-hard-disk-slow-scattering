@@ -1,0 +1,198 @@
+version: v0.4
+project:
+  name: >-
+    Conditional analytic, Bochner-integral, Tauberian, and resolvent deductions for slow scattering in 3D and 2D phi^4 theory
+  description: >-
+    Partial Lean 4.37.1 formalization of Dave Goel's paper "Slow Particles Scatter Like Hard Disks
+    in the Mean at Every Positive Coupling in Symmetric Above-Critical 3D phi^4 Theory" (version 1;
+    Remarks 3.2 and 6.2, general j(x) and derivatives of j in Section 2, the mean in Lemma 2.2,
+    the vectors of Proposition 3.1, the maps Omega_+- and the wave packets of Theorem 1.1, the
+    wave-packet form of Theorem 5.1, the last two claims of Lemma 7.2, Lemmas 7.3(i)-(ii) and
+    7.4, Proposition 7.5 for loose families with one eps(rho) for all of them, and the operator
+    statement of Lemma 7.6 have no Lean statement), using only Lean's three standard axioms.
+    RegistryChallenge.lean compares four conditional theorems (prop_4_1_strict,
+    thm_5_2_line_threshold, prop_6_1_slow3_bounds, and lem_7_2_source) whose hypotheses encode
+    published companion QFT results (Peroni-Weber, PartJ, PartK, PartTwo, PartFour, Goel223,
+    Huang, Griffiths-Simon), complex-analysis / Hilbert-space hypotheses (hPoisson_halfdisk and
+    hLusinPrivalov both incorporate boundedness of J_0, and hHerglotz assumes the inequality the
+    paper derives from Herglotz's theorem in Section 6, step 4), and also steps that this paper
+    itself proves: Proposition 2.3 (hUj_gap)
+    and the integration by parts in Proposition 4.1 (hibp); Proposition 4.1 in two dimensions
+    with the splitting of B(q) (hstrict_2d), the 2D bubble estimate (hB2D_asymp), Eq. (5.7)
+    before folding (hPoisson_halfdisk_2d, incorporating Eqs. (5.4) and (5.6)), and the Theorem 5.1
+    reduction step (hGoel223_2d_vanish, required by TwoDimInputs though unused in the proof of
+    Theorem 5.2); Eqs. (6.3) with above-threshold density (hJ0_spec_rep), (6.7) (hphase_3d),
+    (6.8) (hJ0_bv_unitary), and the 3D lower bound combining Proposition 4.1, Eq. (6.4), and the
+    Yukawa bubble comparison (hstrict_3d); Eq. (7.3) (hJ0_eq_res); and Eq. (7.1) as separate
+    explicit hypotheses of lem_7_2_source. Eighteen additional theorems (four unconditional
+    integrals/margins and fourteen conditional deductions, including Theorems 1.1, 1.2, and 1.3)
+    remain proved in the library HardDiskScattering/Paper/Statements.lean and are not compared;
+    in particular, Theorem 1.1 is proved only given Scattering3DInputs (where packets, inner
+    products, and regions are arbitrary and hGoel223_vanish assumes the Section 4.2 passage from
+    trivial scattering to a zero of L_q U_j), and Theorems 1.2 and 1.3 are proved in the library
+    only given all fields of Slow3DInputs (for 1.2) or TwoDimInputs (for 1.3) and in addition all
+    fields of SharpLimitInputs (the resolvent family, source curve with derivative bound,
+    Eq. (7.3), arbitrary nonnegative functions vFar, gFar, gNear obeying hfar_est, hg_pythag, and
+    hgNear_bound, and splitting-tower estimates LooseFamilyData / looseOfBlowup, with the same m,
+    Z, and J_0). Each of the fourteen input
+    structures in Core.lean has a concrete kernel-checked witness in
+    HardDiskScattering/Proofs/NonVacuity.lean (four structures nest or pair others:
+    Scattering3DInputs, SharpLimitInputs, TwoDimFullSystem, and HardDisk3DSystem). Lean does not
+    construct the phi^4 or 3D Ising field theories or prove they instantiate these structures.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.AP]
+  msc2020: [81T08, 81T10, 81U20, 82B20]
+sources:
+- title: "Slow Particles Scatter Like Hard Disks in the Mean at Every Positive Coupling in Symmetric Above-Critical 3D phi^4 Theory"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25629356
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25629356
+  relationship: formalizes
+  note: >-
+    Preprint. 10.5281/zenodo.25629356 is the concept DOI for all versions; version 1 is
+    10.5281/zenodo.25629357 (December 25, 2026). All theorem numbers follow version 1.
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Conditional analytic, Bochner-integral, Tauberian, and resolvent deductions for slow scattering in 3D and 2D phi^4 theory
+  abstract: >-
+    Partial Lean 4 formalization of Dave Goel's paper (version 1). RegistryChallenge.lean compares
+    four conditional theorems (Proposition 4.1, Theorem 5.2, Proposition 6.1, and Lemma 7.2) whose
+    inputs encode published companion QFT theorems, complex-analysis / Hilbert-space hypotheses
+    (hPoisson_halfdisk and hLusinPrivalov both incorporate boundedness of J_0, and hHerglotz
+    assumes the inequality derived from Herglotz's theorem in Section 6, step 4), and
+    intermediate steps proved in the paper itself (Prop 2.3, hibp, 2D Prop 4.1, 3D Prop 4.1 as
+    part of hstrict_3d in Slow3DInputs, the Theorem 5.1 vanishing reduction, Eqs. (5.4), (5.6),
+    (5.7), (6.3), (6.4), (6.7), (6.8), (7.1), (7.3), and the bubble estimates of Sections 5 and
+    6). Eighteen additional theorems — including conditional deductions of Theorems 1.2 and 1.3
+    given all fields of Slow3DInputs / TwoDimInputs together with all fields of SharpLimitInputs —
+    stay proved in the library and are not compared. Each of the fourteen input structures has a
+    concrete kernel-checked witness, and every proved theorem uses only Lean's three standard
+    axioms.
+status:
+  scope: >-
+    Partial formalization. Four theorems are compared in RegistryChallenge.lean: prop_4_1_strict,
+    thm_5_2_line_threshold, prop_6_1_slow3_bounds, and lem_7_2_source. Eighteen additional
+    theorems are proved in HardDiskScattering/Paper/Statements.lean (not compared): four
+    unconditional analytic/geometric results (integral_green_norm_sq, yukawa_bubble_3d_exact,
+    bubble_2d_exact, geometric_margin_3d) and fourteen conditional deductions (thm_1_1_scatter,
+    thm_1_2_slow3, thm_1_3_linel, lem_2_1_above, lem_2_2_slabs, prop_2_3_gap, prop_3_1_limit,
+    thm_5_1_line_main, thm_7_1_shp_main, lem_7_3_pairs, lem_7_4_far, prop_7_5_loose, lem_7_6_back,
+    cor_7_7_ising). In particular, Theorem 1.1 is proved only given Scattering3DInputs (arbitrary
+    packets, inner products, and regions, with hGoel223_vanish assuming the Section 4.2 passage
+    from trivial scattering to a zero of L_q U_j), and Theorems 1.2 and 1.3 are proved in the
+    library only given all fields of Slow3DInputs (for 1.2) or TwoDimInputs (for 1.3) and in
+    addition all fields of SharpLimitInputs (the resolvent family, source curve with derivative
+    bound, Eq. (7.3), arbitrary nonnegative functions vFar, gFar, gNear obeying hfar_est,
+    hg_pythag, and hgNear_bound, and LooseFamilyData / looseOfBlowup, with shared m, Z, and J_0).
+    Not formalized: constructing the 3D phi^4, 2D phi^4, or 3D Ising field theories or proving
+    they instantiate any input structure (including facts (a)-(e) of Corollary 7.7); the PartTwo
+    multi-scale splitting tower and row localization; the Section 4.2 vanishing reduction
+    (hGoel223_vanish in Scattering3DInputs) and the Section 2 spectral formula, reflection
+    identity, clipping errors, and slab representations (hjVec_spec, hcovJ_refl, hE4_clip_err,
+    hcovJ_clip_err, hMarkov_no_g2, hMarkov_with_g2 in DecayInputs);
+    the intermediate paper steps assumed as fields of the four compared structures (Prop 2.3,
+    hibp, 2D Prop 4.1, 3D Prop 4.1 inside hstrict_3d — not deduced from prop_4_1_strict — 2D and
+    3D bubble estimates, Eqs. (5.4), (5.6), (5.7), (6.3) with
+    above-threshold density, (6.4), (6.7), (6.8), (7.3), and the Theorem 5.1 vanishing
+    reduction); Eq. (7.1) (a separate explicit hypothesis of lem_7_2_source, not a structure
+    field); proving hPoisson_halfdisk and hLusinPrivalov (both of which incorporate boundedness
+    of J_0) and hHerglotz (which assumes the inequality derived from Herglotz's theorem in
+    Section 6, step 4) from analyticity and a boundary-limit definition of J_0_bv; the
+    weak-limit and M >= 2m + eps claims of Lemma 7.2; general j(x) and derivatives of j in
+    Section 2; the mean in Lemma 2.2; the vectors and formula for k(p) in Proposition 3.1; the
+    wave-packet form of Theorem 5.1; Proposition 7.5 for loose families with one eps(rho) for all
+    of them; the full statements of Lemmas 7.3(i)-(ii), 7.4, and 7.6; and Remarks 3.2 and 6.2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    All four compared theorems take typed input structures (StrictSignInputs, TwoDimInputs,
+    Slow3DInputs, ResolventSourceInputs) rather than constructed Euclidean phi^4 or Ising fields;
+    each of the fourteen input structures in Core.lean has a concrete kernel-checked witness in
+    NonVacuity.lean (four structures nest or pair others: Scattering3DInputs, SharpLimitInputs,
+    TwoDimFullSystem, and HardDisk3DSystem). In prop_4_1_strict, U_j is any measurable function
+    obeying the paper's Prop 2.3 bound hUj_gap, LqD_reg, B_reg, smearFactor, poleFactor are
+    arbitrary functions, B is any positive limit of B_reg in hPartK_strict (Lean does not define
+    B as the paper's B(q)), hibp assumes the integration-by-parts step of Prop 4.1, and c_lam >= 0
+    replaces 2/(3 lambda); one uniform margin eps > 0 for all configurations x (with unit u
+    depending on x), 9D Bochner Integrable absolute convergence, and r -> 1^- DCT are proved in
+    Lean. In thm_5_2_line_threshold, hstrict_2d assumes the paper's 2D Prop 4.1 with the step-5
+    splitting of B(q) on (2m - delta_0, 2m), hB2D_asymp assumes only the upper bound
+    B2D z <= Z^2 bubble2DExact m z + C_B (Lean nowhere states that the paper's K_0^2 integral
+    equals bubble2DExact), hGoel223_2d_vanish is required by TwoDimInputs though
+    unused in the proof of Theorem 5.2, and hPoisson_halfdisk_2d assumes Eq. (5.7) before folding
+    (incorporating Eqs. (5.4) and (5.6)); bubble2DExact_eq and even-symmetry folding are library
+    lemmas used in the proof. In prop_6_1_slow3_bounds, hphase_3d assumes Eq. (6.7),
+    hJ0_bv_unitary assumes Eq. (6.8), hJ0_spec_rep assumes Eq. (6.3) with above-threshold density
+    (1/pi) Im J_0 (no singular part on (2m, 2m + r)) where h_reg is only a continuous function on
+    Metric.ball (2m) r, real at real x with |x - 2m| < r, obeying |Re h_reg(2m - tau) -
+    Re h_reg(2m)| <= C_h tau for 0 < tau < r, and obeying |Im h_reg(z)| <= C_h Im z on the
+    smaller upper half-disk ||z - 2m|| < r / 2; hstrict_3d assumes Prop 4.1 + Eq. (6.4) +
+    comparison of B(q) with yukawaBubble3D; and hPoisson_halfdisk, hLusinPrivalov (both
+    incorporating boundedness of J_0), and hHerglotz (assuming the inequality derived from
+    Herglotz's theorem in Section 6, step 4) are fields on arbitrary functions J_0_holo and
+    J_0_bv (J_0_bv is not defined as a boundary limit of J_0_holo). In the proof of
+    prop_6_1_slow3_bounds, yukawaBubble3D_eq and herglotz_1d_integral_exact are unconditional and
+    the Tauberian lemma lem_6_5_tauberian is real analysis for any rho, u satisfying its
+    hypotheses; those hypotheses and the remaining steps (threshold positivity, nu_0 = 0,
+    Eq. (6.10), right-side Poisson limit, non-integrability of rho / eps^2, Im J_0 > 0 on a
+    half-disk) are deduced from Slow3DInputs. In lem_7_2_source, S.R z is any family of bounded linear maps on
+    any complex Hilbert space H0 with the four resolvent properties (no operator H_0 in Lean),
+    with derivative bounds C_w for wBar on (-m^2, 0] and for h_an on (2m - r_s, 2m), hJ0_eq_res
+    assumes Eq. (7.3), Eq. (7.1) (J_0 -> 0 and -J_0 >= c kappa as z -> (2m)^-, proved in Sections
+    5-6 of the paper) is a separate explicit hypothesis, and the weak-limit / M >= 2m + eps
+    claims are not stated. Main Theorems 1.1, 1.2, and 1.3 and supporting results remain in the
+    library and are not compared.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: HardDiskScattering
+  statements:
+  - source: "Proposition 4.1, Section 4 (conditional). Given StrictSignInputs (any measurable U_j obeying the paper's Prop 2.3 product-gap bound hUj_gap, arbitrary LqD_reg/B_reg/smearFactor/poleFactor, the integration-by-parts identity hibp from Prop 4.1, [PartK] Prop II.6.3 bound hPartK_strict with c_lam >= 0, normalization limits hsmear_lim and hpole_lim, and hB_lim assuming B_reg r z e -> B z e as r -> 1^- for any positive B — not mentioned in the paper's proof), for every 0 < z < 2m and unit e in R^2: one uniform margin eps > 0 for all configurations x (with unit u depending on x), Bochner Integrable absolute convergence of laplace4_3D U_j (scatMomenta3D m z e), and r -> 1^- strict negative bound <= -2 Z^4 / (B z e + c_lam) < 0."
+    lean: HardDiskScattering.prop_4_1_strict
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5.2, Section 5 (conditional). Given TwoDimInputs (the paper's 2D Prop 4.1 strict bound with step-5 splitting hstrict_2d and step-5 2D bubble estimate hB2D_asymp on (2m - delta_0, 2m), the Theorem 5.1 vanishing reduction hGoel223_2d_vanish required by TwoDimInputs though unused in this proof, and Eq. (5.7) before folding hPoisson_halfdisk_2d incorporating Eqs. (5.4) and (5.6)), states existence of C, delta > 0 with poissonMean2D T.s delta kappa <= C kappa for all 0 < kappa < delta (using library lemmas bubble2DExact_eq and even-symmetry folding)."
+    lean: HardDiskScattering.thm_5_2_line_threshold
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 6.1, Section 6 (conditional). Given Slow3DInputs (the paper's Eq. (6.3) with above-threshold density hJ0_spec_rep where h_reg is continuous on Metric.ball (2m) r, real at real x with |x - 2m| < r, obeying |Re h_reg(2m - tau) - Re h_reg(2m)| <= C_h tau for 0 < tau < r, with |Im h_reg(z)| <= C_h Im z on ||z - 2m|| < r / 2, Eq. (6.7) hphase_3d, Eq. (6.8) hJ0_bv_unitary, the 3D lower bound hstrict_3d combining Prop 4.1, Eq. (6.4), and the Yukawa bubble comparison, and the three complex-analysis hypotheses hPoisson_halfdisk and hLusinPrivalov (both incorporating boundedness of J_0) and hHerglotz (assuming the inequality derived from Herglotz's theorem in Section 6, step 4) on J_0_holo and J_0_bv), states that for every eps > 0, pi^2/4 - eps <= scat3DMean S.s0 kappa <= pi^2/2 + eps for all small enough kappa > 0."
+    lean: HardDiskScattering.prop_6_1_slow3_bounds
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 7.2, Section 7 (conditional). Given ResolventSourceInputs H0 (any family S.R z of bounded linear maps on a complex Hilbert space H0 satisfying the four resolvent properties, without an operator H_0, with derivative bounds C_w for wBar on (-m^2, 0] and for h_an on (2m - r_s, 2m), together with the paper's Eq. (7.3) hJ0_eq_res) and separate explicit Eq. (7.1) hypotheses J_0 -> 0 and -J_0 >= c kappa for some c > 0 as z -> (2m)^- (proved in Sections 5-6 of the paper), proves J_0'(z) = ||u_z||^2 + O(1 + ||u_z||), monotonicity of ||S.R z (S.wBar 0)||, | ||u_z|| - ||S.R z (S.wBar 0)|| | <= C_w m, and ||u_z|| -> infty (weak-limit and M >= 2m + eps claims not stated)."
+    lean: HardDiskScattering.lem_7_2_source
+    module: RegistryChallenge
+    status: proved
