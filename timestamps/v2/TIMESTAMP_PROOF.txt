@@ -8,10 +8,10 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 Timestamp Status at a Glance
 ----------------------------
 - Certified Artifact / Version: paper_3d-phi4-hard-disk-slow-scattering (v2)
-- Proof Package Generated: 2026-12-26 23:00:29 UTC
+- Proof Package Generated: 2026-12-26 23:20:27 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 49bf7480add7a1c15c49b4d0f136dfa0a00a1fca752a2ed3011a83076f2bc033
-- RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-26 23:00:27 UTC (signed by DigiCert, serial 0x661BA4A4EF3F09C483046890D16659D7; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-26 23:00 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-26 23:20:25 UTC (signed by DigiCert, serial 0x511F2B9A517BD78BD86EF14DB31079BF; verified locally with OpenSSL against system CA root bundle)
+- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-26 23:20 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -22,14 +22,16 @@ Certified Files & Exact SHA-256 Fingerprints
 
 Cryptographic Proof Files in This Folder
 ----------------------------------------
-- RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 49bf7480add7a1c15c49b4d0f136dfa0a00a1fca752a2ed3011a83076f2bc033) at 2026-12-26 23:00:27 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- RFC 3161 (.tsr): 3d_phi4_hard_disk_slow_scattering_v2.pdf.tsr certifies 3d_phi4_hard_disk_slow_scattering_v2.pdf (SHA-256 10ab93f4d6816c5908c181b8a91bb700a6b625efb174b674af7d1e693d9d0ccf) at 2026-12-26 23:00:27 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 49bf7480add7a1c15c49b4d0f136dfa0a00a1fca752a2ed3011a83076f2bc033) — Pending Bitcoin confirmation — submitted 2026-12-26 23:00 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): 3d_phi4_hard_disk_slow_scattering_v2.pdf.ots certifies 3d_phi4_hard_disk_slow_scattering_v2.pdf (SHA-256 10ab93f4d6816c5908c181b8a91bb700a6b625efb174b674af7d1e693d9d0ccf) — Pending Bitcoin confirmation — submitted 2026-12-26 23:00 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 49bf7480add7a1c15c49b4d0f136dfa0a00a1fca752a2ed3011a83076f2bc033) at 2026-12-26 23:20:25 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
+- RFC 3161 (.tsr): 3d_phi4_hard_disk_slow_scattering_v2.pdf.tsr certifies 3d_phi4_hard_disk_slow_scattering_v2.pdf (SHA-256 10ab93f4d6816c5908c181b8a91bb700a6b625efb174b674af7d1e693d9d0ccf) at 2026-12-26 23:20:25 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 49bf7480add7a1c15c49b4d0f136dfa0a00a1fca752a2ed3011a83076f2bc033) — Pending Bitcoin confirmation — submitted 2026-12-26 23:20 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): 3d_phi4_hard_disk_slow_scattering_v2.pdf.ots certifies 3d_phi4_hard_disk_slow_scattering_v2.pdf (SHA-256 10ab93f4d6816c5908c181b8a91bb700a6b625efb174b674af7d1e693d9d0ccf) — Pending Bitcoin confirmation — submitted 2026-12-26 23:20 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
+- Zenodo: https://doi.org/10.5281/zenodo.25670282
 - GitHub: https://github.com/david44hello/paper_3d-phi4-hard-disk-slow-scattering/tree/v2
+- Wayback Machine (https://doi.org/10.5281/zenodo.25670282): http_520 (Best-effort ping returned HTTP 520 (non-fatal))
 - Wayback Machine (https://github.com/david44hello/paper_3d-phi4-hard-disk-slow-scattering/tree/v2): http_520 (Best-effort ping returned HTTP 520 (non-fatal))
 - Software Heritage (https://github.com/david44hello/paper_3d-phi4-hard-disk-slow-scattering): accepted -> https://archive.softwareheritage.org/browse/origin/directory/?origin_url=https%3A%2F%2Fgithub.com%2Fdavid44hello%2Fpaper_3d-phi4-hard-disk-slow-scattering (Save request status: accepted)
 
